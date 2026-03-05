@@ -237,7 +237,7 @@ def main():
         }
         with open(out_dir / "trip_stats_summary.json", "w") as f:
             json.dump(summary, f, indent=2)
-        print(f"\nSaved JSON summary to {out_dir / 'trip_stats_summary.json'}")
+        print(f"\nSaved JSON summary to {out_dir / 'trip_stats_summary.json'}") 
 
 
 if __name__ == "__main__":
