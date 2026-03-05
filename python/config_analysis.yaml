@@ -1,0 +1,17 @@
+# WECA MATSim analysis configuration
+# Paths are relative to base_dir unless absolute
+
+base_dir: "C:/Users/ek23960/OneDrive - University of Bristol/MaaS Research/Work/MATsim/WECA Model"
+
+ticketing: "all_ops_ticketer_feb_wk1.csv"
+network: "WofEnet/WofEnet.xml"
+population: "bus6or7/bus6or7_5k.xml"
+
+output_dir: "."
+
+# Optional: override default script pipeline
+# scripts:
+#   - script: ticketing_analysis.py
+#     args: [ticketing_path, "-o", output_dir]
+#   - script: create_dashboard.py
+#     args: ["--ticketing", ticketing_path, "--network", network_path, "-o", "weca_dashboard.html"]

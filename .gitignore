@@ -1,0 +1,38 @@
+# Java build output
+*.class
+*.jar
+*.war
+*.ear
+/target/
+/bin/
+hs_err_pid*
+
+# IDE
+/.settings/
+/.project
+/.classpath
+/.idea/
+*.iml
+
+# MATSim simulation outputs (large, regenerable)
+/output/
+/simulation_output/
+/test/output/
+
+# Compressed files (large)
+*.gz
+
+# Python generated outputs (regenerable from scripts)
+python/events.parquet
+python/*.html
+python/*.png
+python/*.csv
+python/population_eps*.xml
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
