@@ -675,24 +675,20 @@
             <param name="teleportedModeSpeed" value="1.2"/>
         </parameterset>
     </module>
+	
+    <!-- ptCounts removed: not supported in MATSim 2025.0. Alyah 2026-04-21 -->
+    <!--
     <module name="ptCounts">
-        <!-- factor by which to re-scale the simulated values.  necessary when simulation runs with something different from 100%.  needs to be adapted manually -->
         <param name="countsScaleFactor" value="1.0"/>
-        <!-- distance to distanceFilterCenterNode to include counting stations. The unit of distance is the Euclidean distance implied by the coordinate system -->
         <param name="distanceFilter" value="null"/>
-        <!-- node id for center node of distance filter -->
         <param name="distanceFilterCenterNode" value="null"/>
-        <!-- input file containing the alighting (getting off) counts for pt -->
         <param name="inputAlightCountsFile" value="null"/>
-        <!-- input file containing the boarding (getting on) counts for pt -->
         <param name="inputBoardCountsFile" value="null"/>
-        <!-- input file containing the occupancy counts for pt -->
         <param name="inputOccupancyCountsFile" value="null"/>
-        <!-- possible values: `html', `kml', `txt', `all' -->
         <param name="outputformat" value="null"/>
-        <!-- every how many iterations (starting with 0) counts comparisons are generated -->
         <param name="ptCountsInterval" value="10"/>
     </module>
+    -->
 
     <!-- parkingCost removed: not in standard MATSim; network has no parking cost attributes -->
     <!--
@@ -941,7 +937,7 @@
         <!-- The size of the time bin (in sec) into which the link travel times are aggregated for the router -->
         <param name="travelTimeBinSize" value="900"/>
         <!-- possible values: TravelTimeCalculatorArray TravelTimeCalculatorHashMap  -->
-        <param name="travelTimeCalculator" value="TravelTimeCalculatorArray"/>
+        <!-- <param name="travelTimeCalculator" value="TravelTimeCalculatorArray"/> -->
         <!-- How to deal with link entry times at different positions during the time bin. Currently supported: average, linearinterpolation -->
         <param name="travelTimeGetter" value="average"/>
     </module>
