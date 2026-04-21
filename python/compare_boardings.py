@@ -13,19 +13,22 @@ This script:
 import xml.etree.ElementTree as ET
 import csv
 import os
+import gzip
 from collections import defaultdict
 from datetime import timedelta
 import re
 
 # ── Paths ──────────────────────────────────────────────────────────────
 BASE = os.path.dirname(os.path.abspath(__file__))
-PROJECT = os.path.abspath(os.path.join(BASE, "..", "..", ".."))
+PROJECT = os.path.abspath(os.path.join(BASE, ".."))
 
-EVENTS_FILE = os.path.join(PROJECT, "simulation_output", "bus6or7_4bph", "output_events.xml")
+# Prefer .xml if present, otherwise use .xml.gz
+_events_base = os.path.join(PROJECT, "scenarios", "weca", "simulation_output", "bus6or7_4bph", "output_events")
+EVENTS_FILE = _events_base + ".xml" if os.path.exists(_events_base + ".xml") else _events_base + ".xml.gz"
 SCHEDULE_FILE = os.path.join(PROJECT, "scenarios", "weca", "PTschedule4bph.xml")
-REAL_DATA_FILE = os.path.join("C:\\Users\\ek23960\\Downloads\\Codes\\WECA Model\\Original files", "Ticket_7_260218_15min_counts.csv")
+REAL_DATA_FILE = os.path.join(PROJECT, "CSV files", "Ticket_7_260218_15min_counts.csv")
 
-OUTPUT_DIR = os.path.join(PROJECT, "simulation_output", "bus6or7_4bph", "boarding_comparison")
+OUTPUT_DIR = os.path.join(PROJECT, "scenarios", "weca", "simulation_output", "bus6or7_4bph", "boarding_comparison")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # ── Step 1: Build stop ID → name mapping from PT schedule ──────────
@@ -79,7 +82,8 @@ print("   Scanning events (this may take a minute for 119MB file)...")
 event_count = 0
 boarding_count = 0
 
-for event, elem in ET.iterparse(EVENTS_FILE, events=["end"]):
+_events_stream = gzip.open(EVENTS_FILE, "rb") if EVENTS_FILE.endswith(".gz") else open(EVENTS_FILE, "rb")
+for event, elem in ET.iterparse(_events_stream, events=["end"]):
     if elem.tag != "event":
         elem.clear()
         continue

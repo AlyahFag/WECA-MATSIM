@@ -13,8 +13,8 @@ import numpy as np
 
 BASE_DIR = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
-    "..", "..", "..",
-    "simulation_output", "bus6or7_4bph", "boarding_comparison"
+    "..",
+    "scenarios", "weca", "simulation_output", "bus6or7_4bph", "boarding_comparison"
 )
 BASE_DIR = os.path.abspath(BASE_DIR)
 
