@@ -7,7 +7,7 @@ This script:
 3. Aggregates boardings into 15-minute bins (matching real data format)
 4. Compares simulated vs real boardings and produces plots
 
-Author: Alyah / Claude
+
 """
 
 import xml.etree.ElementTree as ET
