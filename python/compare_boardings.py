@@ -1,0 +1,291 @@
+"""
+Compare MATSim simulated PT boardings with real ticket data (Route 7).
+
+This script:
+1. Parses MATSim output_events.xml for PT boarding events
+2. Maps NaPTAN stop IDs to stop names using PTschedule
+3. Aggregates boardings into 15-minute bins (matching real data format)
+4. Compares simulated vs real boardings and produces plots
+
+Author: Alyah / Claude
+"""
+
+import xml.etree.ElementTree as ET
+import csv
+import os
+from collections import defaultdict
+from datetime import timedelta
+import re
+
+# ── Paths ──────────────────────────────────────────────────────────────
+BASE = os.path.dirname(os.path.abspath(__file__))
+PROJECT = os.path.abspath(os.path.join(BASE, "..", "..", ".."))
+
+EVENTS_FILE = os.path.join(PROJECT, "simulation_output", "bus6or7_4bph", "output_events.xml")
+SCHEDULE_FILE = os.path.join(PROJECT, "scenarios", "weca", "PTschedule4bph.xml")
+REAL_DATA_FILE = os.path.join("C:\\Users\\ek23960\\Downloads\\Codes\\WECA Model\\Original files", "Ticket_7_260218_15min_counts.csv")
+
+OUTPUT_DIR = os.path.join(PROJECT, "simulation_output", "bus6or7_4bph", "boarding_comparison")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+# ── Step 1: Build stop ID → name mapping from PT schedule ──────────
+print("Step 1: Reading PT schedule for stop names...")
+stop_names = {}
+stop_coords = {}  # id -> (x, y)
+
+# Use iterparse for efficiency
+for event, elem in ET.iterparse(SCHEDULE_FILE, events=["end"]):
+    if elem.tag == "stopFacility":
+        sid = elem.get("id")
+        name = elem.get("name", sid)
+        x = float(elem.get("x", 0))
+        y = float(elem.get("y", 0))
+        stop_names[sid] = name
+        stop_coords[sid] = (x, y)
+    elem.clear()
+
+print(f"   Loaded {len(stop_names)} stop facilities")
+
+# Name mapping: PT schedule name → real ticket data name
+# (where they differ)
+SCHEDULE_TO_TICKET_NAME = {
+    "Old Market Str": "Old Market Street (M3)",
+    "The Centre": "City Centre, The Centre (C4)",
+    "Crofts End": "Whitehall, Crofts End (A)",
+    "Nelson Street": "Nelson Street (B5)",
+    "Penn Street": "Penn Street (S9)",
+    "The Horsefair": "The Horsefair (B15)",
+    "Teewell Hill": "Staple Hill, Teewell Hill",
+    "The Portcullis": "The Hawthornes",  # may need checking
+}
+
+# Normalize stop names to match ticket data format
+def normalize_stop_name(schedule_name):
+    return SCHEDULE_TO_TICKET_NAME.get(schedule_name, schedule_name)
+
+# ── Step 2: Extract PT boarding events from MATSim output ──────────
+print("Step 2: Parsing output_events.xml for PT boardings...")
+
+# We need two event types:
+#   waitingForPt  → tells us which stop the person is at, and which vehicle line
+#   PersonEntersVehicle → tells us the person actually boarded (and which bus vehicle)
+# The vehicle ID encodes the route: bus7* = Route 7, bus6* = Route 6
+
+# First pass: collect all waitingForPt events (person → stop)
+person_waiting_at = {}  # person -> (time_seconds, atStop)
+boardings = []  # list of (time_secs, stop_id, stop_name, route)
+
+print("   Scanning events (this may take a minute for 119MB file)...")
+event_count = 0
+boarding_count = 0
+
+for event, elem in ET.iterparse(EVENTS_FILE, events=["end"]):
+    if elem.tag != "event":
+        elem.clear()
+        continue
+
+    etype = elem.get("type")
+
+    if etype == "waitingForPt":
+        person = elem.get("person")
+        at_stop = elem.get("atStop")
+        time_s = float(elem.get("time", 0))
+        person_waiting_at[person] = (time_s, at_stop)
+
+    elif etype == "PersonEntersVehicle":
+        person = elem.get("person")
+        vehicle = elem.get("vehicle", "")
+
+        # Only count transit vehicles (bus6* or bus7*)
+        if vehicle.startswith("bus7") or vehicle.startswith("bus6"):
+            if person in person_waiting_at:
+                wait_time, at_stop = person_waiting_at[person]
+
+                # Determine route from vehicle ID
+                route = "7" if vehicle.startswith("bus7") else "6"
+
+                sname = normalize_stop_name(stop_names.get(at_stop, at_stop))
+                boardings.append((wait_time, at_stop, sname, route))
+                boarding_count += 1
+                del person_waiting_at[person]
+
+    event_count += 1
+    if event_count % 500000 == 0:
+        print(f"   ... processed {event_count:,} events, {boarding_count} boardings so far")
+
+    elem.clear()
+
+print(f"   Total events processed: {event_count:,}")
+print(f"   Total PT boardings found: {boarding_count}")
+
+# ── Step 3: Separate Route 7 boardings and bin into 15-min windows ──
+route7_boardings = [b for b in boardings if b[3] == "7"]
+route6_boardings = [b for b in boardings if b[3] == "6"]
+print(f"\n   Route 7 boardings: {len(route7_boardings)}")
+print(f"   Route 6 boardings: {len(route6_boardings)}")
+
+def secs_to_15min_bin(secs):
+    """Convert seconds-of-day to 15-minute bin label like '07:15:00'"""
+    total_mins = int(secs) // 60
+    bin_start = (total_mins // 15) * 15
+    h = bin_start // 60
+    m = bin_start % 60
+    return f"{h:02d}:{m:02d}:00"
+
+def secs_to_hms(secs):
+    """Convert seconds to HH:MM:SS"""
+    h = int(secs) // 3600
+    m = (int(secs) % 3600) // 60
+    s = int(secs) % 60
+    return f"{h:02d}:{m:02d}:{s:02d}"
+
+# Aggregate Route 7 boardings by (time_bin, stop_name)
+sim_counts = defaultdict(int)  # (time_bin, stop_name) -> count
+for time_s, stop_id, stop_name, route in route7_boardings:
+    tbin = secs_to_15min_bin(time_s)
+    sim_counts[(tbin, stop_name)] += 1
+
+# ── Step 4: Load real ticket data ──────────────────────────────────
+print("\nStep 3: Loading real ticket data...")
+real_counts = defaultdict(int)  # (time_bin, stop_name) -> count
+real_total = 0
+
+try:
+    with open(REAL_DATA_FILE, 'r', encoding='utf-8-sig') as f:
+        reader = csv.DictReader(f)
+        # Find the time column (first unnamed column)
+        time_col = [k for k in reader.fieldnames if k.strip() == ''][0] if '' in [k.strip() for k in reader.fieldnames] else reader.fieldnames[0]
+        print(f"   Columns: {reader.fieldnames}")
+        print(f"   Time column identified as: '{time_col}'")
+        for row in reader:
+            time_bin = row[time_col].strip()
+            stop_name = row['Bus_Stop'].strip()
+            count = int(row['count'])
+            real_counts[(time_bin, stop_name)] += count
+            real_total += count
+    print(f"   Loaded {real_total} real boardings across {len(real_counts)} (time, stop) bins")
+except FileNotFoundError:
+    print(f"   WARNING: Real data file not found at {REAL_DATA_FILE}")
+    print("   Will only output simulated data.")
+    real_counts = {}
+
+# ── Step 5: Write comparison CSV ──────────────────────────────────
+print("\nStep 4: Creating comparison...")
+
+# Get all unique stops and time bins
+all_stops_sim = set(name for (_, name) in sim_counts.keys())
+all_stops_real = set(name for (_, name) in real_counts.keys())
+all_stops = sorted(all_stops_sim | all_stops_real)
+
+all_times_sim = set(t for (t, _) in sim_counts.keys())
+all_times_real = set(t for (t, _) in real_counts.keys())
+all_times = sorted(all_times_sim | all_times_real)
+
+# Write detailed comparison
+comp_file = os.path.join(OUTPUT_DIR, "boarding_comparison_by_stop_and_time.csv")
+with open(comp_file, 'w', newline='') as f:
+    writer = csv.writer(f)
+    writer.writerow(["time_bin", "stop_name", "simulated_count", "real_count", "difference"])
+    for t in all_times:
+        for s in all_stops:
+            sim = sim_counts.get((t, s), 0)
+            real = real_counts.get((t, s), 0)
+            if sim > 0 or real > 0:
+                writer.writerow([t, s, sim, real, sim - real])
+
+print(f"   Written: {comp_file}")
+
+# Aggregate by stop only
+stop_comp_file = os.path.join(OUTPUT_DIR, "boarding_comparison_by_stop.csv")
+sim_by_stop = defaultdict(int)
+real_by_stop = defaultdict(int)
+for (t, s), c in sim_counts.items():
+    sim_by_stop[s] += c
+for (t, s), c in real_counts.items():
+    real_by_stop[s] += c
+
+with open(stop_comp_file, 'w', newline='') as f:
+    writer = csv.writer(f)
+    writer.writerow(["stop_name", "simulated_boardings", "real_boardings", "difference", "ratio"])
+    for s in all_stops:
+        sim = sim_by_stop.get(s, 0)
+        real = real_by_stop.get(s, 0)
+        ratio = f"{sim/real:.2f}" if real > 0 else "N/A"
+        writer.writerow([s, sim, real, sim - real, ratio])
+
+print(f"   Written: {stop_comp_file}")
+
+# Aggregate by time only
+time_comp_file = os.path.join(OUTPUT_DIR, "boarding_comparison_by_time.csv")
+sim_by_time = defaultdict(int)
+real_by_time = defaultdict(int)
+for (t, s), c in sim_counts.items():
+    sim_by_time[t] += c
+for (t, s), c in real_counts.items():
+    real_by_time[t] += c
+
+with open(time_comp_file, 'w', newline='') as f:
+    writer = csv.writer(f)
+    writer.writerow(["time_bin", "simulated_boardings", "real_boardings", "difference"])
+    for t in all_times:
+        sim = sim_by_time.get(t, 0)
+        real = real_by_time.get(t, 0)
+        writer.writerow([t, sim, real, sim - real])
+
+print(f"   Written: {time_comp_file}")
+
+# Write all individual simulated boardings (synthetic ticket data)
+synth_file = os.path.join(OUTPUT_DIR, "synthetic_ticket_data_route7.csv")
+with open(synth_file, 'w', newline='') as f:
+    writer = csv.writer(f)
+    writer.writerow(["boarding_time", "stop_id", "stop_name", "route"])
+    for time_s, stop_id, stop_name, route in sorted(route7_boardings):
+        writer.writerow([secs_to_hms(time_s), stop_id, stop_name, route])
+
+print(f"   Written: {synth_file}")
+
+# Also write Route 6 synthetic data
+synth6_file = os.path.join(OUTPUT_DIR, "synthetic_ticket_data_route6.csv")
+with open(synth6_file, 'w', newline='') as f:
+    writer = csv.writer(f)
+    writer.writerow(["boarding_time", "stop_id", "stop_name", "route"])
+    for time_s, stop_id, stop_name, route in sorted(route6_boardings):
+        writer.writerow([secs_to_hms(time_s), stop_id, stop_name, route])
+
+print(f"   Written: {synth6_file}")
+
+# ── Step 6: Print summary comparison ──────────────────────────────
+print("\n" + "="*70)
+print("SUMMARY: Simulated vs Real Boardings (Route 7)")
+print("="*70)
+print(f"{'Metric':<35} {'Simulated':>12} {'Real':>12}")
+print("-"*60)
+print(f"{'Total boardings':<35} {len(route7_boardings):>12} {real_total:>12}")
+print(f"{'Unique stops with boardings':<35} {len(all_stops_sim):>12} {len(all_stops_real):>12}")
+print(f"{'Active time bins':<35} {len(all_times_sim):>12} {len(all_times_real):>12}")
+
+if route7_boardings:
+    first_t = min(b[0] for b in route7_boardings)
+    last_t = max(b[0] for b in route7_boardings)
+    print(f"{'First boarding':<35} {secs_to_hms(first_t):>12}")
+    print(f"{'Last boarding':<35} {secs_to_hms(last_t):>12}")
+
+# Top stops comparison
+print("\n" + "-"*70)
+print("TOP 15 STOPS BY SIMULATED BOARDINGS:")
+print(f"{'Stop Name':<40} {'Sim':>6} {'Real':>6} {'Ratio':>8}")
+print("-"*60)
+for s, c in sorted(sim_by_stop.items(), key=lambda x: -x[1])[:15]:
+    real = real_by_stop.get(s, 0)
+    ratio = f"{c/real:.2f}" if real > 0 else "N/A"
+    print(f"{s:<40} {c:>6} {real:>6} {ratio:>8}")
+
+# Matching stops
+matching_stops = all_stops_sim & all_stops_real
+print(f"\nStops appearing in BOTH sim and real data: {len(matching_stops)}")
+print(f"Stops only in sim: {all_stops_sim - all_stops_real}")
+print(f"Stops only in real: {all_stops_real - all_stops_sim}")
+
+print("\n" + "="*70)
+print(f"All output files saved to: {OUTPUT_DIR}")
+print("="*70)

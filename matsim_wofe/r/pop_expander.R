@@ -37,8 +37,8 @@ pop <- pop %>% select(agentName,OA,planType)
 
 
 #select OAs (filter out some of the 3490 OAs)
- sample_oas <- read.csv("csv/sample_oa/yateOAs.csv")  # either sample of Yate OAs or...
- #sample_oas <- read.csv("csv/sample_oa/bus_6and7.csv") # ...sample of OAs from bus routes 6 and 7
+ #sample_oas <- read.csv("csv/sample_oa/yateOAs.csv")  # either sample of Yate OAs or...
+ sample_oas <- read.csv("csv/sample_oa/bus_6and7_OAs.csv") # ...sample of OAs from bus routes 6 and 7  # Alyah: 2026-04-20: uncommented for bus 6&7 corridor run
  sample_oas <- sample_oas$OA11CD
  sample_oa_pop <- pop %>% filter(OA %in% sample_oas)
  rm(sample_oas)

@@ -17,8 +17,8 @@ library(sf)
 #load("sample_yate_pop.RData")
 #load("sample_bus6or7_pop.RData")
 
-sampleSize  <- 1000     #for testing set smaller pop sample size
-#pop <- sample_oa_pop     # or use an Output Area sample (e.g. Yate OAs or OAs on bus route 6 or 7)
+sampleSize  <- 5000     #for testing set smaller pop sample size # Alyah 2026-04-20: was 1000, bumped for bus 6&7 corridor run
+pop <- sample_oa_pop     # or use an Output Area sample (e.g. Yate OAs or OAs on bus route 6 or 7) # Alyah 2026-04-20: uncommented to restrict to bus 6&7 OAs from pop_expander.R
 myPop <- sample_n(pop, sampleSize)  # get a sample pop
 #myPop <- myPop %>% mutate(Act.1 = NA, Act.2 = NA, Act.3 = NA, Act.4 = NA, Act.5 = NA, Act.6 = NA, Act.7= NA, Act.8= NA, Act.9= NA, Act.10= NA)
 
