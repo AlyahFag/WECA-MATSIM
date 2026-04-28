@@ -49,22 +49,31 @@ for event, elem in ET.iterparse(SCHEDULE_FILE, events=["end"]):
 
 print(f"   Loaded {len(stop_names)} stop facilities")
 
-# Name mapping: PT schedule name → real ticket data name
-# (where they differ)
-SCHEDULE_TO_TICKET_NAME = {
-    "Old Market Str": "Old Market Street (M3)",
-    "The Centre": "City Centre, The Centre (C4)",
-    "Crofts End": "Whitehall, Crofts End (A)",
-    "Nelson Street": "Nelson Street (B5)",
-    "Penn Street": "Penn Street (S9)",
-    "The Horsefair": "The Horsefair (B15)",
-    "Teewell Hill": "Staple Hill, Teewell Hill",
-    "The Portcullis": "The Hawthornes",  # may need checking
+# Stop-name normalisation
+# Real ticket data uses formats like "Old Market Street (M3)" or
+# "Whitehall, Crofts End (A)". Schedule uses short forms like "Old Market Str".
+# We normalise both sides to a common key: lowercase, strip "(X4)" suffix,
+# strip leading "Area, " prefix, expand common abbreviations.
+import re
+
+_PAREN_SUFFIX = re.compile(r"\s*\([^)]*\)\s*$")
+_AREA_PREFIX = re.compile(r"^[^,]+,\s*")
+_ABBREV = {
+    r"\bstr\b": "street",
+    r"\brd\b": "road",
+    r"\bst\b": "street",
+    r"\bave\b": "avenue",
+    r"\bsq\b": "square",
 }
 
-# Normalize stop names to match ticket data format
-def normalize_stop_name(schedule_name):
-    return SCHEDULE_TO_TICKET_NAME.get(schedule_name, schedule_name)
+def normalize_key(name: str) -> str:
+    n = name.strip()
+    n = _PAREN_SUFFIX.sub("", n)
+    n = _AREA_PREFIX.sub("", n)
+    n = n.lower()
+    for pat, rep in _ABBREV.items():
+        n = re.sub(pat, rep, n)
+    return n.strip()
 
 # ── Step 2: Extract PT boarding events from MATSim output ──────────
 print("Step 2: Parsing output_events.xml for PT boardings...")
@@ -108,7 +117,7 @@ for event, elem in ET.iterparse(_events_stream, events=["end"]):
                 # Determine route from vehicle ID
                 route = "7" if vehicle.startswith("bus7") else "6"
 
-                sname = normalize_stop_name(stop_names.get(at_stop, at_stop))
+                sname = stop_names.get(at_stop, at_stop)
                 boardings.append((wait_time, at_stop, sname, route))
                 boarding_count += 1
                 del person_waiting_at[person]
@@ -143,17 +152,22 @@ def secs_to_hms(secs):
     s = int(secs) % 60
     return f"{h:02d}:{m:02d}:{s:02d}"
 
-# Aggregate Route 7 boardings by (time_bin, stop_name)
-sim_counts = defaultdict(int)  # (time_bin, stop_name) -> count
+# Aggregate Route 7 boardings by (time_bin, normalised stop key).
+# Keep a key→display-name map for output readability.
+sim_counts = defaultdict(int)  # (time_bin, stop_key) -> count
+sim_key_to_name = {}  # stop_key -> first-seen display name
 for time_s, stop_id, stop_name, route in route7_boardings:
     tbin = secs_to_15min_bin(time_s)
-    sim_counts[(tbin, stop_name)] += 1
+    key = normalize_key(stop_name)
+    sim_counts[(tbin, key)] += 1
+    sim_key_to_name.setdefault(key, stop_name)
 
 # ── Step 4: Load real ticket data ──────────────────────────────────
 print("\nStep 3: Loading real ticket data...")
 real_counts = defaultdict(int)  # (time_bin, stop_name) -> count
 real_total = 0
 
+real_key_to_name = {}  # stop_key -> first-seen real display name
 try:
     with open(REAL_DATA_FILE, 'r', encoding='utf-8-sig') as f:
         reader = csv.DictReader(f)
@@ -165,7 +179,9 @@ try:
             time_bin = row[time_col].strip()
             stop_name = row['Bus_Stop'].strip()
             count = int(row['count'])
-            real_counts[(time_bin, stop_name)] += count
+            key = normalize_key(stop_name)
+            real_counts[(time_bin, key)] += count
+            real_key_to_name.setdefault(key, stop_name)
             real_total += count
     print(f"   Loaded {real_total} real boardings across {len(real_counts)} (time, stop) bins")
 except FileNotFoundError:
@@ -173,13 +189,60 @@ except FileNotFoundError:
     print("   Will only output simulated data.")
     real_counts = {}
 
+# ── Diagnostic: name-matching report ──────────────────────────────
+print("\n--- Stop-name matching report ---")
+sim_keys = {k for (_, k) in sim_counts.keys()}
+real_keys = {k for (_, k) in real_counts.keys()}
+matched = sim_keys & real_keys
+sim_only = sim_keys - real_keys
+real_only = real_keys - sim_keys
+
+print(f"   Stops in BOTH (matched):  {len(matched)}")
+print(f"   Stops only in SIM:        {len(sim_only)}")
+print(f"   Stops only in REAL:       {len(real_only)}")
+
+# How many boardings retained / dropped on each side
+sim_matched_total = sum(c for (_, k), c in sim_counts.items() if k in matched)
+real_matched_total = sum(c for (_, k), c in real_counts.items() if k in matched)
+sim_dropped_total = sum(c for (_, k), c in sim_counts.items() if k not in matched)
+real_dropped_total = sum(c for (_, k), c in real_counts.items() if k not in matched)
+sim_total_b = sim_matched_total + sim_dropped_total
+real_total_b = real_matched_total + real_dropped_total
+sim_pct = (sim_matched_total / sim_total_b * 100) if sim_total_b else 0
+real_pct = (real_matched_total / real_total_b * 100) if real_total_b else 0
+print(f"   SIM boardings kept by match:  {sim_matched_total}/{sim_total_b}  ({sim_pct:.1f}%)")
+print(f"   REAL boardings kept by match: {real_matched_total}/{real_total_b}  ({real_pct:.1f}%)")
+
+if sim_only:
+    print("\n   Top SIM-only stops (need mapping into real):")
+    sim_only_counts = defaultdict(int)
+    for (_, k), c in sim_counts.items():
+        if k in sim_only:
+            sim_only_counts[k] += c
+    for k, c in sorted(sim_only_counts.items(), key=lambda x: -x[1])[:10]:
+        print(f"     {sim_key_to_name[k]!r:35}  key={k!r:30}  {c} boardings")
+
+if real_only:
+    print("\n   Top REAL-only stops (not boarded in sim — sim under-coverage):")
+    real_only_counts = defaultdict(int)
+    for (_, k), c in real_counts.items():
+        if k in real_only:
+            real_only_counts[k] += c
+    for k, c in sorted(real_only_counts.items(), key=lambda x: -x[1])[:10]:
+        print(f"     {real_key_to_name[k]!r:35}  key={k!r:30}  {c} boardings")
+print("--- End matching report ---\n")
+
 # ── Step 5: Write comparison CSV ──────────────────────────────────
 print("\nStep 4: Creating comparison...")
 
-# Get all unique stops and time bins
-all_stops_sim = set(name for (_, name) in sim_counts.keys())
-all_stops_real = set(name for (_, name) in real_counts.keys())
+# Get all unique stop keys and time bins
+all_stops_sim = set(k for (_, k) in sim_counts.keys())
+all_stops_real = set(k for (_, k) in real_counts.keys())
 all_stops = sorted(all_stops_sim | all_stops_real)
+
+# Build display-name map (prefer real name when both present, else sim name)
+def display_name(key):
+    return real_key_to_name.get(key) or sim_key_to_name.get(key, key)
 
 all_times_sim = set(t for (t, _) in sim_counts.keys())
 all_times_real = set(t for (t, _) in real_counts.keys())
@@ -195,7 +258,7 @@ with open(comp_file, 'w', newline='') as f:
             sim = sim_counts.get((t, s), 0)
             real = real_counts.get((t, s), 0)
             if sim > 0 or real > 0:
-                writer.writerow([t, s, sim, real, sim - real])
+                writer.writerow([t, display_name(s), sim, real, sim - real])
 
 print(f"   Written: {comp_file}")
 
@@ -215,7 +278,7 @@ with open(stop_comp_file, 'w', newline='') as f:
         sim = sim_by_stop.get(s, 0)
         real = real_by_stop.get(s, 0)
         ratio = f"{sim/real:.2f}" if real > 0 else "N/A"
-        writer.writerow([s, sim, real, sim - real, ratio])
+        writer.writerow([display_name(s), sim, real, sim - real, ratio])
 
 print(f"   Written: {stop_comp_file}")
 
@@ -282,13 +345,11 @@ print("-"*60)
 for s, c in sorted(sim_by_stop.items(), key=lambda x: -x[1])[:15]:
     real = real_by_stop.get(s, 0)
     ratio = f"{c/real:.2f}" if real > 0 else "N/A"
-    print(f"{s:<40} {c:>6} {real:>6} {ratio:>8}")
+    print(f"{display_name(s):<40} {c:>6} {real:>6} {ratio:>8}")
 
-# Matching stops
+# Matching stops (already reported in detail above; brief recap here)
 matching_stops = all_stops_sim & all_stops_real
-print(f"\nStops appearing in BOTH sim and real data: {len(matching_stops)}")
-print(f"Stops only in sim: {all_stops_sim - all_stops_real}")
-print(f"Stops only in real: {all_stops_real - all_stops_sim}")
+print(f"\nStops appearing in BOTH sim and real data (after normalisation): {len(matching_stops)}")
 
 print("\n" + "="*70)
 print(f"All output files saved to: {OUTPUT_DIR}")
