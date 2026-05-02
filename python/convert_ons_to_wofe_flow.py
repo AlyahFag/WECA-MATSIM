@@ -1,18 +1,44 @@
 r"""
-Convert ONS Travel-to-Work MSOA matrix to OA-home -> MSOA-work flow file
-for Tom's matsim_wofe population generation pipeline.
+=====================================================================
+ PURPOSE
+=====================================================================
+This script takes a big ONS commuting matrix (where every cell is
+"how many commuters travel between two MSOAs") and reshapes it into
+the format Tom's R population pipeline expects:
+a CSV where every row is an Output Area (OA) at the home end, and
+every column is an MSOA at the work end.
 
-Input:  ONS MSOA-to-MSOA commuting matrix (wide format, ~7201 x 7202)
-Output: OA-to-MSOA flow CSV matching the format of
-        csv/flow/OD_OAhome_MSOAwork_withinWofEonly.csv
+WHY THE RESHAPE IS NEEDED
+- ONS publishes flows at MSOA->MSOA resolution
+  (an MSOA has ~8000 people).
+- The R pipeline (pop_profile.R, pop_expander.R, pop_plans.R) wants
+  flows at OA->MSOA resolution
+  (an OA has ~300 people - much finer).
+- This script converts the first into the second by splitting each
+  MSOA's flow evenly across the OAs that sit inside that MSOA.
 
-Usage:
-    python convert_ons_to_wofe_flow.py <ons_zip_or_csv> -o <output_csv>
+INPUT
+- The ONS matrix file (a ZIP or a raw CSV).
+  Currently this is the "Travel to work estimates using assumed
+  pre-coronavirus travel behaviours" file from ONS, 2021 reference
+  matrix released June 2023, MSOA11 boundaries.
 
-Example:
+OUTPUT
+- OD_OAhome_MSOAwork_withinWofEonly.csv
+  (~3,500 rows, ~150 columns - one per WofE destination MSOA)
+
+USAGE EXAMPLE
     python convert_ons_to_wofe_flow.py ^
         "C:\Users\ek23960\Downloads\ons_matrix.zip" ^
         -o OD_OAhome_MSOAwork_withinWofEonly.csv
+
+WHERE THIS FITS IN THE PIPELINE
+    [Stage 1: this script]   ONS matrix  ->  OA->MSOA flow CSV
+    [Stage 2: R pop_profile] Census 2011 demographic CSVs per OA
+    [Stage 3: R pop_expander] Turn counts into one row per agent
+    [Stage 4: R pop_plans]   Add home/work XY + activity times
+    [Stage 5: R write_pop_xml] Write MATSim population XML
+=====================================================================
 """
 
 import argparse
@@ -24,7 +50,16 @@ import tempfile
 import pandas as pd
 import numpy as np
 
-# West of England MSOA codes (from Tom's existing flow file)
+# ---------------------------------------------------------------
+# WEST OF ENGLAND MSOA CODES
+# ---------------------------------------------------------------
+# Every MSOA in the UK has a unique code like "E02002985".
+# This list tells the script "only care about these MSOAs - they're
+# the ones that make up Bristol, Bath & NE Somerset, S Glos, and
+# N Somerset (the WECA combined authority area)".
+# Anything outside this list gets thrown away when filtering the
+# big national matrix.
+# ---------------------------------------------------------------
 WOFE_MSOAS = [
     "E02002985", "E02002986", "E02002987", "E02002988", "E02002989",
     "E02002990", "E02002991", "E02002992", "E02002993", "E02002994",
@@ -58,7 +93,15 @@ WOFE_MSOAS = [
     "E02003120", "E02003121",
 ]
 
-# ONS Open Geography lookup URL
+# ---------------------------------------------------------------
+# ONS Open Geography Portal lookup URL
+# ---------------------------------------------------------------
+# This URL downloads the official "OA -> LSOA -> MSOA -> Local Authority"
+# lookup table from ONS. Every Output Area in England & Wales appears
+# once with its parent zones. We use it to find which OAs sit inside
+# each MSOA, so we can split the MSOA-level flows down to OAs.
+# Cached locally after first download to avoid repeat fetches.
+# ---------------------------------------------------------------
 OA_MSOA_LOOKUP_URL = (
     "https://open-geography-portalx-ons.hub.arcgis.com/api/download/v1/"
     "items/d382604321554ed49cc15dbc1edb3de3/csv?layers=0"
@@ -66,14 +109,29 @@ OA_MSOA_LOOKUP_URL = (
 
 
 def load_ons_matrix(path: str) -> pd.DataFrame:
-    """Load ONS MSOA-to-MSOA matrix from ZIP or CSV."""
+    """
+    STEP 1: Read the ONS matrix file from disk into a pandas DataFrame.
+
+    The ONS file can be either a .zip (containing a CSV inside) or
+    a raw .csv. The CSV's first column holds the origin MSOA codes
+    (used as the row index), the rest of the columns are destination
+    MSOA codes, and every cell is the number of commuters from row
+    to column.
+
+    Returns a square-ish DataFrame: rows = origin MSOAs, columns =
+    destination MSOAs.
+    """
     if path.endswith(".zip"):
+        # ONS often ships the matrix inside a ZIP - read the first CSV
+        # entry without unpacking to disk.
         with zipfile.ZipFile(path) as zf:
             csv_names = [n for n in zf.namelist() if n.endswith(".csv")]
             if not csv_names:
                 sys.exit("No CSV found inside the ZIP file.")
             print(f"Reading {csv_names[0]} from ZIP...")
             with zf.open(csv_names[0]) as f:
+                # index_col=0 -> use the first column as row labels
+                # (the origin MSOA codes).
                 df = pd.read_csv(f, index_col=0)
     else:
         print(f"Reading {path}...")
@@ -84,7 +142,15 @@ def load_ons_matrix(path: str) -> pd.DataFrame:
 
 
 def download_oa_msoa_lookup(cache_path: str = None) -> pd.DataFrame:
-    """Download or load cached OA-to-MSOA lookup from ONS."""
+    """
+    STEP 2: Get the OA -> MSOA lookup table from ONS.
+
+    First time this runs it downloads ~15 MB from the ONS Open
+    Geography Portal and caches it locally. On subsequent runs it
+    just reads the cache. Each row in the lookup is one OA with
+    columns telling you which LSOA, MSOA, and Local Authority it
+    belongs to.
+    """
     if cache_path and os.path.exists(cache_path):
         print(f"Loading cached OA-MSOA lookup from {cache_path}...")
         return pd.read_csv(cache_path)
@@ -109,7 +175,13 @@ def download_oa_msoa_lookup(cache_path: str = None) -> pd.DataFrame:
 
 
 def find_lookup_columns(lookup: pd.DataFrame) -> tuple:
-    """Find the OA and MSOA column names in the lookup (handles different versions)."""
+    """
+    HELPER: Different ONS lookup releases use slightly different
+    column names ("OA11CD", "OA21CD", "oa_2011_cd" etc.). This
+    function looks at what columns exist and picks the right two -
+    one for the OA code, one for the MSOA code - so the rest of
+    the script doesn't have to care about which version we got.
+    """
     cols = lookup.columns.tolist()
 
     oa_col = None
@@ -140,12 +212,21 @@ def find_lookup_columns(lookup: pd.DataFrame) -> tuple:
 
 
 def convert(ons_path: str, output_path: str, lookup_path: str = None):
-    """Main conversion: ONS MSOA matrix -> OA-home to MSOA-work flow file."""
+    """
+    MAIN PIPELINE - takes the ONS national MSOA matrix and turns it
+    into the WECA OA-level flow file. Runs in 7 numbered sub-steps.
+    """
 
-    # 1. Load ONS matrix
+    # ---- Sub-step 1 -------------------------------------------------
+    # Read the big ONS matrix off disk into memory.
     ons = load_ons_matrix(ons_path)
 
-    # 2. Check which WofE MSOAs exist in the ONS matrix
+    # ---- Sub-step 2 -------------------------------------------------
+    # The ONS matrix covers all of England & Wales (~7,000 MSOAs).
+    # We only care about the ~150 MSOAs in WECA, so figure out which
+    # of our WOFE_MSOAS list actually appear in the ONS data.
+    # (Some may be missing if the file uses slightly different
+    # boundary versions, e.g. newer MSOAs created after 2011.)
     available_dest = [m for m in WOFE_MSOAS if m in ons.columns]
     available_orig = [m for m in WOFE_MSOAS if m in ons.index]
     missing_dest = set(WOFE_MSOAS) - set(available_dest)
@@ -162,17 +243,22 @@ def convert(ons_path: str, output_path: str, lookup_path: str = None):
 
     print(f"  Matched {len(available_orig)} origin MSOAs, {len(available_dest)} destination MSOAs")
 
-    # 3. Filter to WofE origins and destinations
+    # ---- Sub-step 3 -------------------------------------------------
+    # Slice the big national matrix down to just WECA.
+    # `wofe_matrix` is now ~150 x 150 instead of ~7000 x 7000.
     wofe_matrix = ons.loc[available_orig, available_dest].copy()
     print(f"  WofE sub-matrix: {wofe_matrix.shape[0]} x {wofe_matrix.shape[1]}")
 
-    # 4. Load OA-to-MSOA lookup
+    # ---- Sub-step 4 -------------------------------------------------
+    # Load the OA -> MSOA lookup so we know which Output Areas live
+    # inside each MSOA. After this, `wofe_lookup` has one row per OA
+    # in WECA with its parent MSOA code.
     cache = lookup_path or os.path.join(os.path.dirname(output_path) or ".", "oa_msoa_lookup_cache.csv")
     lookup = download_oa_msoa_lookup(cache if not lookup_path else lookup_path)
     oa_col, msoa_col = find_lookup_columns(lookup)
     print(f"  Using columns: OA={oa_col}, MSOA={msoa_col}")
 
-    # Filter lookup to WofE MSOAs only
+    # Keep only OAs whose parent MSOA is in WECA
     wofe_lookup = lookup[lookup[msoa_col].isin(available_orig)][[oa_col, msoa_col]].copy()
     wofe_lookup = wofe_lookup.drop_duplicates()
     print(f"  Found {len(wofe_lookup)} Output Areas in WofE MSOAs")
@@ -180,11 +266,24 @@ def convert(ons_path: str, output_path: str, lookup_path: str = None):
     if len(wofe_lookup) == 0:
         sys.exit("No OAs found for WofE MSOAs. Check the lookup file format.")
 
-    # 5. Count OAs per MSOA (for proportional distribution)
+    # ---- Sub-step 5 -------------------------------------------------
+    # For each MSOA, count how many OAs sit inside it.
+    # Example: MSOA E02002985 -> contains 5 OAs.
+    # We need this so when we split flows we divide by the right
+    # number of pieces.
     oa_counts = wofe_lookup.groupby(msoa_col)[oa_col].count().rename("n_oas")
 
-    # 6. Distribute MSOA flows to OA level
-    # For each OA, its flow to each destination MSOA = parent MSOA's flow / number of OAs in that MSOA
+    # ---- Sub-step 6 -------------------------------------------------
+    # THE ACTUAL DOWNSCALING.
+    # For every OA in WECA:
+    #   1. Find its parent MSOA's row in the matrix
+    #      (e.g. "100 commuters from MSOA A to MSOA B")
+    #   2. Divide that row by the number of OAs inside its parent
+    #      MSOA (so each OA inherits a fair share)
+    #   3. Round to integers
+    # The assumption is that flows are evenly distributed among the
+    # OAs inside an MSOA - which is rough, but the best you can do
+    # without finer-grained data.
     rows = []
     for _, row in wofe_lookup.iterrows():
         oa = row[oa_col]
@@ -192,8 +291,8 @@ def convert(ons_path: str, output_path: str, lookup_path: str = None):
         n_oas = oa_counts[msoa]
 
         if msoa in wofe_matrix.index:
-            msoa_flows = wofe_matrix.loc[msoa]
-            oa_flows = np.round(msoa_flows / n_oas).astype(int)
+            msoa_flows = wofe_matrix.loc[msoa]            # this MSOA's flow row
+            oa_flows = np.round(msoa_flows / n_oas).astype(int)  # split evenly
             oa_row = {"OA": oa}
             for dest_msoa in available_dest:
                 oa_row[dest_msoa] = oa_flows[dest_msoa]
@@ -202,12 +301,15 @@ def convert(ons_path: str, output_path: str, lookup_path: str = None):
     result = pd.DataFrame(rows)
     result = result.sort_values("OA").reset_index(drop=True)
 
-    # 7. Save
+    # ---- Sub-step 7 -------------------------------------------------
+    # Save the result. The output is what the R pipeline reads:
+    # OD_OAhome_MSOAwork_withinWofEonly.csv
     result.to_csv(output_path, index=False)
     print(f"\nDone! Saved {len(result)} OA rows x {len(available_dest)} destination MSOAs")
     print(f"Output: {output_path}")
 
-    # Summary stats
+    # Print quick stats so we can sanity-check the output didn't
+    # come out empty or zero-filled.
     total_flows = result[available_dest].sum().sum()
     nonzero_cells = (result[available_dest] > 0).sum().sum()
     print(f"  Total commuter flows: {total_flows:,.0f}")

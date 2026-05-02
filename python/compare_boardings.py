@@ -1,13 +1,39 @@
 """
-Compare MATSim simulated PT boardings with real ticket data (Route 7).
+=====================================================================
+ PURPOSE
+=====================================================================
+Compare MATSim's simulated bus boardings against real bus ticketing
+data for Route 7. Tells you whether the simulation is producing a
+realistic number of bus passengers at each stop and time of day.
 
-This script:
-1. Parses MATSim output_events.xml for PT boarding events
-2. Maps NaPTAN stop IDs to stop names using PTschedule
-3. Aggregates boardings into 15-minute bins (matching real data format)
-4. Compares simulated vs real boardings and produces plots
+HOW IT WORKS (5 numbered jobs, each clearly marked below)
+  Job 1: Read PTschedule4bph.xml so we know each stop's name & coords
+  Job 2: Read output_events.xml from the MATSim run, find every
+         time someone boarded a bus, record it
+  Job 3: Group those boardings into 15-minute time bins
+  Job 4: Read the real ticketing CSV (already in 15-min bins per stop)
+  Job 5: Match sim vs real on stop name, write CSVs + print summary
 
+INPUTS
+  - PTschedule4bph.xml      (stop_id -> name lookup)
+  - output_events.xml.gz    (huge MATSim event log, ~100+ MB)
+  - Ticket_7_260218_15min_counts.csv  (real boardings, pre-aggregated)
 
+OUTPUTS (all written to .../boarding_comparison/)
+  - boarding_comparison_by_stop_and_time.csv
+  - boarding_comparison_by_stop.csv
+  - boarding_comparison_by_time.csv
+  - synthetic_ticket_data_route6.csv  (every sim boarding, route 6)
+  - synthetic_ticket_data_route7.csv  (every sim boarding, route 7)
+  - matching report printed to console
+
+WHY STOP-NAME NORMALISATION MATTERS
+  Real CSV says: "Old Market Street (M3)"
+  MATSim says:   "Old Market Str"
+  Without normalisation these don't match and the boardings get
+  silently dropped from the comparison. The normalize_key() function
+  below squashes both into "old market street" so they line up.
+=====================================================================
 """
 
 import xml.etree.ElementTree as ET
@@ -19,24 +45,41 @@ from datetime import timedelta
 import re
 
 # ── Paths ──────────────────────────────────────────────────────────────
-BASE = os.path.dirname(os.path.abspath(__file__))
-PROJECT = os.path.abspath(os.path.join(BASE, ".."))
+# Resolve every input/output path relative to this script's location so
+# the script works no matter where Python is invoked from.
+BASE = os.path.dirname(os.path.abspath(__file__))           # python/
+PROJECT = os.path.abspath(os.path.join(BASE, ".."))         # repo root
 
-# Prefer .xml if present, otherwise use .xml.gz
+# MATSim writes both output_events.xml AND output_events.xml.gz.
+# Prefer the uncompressed one if it exists (faster to parse), else gz.
 _events_base = os.path.join(PROJECT, "scenarios", "weca", "simulation_output", "bus6or7_4bph", "output_events")
 EVENTS_FILE = _events_base + ".xml" if os.path.exists(_events_base + ".xml") else _events_base + ".xml.gz"
+
+# PT schedule = where stop names + coords live
 SCHEDULE_FILE = os.path.join(PROJECT, "scenarios", "weca", "PTschedule4bph.xml")
+
+# Real ticketing data, already aggregated into 15-min bins per stop.
+# (To switch to the raw filtered CSV you'd need to re-add a counting step.)
 REAL_DATA_FILE = os.path.join(PROJECT, "CSV files", "Ticket_7_260218_15min_counts.csv")
 
+# Where to write all comparison CSVs and (later) plots
 OUTPUT_DIR = os.path.join(PROJECT, "scenarios", "weca", "simulation_output", "bus6or7_4bph", "boarding_comparison")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-# ── Step 1: Build stop ID → name mapping from PT schedule ──────────
+# =====================================================================
+# JOB 1: Build a "stop ID -> stop name" lookup from PTschedule4bph.xml
+# =====================================================================
+# MATSim event records only contain stop IDs (e.g. "0100BRA10783").
+# We need the human name (e.g. "Nelson Street") to compare against the
+# ticketing data. So first we read the schedule once and build a dict.
+# Also keep coords (x, y) for each stop in case we need to plot later.
 print("Step 1: Reading PT schedule for stop names...")
-stop_names = {}
-stop_coords = {}  # id -> (x, y)
+stop_names = {}     # "0100BRA10783" -> "Nelson Street"
+stop_coords = {}    # "0100BRA10783" -> (358923, 173254)
 
-# Use iterparse for efficiency
+# iterparse = stream-read XML element by element so we don't load the
+# whole file into RAM (the schedule isn't huge but this is the
+# standard pattern for big MATSim XMLs).
 for event, elem in ET.iterparse(SCHEDULE_FILE, events=["end"]):
     if elem.tag == "stopFacility":
         sid = elem.get("id")
@@ -45,19 +88,35 @@ for event, elem in ET.iterparse(SCHEDULE_FILE, events=["end"]):
         y = float(elem.get("y", 0))
         stop_names[sid] = name
         stop_coords[sid] = (x, y)
-    elem.clear()
+    elem.clear()   # free memory after each element
 
 print(f"   Loaded {len(stop_names)} stop facilities")
 
-# Stop-name normalisation
-# Real ticket data uses formats like "Old Market Street (M3)" or
-# "Whitehall, Crofts End (A)". Schedule uses short forms like "Old Market Str".
-# We normalise both sides to a common key: lowercase, strip "(X4)" suffix,
-# strip leading "Area, " prefix, expand common abbreviations.
+# =====================================================================
+# STOP-NAME NORMALISATION
+# =====================================================================
+# The two data sources spell stop names differently. Without unifying
+# them, matching breaks silently.
+#
+# Examples (real -> schedule):
+#   "Old Market Street (M3)"        -> "Old Market Str"
+#   "Whitehall, Crofts End (A)"     -> "Crofts End"
+#   "City Centre, The Centre (C4)"  -> "The Centre"
+#   "Nelson Street (B5)"            -> "Nelson Street"
+#
+# We squash both sides to a common lowercase key by:
+#   1. removing any trailing parenthetical suffix     "(M3)" -> ""
+#   2. removing any leading "Area, " prefix           "Whitehall, " -> ""
+#   3. lowercasing everything
+#   4. expanding abbreviations:  str -> street, rd -> road, etc.
+#
+# After normalisation:
+#   "Old Market Street (M3)"        -> "old market street"
+#   "Old Market Str"                -> "old market street"   (match!)
 import re
 
-_PAREN_SUFFIX = re.compile(r"\s*\([^)]*\)\s*$")
-_AREA_PREFIX = re.compile(r"^[^,]+,\s*")
+_PAREN_SUFFIX = re.compile(r"\s*\([^)]*\)\s*$")   # trailing "(X4)"
+_AREA_PREFIX = re.compile(r"^[^,]+,\s*")          # leading "Area, "
 _ABBREV = {
     r"\bstr\b": "street",
     r"\brd\b": "road",
@@ -67,6 +126,7 @@ _ABBREV = {
 }
 
 def normalize_key(name: str) -> str:
+    """Squash a stop name into a common key for matching."""
     n = name.strip()
     n = _PAREN_SUFFIX.sub("", n)
     n = _AREA_PREFIX.sub("", n)
@@ -75,23 +135,43 @@ def normalize_key(name: str) -> str:
         n = re.sub(pat, rep, n)
     return n.strip()
 
-# ── Step 2: Extract PT boarding events from MATSim output ──────────
+# =====================================================================
+# JOB 2: Walk through MATSim's events file and find every bus boarding
+# =====================================================================
+# A MATSim run produces an XML file (output_events.xml or .gz) with
+# every event that happened during the simulated day - tens of millions
+# of lines.
+#
+# To detect a boarding we need TWO event types:
+#   "waitingForPt"        -> agent has arrived at a stop and is waiting
+#   "PersonEntersVehicle" -> agent has actually boarded a vehicle
+#
+# The trick: when we see PersonEntersVehicle, we look up the agent's
+# most recent waitingForPt to find WHICH stop they boarded at (the
+# vehicle event itself doesn't carry the stop ID).
+#
+# The vehicle ID encodes the route:
+#   "bus7_..." = Route 7
+#   "bus6_..." = Route 6
+# Anything else (e.g. unrelated PT vehicles) we ignore.
 print("Step 2: Parsing output_events.xml for PT boardings...")
 
-# We need two event types:
-#   waitingForPt  → tells us which stop the person is at, and which vehicle line
-#   PersonEntersVehicle → tells us the person actually boarded (and which bus vehicle)
-# The vehicle ID encodes the route: bus7* = Route 7, bus6* = Route 6
+# Holds the most recent stop where each agent was waiting.
+# Key = personId, Value = (time_s, stopId).
+person_waiting_at = {}
 
-# First pass: collect all waitingForPt events (person → stop)
-person_waiting_at = {}  # person -> (time_seconds, atStop)
-boardings = []  # list of (time_secs, stop_id, stop_name, route)
+# Final list of boardings we'll write out as "synthetic ticket data".
+# Each entry: (time_s, stop_id, stop_name, route).
+boardings = []
 
 print("   Scanning events (this may take a minute for 119MB file)...")
 event_count = 0
 boarding_count = 0
 
+# Open the events file. MATSim writes both plain XML and gzipped XML;
+# handle either transparently.
 _events_stream = gzip.open(EVENTS_FILE, "rb") if EVENTS_FILE.endswith(".gz") else open(EVENTS_FILE, "rb")
+
 for event, elem in ET.iterparse(_events_stream, events=["end"]):
     if elem.tag != "event":
         elem.clear()
@@ -100,38 +180,47 @@ for event, elem in ET.iterparse(_events_stream, events=["end"]):
     etype = elem.get("type")
 
     if etype == "waitingForPt":
+        # Agent has arrived at a stop. Remember it for when they board.
         person = elem.get("person")
         at_stop = elem.get("atStop")
         time_s = float(elem.get("time", 0))
         person_waiting_at[person] = (time_s, at_stop)
 
     elif etype == "PersonEntersVehicle":
+        # Agent has boarded a vehicle. Check if it's one of our buses.
         person = elem.get("person")
         vehicle = elem.get("vehicle", "")
 
-        # Only count transit vehicles (bus6* or bus7*)
         if vehicle.startswith("bus7") or vehicle.startswith("bus6"):
             if person in person_waiting_at:
                 wait_time, at_stop = person_waiting_at[person]
 
-                # Determine route from vehicle ID
+                # Tag the route from the vehicle ID prefix
                 route = "7" if vehicle.startswith("bus7") else "6"
 
                 sname = stop_names.get(at_stop, at_stop)
                 boardings.append((wait_time, at_stop, sname, route))
                 boarding_count += 1
+                # Forget this agent so we don't double-count if they
+                # transfer immediately.
                 del person_waiting_at[person]
 
     event_count += 1
+    # Print progress every 500k events so the user knows it's still alive
     if event_count % 500000 == 0:
         print(f"   ... processed {event_count:,} events, {boarding_count} boardings so far")
 
-    elem.clear()
+    elem.clear()  # free memory after each element
 
 print(f"   Total events processed: {event_count:,}")
 print(f"   Total PT boardings found: {boarding_count}")
 
-# ── Step 3: Separate Route 7 boardings and bin into 15-min windows ──
+# =====================================================================
+# JOB 3: Split boardings by route + bin into 15-minute time slots
+# =====================================================================
+# The real ticketing data is bucketed in 15-minute windows
+# (00:00:00, 00:15:00, 00:30:00, ...). We have to bin the simulated
+# boardings the same way before they can be compared.
 route7_boardings = [b for b in boardings if b[3] == "7"]
 route6_boardings = [b for b in boardings if b[3] == "6"]
 print(f"\n   Route 7 boardings: {len(route7_boardings)}")
