@@ -25,6 +25,7 @@ import org.matsim.core.config.groups.RoutingConfigGroup;
 import org.matsim.core.controler.Controler;
 import org.matsim.core.controler.OutputDirectoryHierarchy.OverwriteFileSetting;
 import org.matsim.core.scenario.ScenarioUtils;
+import org.matsim.simwrapper.SimWrapperModule;
 
 /**
  * @author nagel
@@ -62,7 +63,10 @@ public class RunMatsim{
 
 //		controler.addOverridingModule( new OTFVisLiveModule() ) ;
 
-//		controler.addOverridingModule( new SimWrapperModule() );
+		// Enable SimWrapper - generates an interactive HTML dashboard
+		// (mode share, trip distances, PT, agent map) in the output folder.
+		// Open the index.html that gets created after the run finishes.
+		controler.addOverridingModule( new SimWrapperModule() );
 		
 		// ---
 		

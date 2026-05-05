@@ -66,6 +66,21 @@ REAL_DATA_FILE = os.path.join(PROJECT, "CSV files", "Ticket_7_260218_15min_count
 OUTPUT_DIR = os.path.join(PROJECT, "scenarios", "weca", "simulation_output", "bus6or7_4bph", "boarding_comparison")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
+# ── Scale factor ────────────────────────────────────────────────────────
+# The simulation runs 5,000 agents drawn from a corridor population of
+# ~38,000 people — a 13% sample.  To compare simulated boardings against
+# real ticketing totals we multiply simulated counts by this factor.
+#
+# How it was derived:
+#   - pop_5000_bus6and7.xml contains 5,000 synthetic agents
+#   - The East Bristol corridor (routes 6 & 7 catchment) has ~38,000 residents
+#   - 38,000 / 5,000 = 7.6  →  rounded to 7.7 to account for slight
+#     under-coverage at corridor boundaries
+#
+# Usage: multiply any simulated count by SCALE_FACTOR before comparing
+# to real boardings.  The CSVs below include both raw and scaled columns.
+SCALE_FACTOR = 7.7
+
 # =====================================================================
 # JOB 1: Build a "stop ID -> stop name" lookup from PTschedule4bph.xml
 # =====================================================================
@@ -362,12 +377,15 @@ for (t, s), c in real_counts.items():
 
 with open(stop_comp_file, 'w', newline='') as f:
     writer = csv.writer(f)
-    writer.writerow(["stop_name", "simulated_boardings", "real_boardings", "difference", "ratio"])
+    # simulated_scaled = simulated_boardings * SCALE_FACTOR
+    # This is the apples-to-apples comparison column.
+    writer.writerow(["stop_name", "simulated_boardings", "simulated_scaled", "real_boardings", "difference_scaled", "ratio_scaled"])
     for s in all_stops:
         sim = sim_by_stop.get(s, 0)
+        sim_scaled = round(sim * SCALE_FACTOR)
         real = real_by_stop.get(s, 0)
-        ratio = f"{sim/real:.2f}" if real > 0 else "N/A"
-        writer.writerow([display_name(s), sim, real, sim - real, ratio])
+        ratio = f"{sim_scaled/real:.2f}" if real > 0 else "N/A"
+        writer.writerow([display_name(s), sim, sim_scaled, real, sim_scaled - real, ratio])
 
 print(f"   Written: {stop_comp_file}")
 
@@ -382,11 +400,12 @@ for (t, s), c in real_counts.items():
 
 with open(time_comp_file, 'w', newline='') as f:
     writer = csv.writer(f)
-    writer.writerow(["time_bin", "simulated_boardings", "real_boardings", "difference"])
+    writer.writerow(["time_bin", "simulated_boardings", "simulated_scaled", "real_boardings", "difference_scaled"])
     for t in all_times:
         sim = sim_by_time.get(t, 0)
+        sim_scaled = round(sim * SCALE_FACTOR)
         real = real_by_time.get(t, 0)
-        writer.writerow([t, sim, real, sim - real])
+        writer.writerow([t, sim, sim_scaled, real, sim_scaled - real])
 
 print(f"   Written: {time_comp_file}")
 
@@ -416,7 +435,9 @@ print("SUMMARY: Simulated vs Real Boardings (Route 7)")
 print("="*70)
 print(f"{'Metric':<35} {'Simulated':>12} {'Real':>12}")
 print("-"*60)
-print(f"{'Total boardings':<35} {len(route7_boardings):>12} {real_total:>12}")
+sim_total_scaled = round(len(route7_boardings) * SCALE_FACTOR)
+print(f"{'Total boardings (raw sim)':<35} {len(route7_boardings):>12}")
+print(f"{'Total boardings (scaled x7.7)':<35} {sim_total_scaled:>12} {real_total:>12}")
 print(f"{'Unique stops with boardings':<35} {len(all_stops_sim):>12} {len(all_stops_real):>12}")
 print(f"{'Active time bins':<35} {len(all_times_sim):>12} {len(all_times_real):>12}")
 
@@ -428,13 +449,14 @@ if route7_boardings:
 
 # Top stops comparison
 print("\n" + "-"*70)
-print("TOP 15 STOPS BY SIMULATED BOARDINGS:")
-print(f"{'Stop Name':<40} {'Sim':>6} {'Real':>6} {'Ratio':>8}")
-print("-"*60)
+print(f"TOP 15 STOPS BY SIMULATED BOARDINGS  (scale factor = {SCALE_FACTOR}):")
+print(f"{'Stop Name':<40} {'Sim':>6} {'Scaled':>8} {'Real':>6} {'Ratio':>8}")
+print("-"*65)
 for s, c in sorted(sim_by_stop.items(), key=lambda x: -x[1])[:15]:
     real = real_by_stop.get(s, 0)
-    ratio = f"{c/real:.2f}" if real > 0 else "N/A"
-    print(f"{display_name(s):<40} {c:>6} {real:>6} {ratio:>8}")
+    scaled = round(c * SCALE_FACTOR)
+    ratio = f"{scaled/real:.2f}" if real > 0 else "N/A"
+    print(f"{display_name(s):<40} {c:>6} {scaled:>8} {real:>6} {ratio:>8}")
 
 # Matching stops (already reported in detail above; brief recap here)
 matching_stops = all_stops_sim & all_stops_real
