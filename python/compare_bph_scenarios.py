@@ -1,41 +1,11 @@
 """
-=====================================================================
- PURPOSE
-=====================================================================
-Replicate Tom Alexander's 3-scenario frequency analysis:
-  Scenario 1 - 2 buses per hour (every 30 min)
-  Scenario 2 - 4 buses per hour (every 15 min)   ← main validation run
-  Scenario 3 - 6 buses per hour (every 10 min)
+compare_bph_scenarios.py
+Compare bus patronage across 3 frequency scenarios (2 / 4 / 6 bph).
+Reads output_events.xml.gz from each scenario and produces 4 plots
+in python/bph_comparison/.  Run after all three simulations are done.
 
-Produces 4 plots (matching Tom's analysis):
-  Plot 1: Patronage per individual bus journey (bar chart per vehicle)
-  Plot 2: Stop-by-stop boarding totals (bar chart, all stops)
-  Plot 3: Total boardings by scenario (grouped bar: route 6 vs route 7)
-  Plot 4: Mode shift — % change in trips by mode between 2bph and 6bph
-
-HOW IT WORKS
-  For plots 1–3: reads output_events.xml(.gz) from each scenario folder,
-    finds every bus boarding event, aggregates by vehicle / stop / scenario.
-  For plot 4: reads output_trips.csv from 2bph and 6bph scenarios,
-    counts trips per mode, calculates % change.
-
-INPUTS (all under scenarios/weca/simulation_output/)
-  bus6or7_2bph/output_events.xml(.gz)   ← run with bus6or7_config_2bph.xml
-  bus6or7_4bph/output_events.xml(.gz)   ← current run (already done)
-  bus6or7_6bph/output_events.xml(.gz)   ← run with bus6or7_config_6bph.xml
-  bus6or7_2bph/output_trips.csv         ← for mode shift plot
-  bus6or7_6bph/output_trips.csv         ← for mode shift plot
-
-OUTPUTS (written to python/bph_comparison/)
-  plot1_patronage_per_bus.html           ← interactive plotly
-  plot2_boardings_by_stop.html
-  plot3_patronage_by_scenario.html
-  plot4_mode_shift.png
-
-RUN
   cd C:\\Users\\ek23960\\Documents\\GitHub\\WECA-MATSIM
   python python\\compare_bph_scenarios.py
-=====================================================================
 """
 
 import xml.etree.ElementTree as ET
@@ -66,7 +36,7 @@ except ImportError:
 # ── Paths ───────────────────────────────────────────────────────────────
 BASE    = os.path.dirname(os.path.abspath(__file__))   # python/
 PROJECT = os.path.abspath(os.path.join(BASE, ".."))    # repo root
-SIM_ROOT = os.path.join(PROJECT, "scenarios", "weca", "simulation_output")
+SIM_ROOT = os.path.join(PROJECT, "simulation_output")
 
 # Three scenarios to compare
 SCENARIOS = {
@@ -81,8 +51,8 @@ SCHEDULE_FILE = os.path.join(PROJECT, "scenarios", "weca", "PTschedule4bph.xml")
 OUTPUT_DIR = os.path.join(BASE, "bph_comparison")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-# ── Scale factor (13% sample → full population) ─────────────────────────
-SCALE_FACTOR = 7.7
+# ── Scale factor (10% sample → full population, flowCapacityFactor=0.1) ──
+SCALE_FACTOR = 10.0
 
 # =====================================================================
 # HELPER: Stop-name normalisation (same logic as compare_boardings.py)
@@ -348,7 +318,7 @@ if HAS_PLOTLY:
     ))
     fig.update_layout(
         barmode="group",
-        title="Does patronage increase with more frequent buses?<br><sub>Raw sim counts (5000 agents; multiply by 7.7 for full-population estimate)</sub>",
+        title="Does patronage increase with more frequent buses?<br><sub>Raw sim counts (5000 agents = 10% sample; multiply by 10 for full-population estimate)</sub>",
         xaxis_title="Bus frequency scenario",
         yaxis_title="Passengers boarding per day (raw sim)",
         template="plotly_white",

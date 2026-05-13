@@ -832,7 +832,7 @@
 
     <module name="subtourModeChoice">
         <!-- Only for backwards compatibility.  Defines if only trips from modes list should change mode, or all trips.  Options: fromAllModesToSpecifiedModes fromSpecifiedModesToSpecifiedModes  -->
-        <param name="behavior" value="fromSpecifiedModesToSpecifiedModes"/>
+        <param name="behavior" value="fromAllModesToSpecifiedModes"/>
         <!-- Bus-only validation: real ticketing data is bus-only, so restrict agents to pt+walk so the comparison is like-for-like. -->
         <param name="chainBasedModes" value=""/>
         <param name="considerCarAvailability" value="false"/>

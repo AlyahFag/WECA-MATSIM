@@ -334,7 +334,7 @@
             <param name="subpopulation" value="null"/>
             <param name="utilityOfLineSwitch" value="-1.0"/>
             <param name="waiting" value="1.5"/>
-            <param name="waitingPt" value="2.0"/>
+            <param name="waitingPt" value="-1.0"/>
 <!--            dummy           -->
             <parameterset type="activityParams">
                 <param name="activityType" value="dummy"/>
@@ -559,11 +559,11 @@
 <!--                <param name="monetaryDistanceRate" value="10.0"/>-->
             </parameterset>
             <parameterset type="modeParams">
-                <param name="constant" value="0.0"/>
+                <param name="constant" value="1.5"/>
 <!--                <param name="dailyMonetaryConstant" value="0.0"/>-->
                 <param name="dailyUtilityConstant" value="0.0"/>
                 <param name="marginalUtilityOfDistance_util_m" value="0"/>
-                <param name="marginalUtilityOfTraveling_util_hr" value="0"/>
+                <param name="marginalUtilityOfTraveling_util_hr" value="-0.5"/>
                 <param name="mode" value="pt"/>
 <!--                <param name="monetaryDistanceRate" value="0.0"/>-->
             </parameterset>
@@ -571,8 +571,8 @@
                 <param name="constant" value="0.0"/>
 <!--                <param name="dailyMonetaryConstant" value="0.0"/>-->
                 <param name="dailyUtilityConstant" value="0.0"/>
-                <param name="marginalUtilityOfDistance_util_m" value="-0.000001"/>
-                <param name="marginalUtilityOfTraveling_util_hr" value="-1.0"/>
+                <param name="marginalUtilityOfDistance_util_m" value="-0.00001"/>
+                <param name="marginalUtilityOfTraveling_util_hr" value="-3.0"/>
                 <param name="mode" value="walk"/>
 <!--                <param name="monetaryDistanceRate" value="0.0"/>-->
             </parameterset>
@@ -832,7 +832,7 @@
 
     <module name="subtourModeChoice">
         <!-- Only for backwards compatibility.  Defines if only trips from modes list should change mode, or all trips.  Options: fromAllModesToSpecifiedModes fromSpecifiedModesToSpecifiedModes  -->
-        <param name="behavior" value="fromSpecifiedModesToSpecifiedModes"/>
+        <param name="behavior" value="fromAllModesToSpecifiedModes"/>
         <!-- Bus-only validation: real ticketing data is bus-only, so restrict agents to pt+walk so the comparison is like-for-like. -->
         <param name="chainBasedModes" value=""/>
         <param name="considerCarAvailability" value="false"/>
