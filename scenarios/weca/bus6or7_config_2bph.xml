@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE config SYSTEM "http://www.matsim.org/files/dtd/config_v2.dtd">
 <config>
 
@@ -168,12 +168,12 @@
         <!-- Default=0. First Iteration of a simulation. -->
         <param name="firstIteration" value="0"/>
         <!-- Default=1000. Last Iteration of a simulation. -->
-        <param name="lastIteration" value="2"/>
+        <param name="lastIteration" value="50"/>
         <!-- Defines which mobility simulation will be used. Currently supported: qsim JDEQSim
         Depending on the chosen mobsim, you'll have to add additional config modules to configure the corresponding mobsim.
         For 'qsim', add a module 'qsim' to the config. -->
         <param name="mobsim" value="qsim"/>
-        <param name="outputDirectory" value="simulation_output/bus6or7_4bph"/>
+        <param name="outputDirectory" value="simulation_output/bus6or7_2bph"/>
         <!-- Possible values: failIfDirectoryExists, overwriteExistingFiles, deleteDirectoryIfExists -->
         <param name="overwriteFiles" value="deleteDirectoryIfExists"/>
         <!-- The type of routing (least cost path) algorithm used, may have the values: Dijkstra, FastDijkstra, AStarLandmarks or FastAStarLandmarks -->
@@ -286,7 +286,7 @@
         <param name="randomSeed" value="99"/>
     </module>
     <module name="households">
-        <param name="inputFile" value=""/>
+        <param name="inputFile" value="null"/>
         <param name="inputHouseholdAttributesFile" value="null"/>
         <param name="insistingOnUsingDeprecatedHouseholdsAttributeFile" value="false"/>
     </module>
@@ -640,7 +640,7 @@
         <!-- The Coordinates Reference System in which the coordinates are expressed in the input file. At import, the coordinates will be converted to the coordinate system defined in "global", and willbe converted back at export. If not specified, no conversion happens. -->
         <param name="inputCRS" value="null"/>
         <param name="inputPersonAttributesFile" value="null"/>
-        <param name="inputPlansFile" value="bus6or7_5k.xml"/>
+        <param name="inputPlansFile" value="pop_5000_bus6and7.xml"/>
         <param name="insistingOnUsingDeprecatedPersonAttributeFile" value="false"/>
         <!-- Defines how routes are stored in memory. Currently supported: LinkNetworkRoute, CompressedNetworkRoute. -->
         <param name="networkRouteType" value="LinkNetworkRoute"/>
@@ -650,10 +650,8 @@
     <module name="planscalcroute">
         <!-- Some typical teleportation routing params are set by default, such as for walk and bike.  Setting this switch to "true" will clear them.  Note that this will also clear settings for helper modes such as for non_network_walk -->
         <param name="clearDefaultTeleportedModeParams" value="false"/>
-        <!-- Disable car network consistency check: WofEnet has mode-restricted links (e.g. pedestrian) causing unreachable car components -->
-        <param name="networkRouteConsistencyCheck" value="disable"/>
         <!-- All the modes for which the router is supposed to generate network routes (like car) -->
-        <param name="networkModes" value="car,car_passenger,truck"/>
+        <param name="networkModes" value="car"/>
         <!-- strength of the randomness for the utility of money in routing under toll.  Leads to Pareto-optimal route with randomly drawn money-vs-other-attributes tradeoff. Technically the width parameter of a log-normal distribution. 3.0 seems to be a good value.  -->
         <param name="routingRandomness" value="0.0"/>
         <parameterset type="teleportedModeParameters">
@@ -677,7 +675,19 @@
             <param name="teleportedModeSpeed" value="1.2"/>
         </parameterset>
     </module>
-    <!-- ptCounts module removed: not loaded in matsim-example-project (requires matsim-analysis contrib). Add contrib if you need PT boarding/alighting validation. -->
+    <!-- ptCounts module removed: not supported in MATSim 2025.0 -->
+    <!--
+    <module name="ptCounts">
+        <param name="countsScaleFactor" value="1.0"/>
+        <param name="distanceFilter" value="null"/>
+        <param name="distanceFilterCenterNode" value="null"/>
+        <param name="inputAlightCountsFile" value="null"/>
+        <param name="inputBoardCountsFile" value="null"/>
+        <param name="inputOccupancyCountsFile" value="null"/>
+        <param name="outputformat" value="null"/>
+        <param name="ptCountsInterval" value="10"/>
+    </module>
+    -->
 
     <!-- parkingCost removed: not in standard MATSim; network has no parking cost attributes -->
     <!--
@@ -822,13 +832,11 @@
 
     <module name="subtourModeChoice">
         <!-- Only for backwards compatibility.  Defines if only trips from modes list should change mode, or all trips.  Options: fromAllModesToSpecifiedModes fromSpecifiedModesToSpecifiedModes  -->
-        <param name="behavior" value="fromSpecifiedModesToSpecifiedModes"/>
-        <!-- Defines the chain-based modes, seperated by commas -->
-        <param name="chainBasedModes" value="car,bike"/>
-        <!-- Defines whether car availability must be considered or not. A agent has no car only if it has no license, or never access to a car -->
-        <param name="considerCarAvailability" value="true"/>
-        <!-- Defines all the modes available, including chain-based modes, seperated by commas -->
-        <param name="modes" value="car,pt,bike,walk"/>
+        <param name="behavior" value="fromAllModesToSpecifiedModes"/>
+        <!-- Bus-only validation: real ticketing data is bus-only, so restrict agents to pt+walk so the comparison is like-for-like. -->
+        <param name="chainBasedModes" value=""/>
+        <param name="considerCarAvailability" value="false"/>
+        <param name="modes" value="pt,walk"/>
     </module>
 
     <module name="swissRailRaptor">
@@ -889,14 +897,14 @@
         <!-- Comma-separated list of transportation modes that are handled as transit. Defaults to 'pt'. -->
         <param name="transitModes" value="pt"/>
         <!-- Input file containing the transit schedule to be simulated. -->
-        <param name="transitScheduleFile" value="PTschedule4bph.xml"/>
+        <param name="transitScheduleFile" value="pt/PTschedule2bph.xml"/>
         <!-- Optional input file containing additional attributes for transit stop facilities, stored as ObjectAttributes. -->
         <param name="transitStopsAttributesFile" value="null"/>
         <!-- Set this parameter to true if transit should be simulated, false if not. -->
         <param name="useTransit" value="true"/>
         <param name="usingTransitInMobsim" value="true"/>
         <!-- Input file containing the vehicles used by the departures in the transit schedule. -->
-        <param name="vehiclesFile" value="vehicles4bph.xml"/>
+        <param name="vehiclesFile" value="pt/vehicles2bph.xml"/>
     </module>
     <!--<module name="transitRouter">
         &lt;!&ndash; additional time the router allocates when a line switch happens. Can be interpreted as a 'safety' time that agents need to safely transfer from one line to another &ndash;&gt;
@@ -912,7 +920,7 @@
     </module>-->
     <module name="travelTimeCalculator">
         <!-- (only for backwards compatibility; only used if separateModes==false && + filterModes==true)  Transport modes that will be respected by the travel time collector. 'car' is default which includes also buses from the pt simulation module. -->
-        <param name="analyzedModes" value="car,truck,car_passenger"/>
+        <param name="analyzedModes" value="car"/>
         <param name="calculateLinkToLinkTravelTimes" value="false"/>
         <param name="calculateLinkTravelTimes" value="true"/>
         <!-- (only for backwards compatiblity; only used if separateModes==false)  Only modes included in analyzedModes are included. -->
@@ -925,6 +933,9 @@
         <param name="travelTimeAggregator" value="optimistic"/>
         <!-- The size of the time bin (in sec) into which the link travel times are aggregated for the router -->
         <param name="travelTimeBinSize" value="900"/>
+        <!-- possible values: TravelTimeCalculatorArray TravelTimeCalculatorHashMap  -->
+        <!-- travelTimeCalculator removed: not supported in MATSim 2025.0 -->
+        <!-- <param name="travelTimeCalculator" value="TravelTimeCalculatorArray"/> -->
         <!-- How to deal with link entry times at different positions during the time bin. Currently supported: average, linearinterpolation -->
         <param name="travelTimeGetter" value="average"/>
     </module>

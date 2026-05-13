@@ -15,9 +15,11 @@ hs_err_pid*
 *.iml
 
 # MATSim simulation outputs (large, regenerable)
+# Each run is archived to C:\Users\ek23960\Documents\Code Runs\<date> by run_and_archive.bat
 /output/
 /simulation_output/
 /test/output/
+scenarios/weca/simulation_output/
 
 # Compressed files (large)
 *.gz
