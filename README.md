@@ -1,216 +1,239 @@
-# WECA-MATSIM
+# WECA-MATSim
 
-West of England Combined Authority (WECA) MATSim Transport Simulation and Analysis Pipeline.
-
-Agent-based transport simulation for the West of England region using [MATSim](https://matsim.org/), with Python and R post-processing analysis, real bus ticketing validation, and privacy-enhancing techniques.
+Agent-based transport simulation for the West of England (Bristol area), built on [MATSim](https://matsim.org/).  
+Models bus routes 6 & 7 and validates simulated passenger boardings against real First West of England ticketing data.
 
 ---
 
-## Project Structure
+## What this project does
+
+1. **Generates a synthetic population** — agents living along the bus 6 & 7 corridor, each with a home location, a work destination in Bristol city centre, and a realistic morning commute time
+2. **Runs the MATSim simulation** — agents travel through the West of England road and PT network, learning the best mode and route over many iterations
+3. **Compares results against real data** — simulated bus boardings at each stop and time of day are compared against Route 7 ticketing records
+4. **Tests frequency scenarios** — runs at 2, 4, and 6 buses per hour to see how patronage changes with frequency
+
+---
+
+## Folder guide
 
 ```
 WECA-MATSIM/
 │
-├── pom.xml                                ← Maven build (MATSim 2025.0, Java 21)
-├── all_ops_ticketer_feb_wk1.csv           ← Real bus ticketing data (Feb week 1)
+├── scenarios/weca/              ← SIMULATION INPUTS — everything MATSim needs to run
+│   │
+│   ├── WofEnet.xml              ← Road and PT network for the whole West of England (21 MB)
+│   │                               Contains every road link, junction, and bus stop
+│   │                               coordinate (EPSG:27700 / British National Grid)
+│   │
+│   ├── pop_5000_bus6and7.xml    ← POPULATION — 5,000 synthetic agents
+│   │                               Each agent has:
+│   │                                 home location (along bus 6 & 7 corridor)
+│   │                                 work destination (Bristol city centre bus stop)
+│   │                                 morning departure ~07:45, return ~17:00
+│   │                                 mode = pt (bus) for both trips
+│   │                               Built by R scripts, finalised by fix_population.py
+│   │
+│   ├── population_newONS.xml    ← Alternative larger population (ONS-based, all modes)
+│   │
+│   ├── bus6or7_config.xml       ← MAIN CONFIG — 4 buses/hr (run this in Eclipse)
+│   ├── bus6or7_config_2bph.xml  ← Config variant — 2 buses/hr
+│   ├── bus6or7_config_6bph.xml  ← Config variant — 6 buses/hr
+│   │
+│   ├── PTschedule4bph.xml       ← Bus 6 & 7 timetable at 4 buses/hr
+│   │                               Contains every stop name, stop coordinate,
+│   │                               departure times, and route links
+│   ├── PTschedule6bph.xml       ← Bus 6 & 7 timetable at 6 buses/hr
+│   ├── vehicles4bph.xml         ← Bus vehicle definitions (capacity, type) — 4bph
+│   ├── vehicles6bph.xml         ← Bus vehicle definitions — 6bph
+│   │
+│   └── pt/                      ← Additional timetable variants (provided by Tom)
+│       ├── PTschedule1bph.xml   ← 1 bus/hr timetable
+│       ├── PTschedule2bph.xml   ← 2 buses/hr timetable   ← used by 2bph config
+│       ├── PTschedule6bph.xml   ← 6 buses/hr copy
+│       ├── vehicles1bph.xml
+│       ├── vehicles2bph.xml     ← used by 2bph config
+│       └── vehicles6bph.xml
+│
+├── matsim_wofe/                 ← POPULATION BUILDER — how the agents were created
+│   │
+│   ├── r/                       ← R scripts that generate the population
+│   │   ├── pop_plans.R          ← Step 1: samples agents from census Output Areas
+│   │   │                           served by bus 6 & 7; assigns each a home coordinate
+│   │   │                           and a daily plan (home → work → home)
+│   │   ├── write_pop_xml.R      ← Step 2: exports the R dataframe to MATSim XML format
+│   │   └── pop_expander.R       ← Scales population up or down in size
+│   │
+│   └── pop_data_frame/          ← Population data files
+│       ├── pop_5000_bus6and7.rds    ← Population as R dataframe (R format, source data)
+│       ├── pop_5000_bus6and7.xml    ← Same population as MATSim XML
+│       └── population_newONS.xml    ← Full ONS-based population (all modes)
+│
+├── python/                      ← ANALYSIS SCRIPTS — run after the simulation
+│   │
+│   ├── fix_population.py        ← Step 3 of population build: sets realistic departure
+│   │                               times (~07:45), moves work destinations to city-centre
+│   │                               bus stops, sets mode = pt
+│   │                               → writes to scenarios/weca/pop_5000_bus6and7.xml
+│   │
+│   ├── compare_boardings.py     ← MAIN COMPARISON: reads simulation events, counts bus
+│   │                               boardings at each stop, compares to real ticketing data
+│   │                               Usage: python compare_boardings.py --run-dir simulation_output/bus6or7_4bph
+│   │                               Output: boarding_comparison/ folder inside the run directory
+│   │
+│   ├── plot_boarding_comparison.py  ← Generates 4 plots from the comparison CSVs:
+│   │                                   - Boardings by time of day (15-min bars)
+│   │                                   - Boardings by stop (top 25, horizontal bars)
+│   │                                   - Scatter plot: sim vs real per stop (with r value)
+│   │                                   - Cumulative boardings through the day
+│   │
+│   ├── compare_bph_scenarios.py ← Compares patronage across 2 / 4 / 6 bph scenarios
+│   │                               Run after all three simulations are complete
+│   │
+│   ├── parse_matsim_events.py   ← Converts events XML to parquet/CSV for faster analysis
+│   ├── plot_simulation_outputs.py   ← Score, mode share, leg distance graphs
+│   ├── plot_link_flow.py        ← Traffic flow on individual road links
+│   ├── plot_events_heatmaps.py  ← Agent activity heatmaps by time and mode
+│   ├── extract_trip_stats.py    ← Trips by mode, travel times, bus boardings by hour
+│   ├── plot_pt_graphs.py        ← Boardings per bus journey, patronage by route
+│   │
+│   ├── ticketing_analysis.py    ← Analyses the real ticketing CSV: maps, charts, heatmaps
+│   ├── compare_temporal_patterns.py  ← Overlays normalised sim vs real time curves
+│   ├── map_stops_vs_network.py  ← Shows which real bus stops are inside the model boundary
+│   │
+│   ├── apply_dp_population.py        ← Differential privacy noise on population coordinates
+│   ├── apply_kanonymity_ticketing.py ← k-anonymity grid snapping on ticketing data
+│   ├── create_dashboard.py           ← HTML dashboard: real bus data vs MATSim outputs
+│   └── run_analysis.py               ← Runs the full analysis pipeline from one command
 │
 ├── src/
-│   ├── main/java/org/matsim/             ← MATSim Java simulation
-│   │   ├── project/RunMatsim.java         ← Main entry point
-│   │   ├── project/RunMatsimApplication.java
-│   │   └── gui/MATSimGUI.java             ← GUI launcher
-│   ├── main/R/                            ← R analysis scripts (22 scripts)
-│   │   ├── linkFlow.R                     ← Link flow time-series (xts)
-│   │   ├── linkFlow_lubridate.R           ← Link flow violin plots + traffic maps
-│   │   ├── linkFlow2.R                    ← Updated link flow (excludes buses)
-│   │   ├── agentPlansHeatmap.R            ← Agent activity heatmaps
-│   │   ├── accessibilityAnalysis.R        ← Accessibility scoring
-│   │   ├── popPlots.R / popGGmap.R        ← Population visualisation
-│   │   ├── getEventsDF.R                  ← Events XML to dataframe
-│   │   └── pt/                            ← Public transport analysis
-│   │       ├── boardingCount.R            ← Bus boardings per stop
-│   │       ├── bphComparison.R            ← Compare frequencies (2/4/6 bph)
-│   │       ├── bubbleMap.R                ← Boarding bubble maps
-│   │       └── modeShift.R               ← Mode shift analysis
-│   ├── main/python/                       ← Placeholder (scripts in python/)
-│   └── test/java/                         ← JUnit tests
+│   ├── main/java/org/matsim/    ← JAVA SIMULATION CODE
+│   │   ├── project/RunMatsim.java   ← Entry point — run this in Eclipse to start simulation
+│   │   └── gui/MATSimGUI.java       ← GUI launcher
+│   └── main/R/                  ← R ANALYSIS (post-simulation)
+│       ├── linkFlow_lubridate.R ← Traffic flow violin plots
+│       ├── agentPlansHeatmap.R  ← Agent activity heatmaps
+│       └── pt/
+│           ├── boardingCount.R  ← Bus boardings per stop (R version)
+│           └── bphComparison.R  ← Compare bus frequencies (R version)
 │
-├── python/                                ← Python analysis pipeline (21 scripts)
-│   ├── run_analysis.py                    ← Master pipeline runner
-│   ├── config_analysis.yaml               ← Pipeline configuration
-│   ├── requirements.txt                   ← Python dependencies
-│   ├── run_all.bat / run_all.ps1          ← Windows runners
-│   │
-│   ├── parse_matsim_events.py             ← Events XML/gz to parquet/CSV
-│   ├── plot_link_flow.py                  ← Link flow violin (like R version)
-│   ├── plot_simulation_outputs.py         ← Score, mode share, leg histogram graphs
-│   ├── plot_events_heatmaps.py            ← Agent activity + mode heatmaps
-│   ├── plot_activity_timeline.py          ← Individual agent timelines
-│   ├── extract_trip_stats.py              ← Trips by mode, travel time, bus boardings
-│   ├── plot_pt_graphs.py                  ← PT-specific analysis
-│   │
-│   ├── ticketing_analysis.py              ← Real ticketing: maps, charts, heatmaps
-│   ├── compare_bus_frequency.py           ← Compare patronage across frequencies
-│   ├── compare_simulated_patronage.py     ← Real vs simulated (reads R .rds)
-│   ├── compare_temporal_patterns.py       ← Normalised temporal shape validation
-│   ├── map_stops_vs_network.py            ← Real stops inside/outside model boundary
-│   │
-│   ├── apply_dp_population.py             ← Laplace differential privacy on coords
-│   ├── apply_kanonymity_ticketing.py      ← k-anonymity grid snapping
-│   ├── create_dashboard.py                ← HTML dashboard (real vs simulated)
-│   └── create_matsim_interactive_html.py  ← Interactive visualisation
+├── notebooks/                   ← JUPYTER NOTEBOOKS — exploratory analysis
+│   ├── 01_Demand_Operations.ipynb
+│   ├── 02_Financial_Analysis.ipynb
+│   ├── 03_Geospatial_Analysis.ipynb
+│   ├── 04_Passenger_Demographics.ipynb
+│   ├── 05_Network_OD_Analysis.ipynb
+│   └── 06_Data_Privacy_Audit.ipynb
 │
-├── notebooks/                             ← Jupyter analysis notebooks
-│   ├── 01_Demand_Operations.ipynb         ← Demand and operations analysis
-│   ├── 02_Financial_Analysis.ipynb        ← Financial analysis
-│   ├── 03_Geospatial_Analysis.ipynb       ← Geospatial analysis
-│   ├── 04_Passenger_Demographics.ipynb    ← Passenger demographics
-│   ├── 05_Network_OD_Analysis.ipynb       ← Network origin-destination analysis
-│   ├── 06_Data_Privacy_Audit.ipynb        ← Data privacy audit
-│   ├── Bus_Data_First_Look 1 (1).ipynb    ← Initial bus data exploration
-│   └── 01 - Pseudonymization.ipynb        ← Event data pseudonymization
+├── docs/                        ← SETUP GUIDES
+│   ├── WECA_RUN_GUIDE.md        ← How to run the simulation end to end
+│   ├── SETUP_STEPS.md           ← First-time setup (Java, Maven, Eclipse)
+│   └── COMPARISON_DIAGNOSIS.md  ← Notes on sim vs real comparison issues
 │
-├── scenarios/                             ← MATSim input scenarios
-│   ├── weca/                              ← West of England (main scenario)
-│   │   ├── WofEnet.xml                    ← Road/transport network (21 MB)
-│   │   ├── bus6or7_5k.xml                 ← Population: 5,000 agents
-│   │   ├── bus6or7_config.xml             ← Config: 4 buses/hr
-│   │   ├── bus6or7_config_6bph.xml        ← Config: 6 buses/hr variant
-│   │   ├── PTschedule4bph.xml             ← PT schedule: 4 buses/hr
-│   │   ├── PTschedule6bph.xml             ← PT schedule: 6 buses/hr
-│   │   ├── vehicles4bph.xml               ← Vehicle definitions (4bph)
-│   │   ├── vehicles6bph.xml               ← Vehicle definitions (6bph)
-│   │   ├── run_matsim_weca.ps1            ← PowerShell run script
-│   │   └── pt/                            ← Additional PT schedule variants
-│   │       ├── PTschedule1bph.xml         ← 1 bus/hr
-│   │       ├── PTschedule2bph.xml         ← 2 buses/hr
-│   │       └── ...                        ← Other frequency variants
-│   ├── weca-drt/                          ← Demand-responsive transport scenario
-│   │   └── weca_bus_drt_config.xml
-│   ├── wecan-scenarios/                   ← Alternative WECAN scenario files
-│   └── equil/                             ← Simple test scenario
+├── CSV files/                   ← REAL BUS TICKETING DATA (not on GitHub — sensitive)
+│   └── Ticket_7_260218_15min_counts.csv  ← Route 7 boardings per stop per 15-min slot
 │
-└── docs/                                  ← Setup guides and documentation
-    ├── WECA_RUN_GUIDE.md
-    ├── SETUP_STEPS.md
-    ├── SETUP_WECA_DRT_STEPS.md
-    ├── WECA_CORRECTIONS_FOR_STANDARD_MATSIM.md
-    └── ...
+├── simulation_output/           ← SIMULATION RESULTS (not on GitHub — regenerable)
+│   ├── bus6or7_4bph/            ← Output from 4 buses/hr run
+│   ├── bus6or7_2bph/            ← Output from 2 buses/hr run
+│   └── bus6or7_6bph/            ← Output from 6 buses/hr run
+│
+└── pom.xml                      ← Maven build file (MATSim 2025.0, Java 21)
 ```
 
 ---
 
-## How the Simulation Works
+## Key data locations
 
-MATSim uses a **co-evolutionary algorithm** where agents learn over iterations:
-
-```
-1. Load config, network, population, PT schedule
-2. For each iteration (0 to N):
-   a. Replanning: agents change mode/route/time (probabilistic)
-   b. Mobsim: simulate all agents moving through the network
-   c. Scoring: calculate utility for each agent's executed plan
-   d. Output: write statistics, graphs, events
-3. Agents converge toward user equilibrium
-```
-
-### Replanning Strategies (from config)
-
-| Strategy | Weight | Probability | Action |
-|----------|--------|-------------|--------|
-| SubtourModeChoice | 0.5 | ~45% | Switch transport mode (car to bus, etc.) |
-| SelectExpBeta | 0.5 | ~45% | Pick best known plan |
-| ReRoute | 0.1 | ~9% | Find a new route |
-| TimeAllocationMutator | 0.01 | ~1% | Shift departure time |
-
-### Available Modes
-`car`, `pt` (public transit), `walk`, `bike`
+| What | Where |
+|------|-------|
+| **Synthetic population (XML)** | `scenarios/weca/pop_5000_bus6and7.xml` |
+| **Population source data (R)** | `matsim_wofe/pop_data_frame/pop_5000_bus6and7.rds` |
+| **Bus stop coordinates** | Inside `scenarios/weca/PTschedule4bph.xml` — each `<stopFacility>` tag has `x=` and `y=` in EPSG:27700 |
+| **Full road + PT network** | `scenarios/weca/WofEnet.xml` |
+| **Real ticketing data** | `CSV files/` — not on GitHub (sensitive), held locally |
+| **Simulation outputs** | `simulation_output/` — not on GitHub (regenerable by running MATSim) |
 
 ---
 
-## Python Script Outputs
+## How the population was built
 
-Each Python script produces outputs in its **working directory** (or specified with `-o`):
+```
+Step 1 — matsim_wofe/r/pop_plans.R
+    Samples agents from census Output Areas along the bus 6 & 7 corridor
+    Assigns each a home location (EPSG:27700 coordinates)
+    Creates a daily plan: home → work → home
 
-| Script | Output Files |
-|--------|-------------|
-| `parse_matsim_events.py` | `events.parquet` or `events.csv` |
-| `plot_link_flow.py` | `linkViolin.png` |
-| `plot_simulation_outputs.py` | `scorestats.png`, `modestats.png`, `legHistogram.png` |
-| `plot_events_heatmaps.py` | `agentActivityHeatmap.png`, `agentModeHeatmap.png` |
-| `extract_trip_stats.py` | `trips_by_mode.png/.csv`, `avg_travel_time_by_mode.png/.csv`, `bus_boardings_by_hour.png`, `bus_boardings_per_stop_per_hour.csv` |
-| `ticketing_analysis.py` | `ticketing_stops_map.html`, `ticketing_boardings_by_hour.png`, `ticketing_by_passenger_type.png`, `ticketing_by_service.png`, `ticketing_heatmap_hour_dow.png` |
-| `compare_bus_frequency.py` | `bus_frequency_comparison.png` |
-| `compare_temporal_patterns.py` | `temporal_comparison.png` |
-| `map_stops_vs_network.py` | `stops_network_boundary.html` |
-| `apply_dp_population.py` | `population_eps{0.5,1.0,5.0}.xml`, `dp_displacement_map.html` |
-| `apply_kanonymity_ticketing.py` | `kanonymity_summary.csv`, `privacy_utility_tradeoff.png` |
-| `create_dashboard.py` | `weca_dashboard.html` |
+Step 2 — matsim_wofe/r/write_pop_xml.R
+    Exports R dataframe → MATSim XML
+    → matsim_wofe/pop_data_frame/pop_5000_bus6and7.xml
 
-### Running the Full Pipeline
+Step 3 — python/fix_population.py
+    Sets realistic morning departure times (~07:45, std 45 min)
+    Moves work destinations to city-centre bus stops (8–12 km from home)
+    Sets both legs to mode = "pt"
+    → scenarios/weca/pop_5000_bus6and7.xml  ← this is what MATSim reads
+```
+
+---
+
+## How to run
+
+### 1. Run the simulation (Eclipse)
+
+Open Eclipse → run `RunMatsim.java` with config file as argument:
+
+| Scenario | Config file |
+|----------|------------|
+| 4 buses/hr (main) | `scenarios/weca/bus6or7_config.xml` |
+| 2 buses/hr | `scenarios/weca/bus6or7_config_2bph.xml` |
+| 6 buses/hr | `scenarios/weca/bus6or7_config_6bph.xml` |
+
+Output is written to `simulation_output/bus6or7_4bph/` (or 2bph / 6bph).
+
+### 2. Compare against real ticketing data
 
 ```bash
-# Step 1: Parse MATSim events
-python python/parse_matsim_events.py path/to/output_events.xml.gz -o python/events.parquet
+cd C:\Users\ek23960\Documents\GitHub\WECA-MATSIM
 
-# Step 2: Run all analysis
-python python/run_analysis.py
+python python/compare_boardings.py --run-dir simulation_output/bus6or7_4bph
+python python/plot_boarding_comparison.py --run-dir simulation_output/bus6or7_4bph
+```
 
-# Or run individual scripts:
-python python/plot_simulation_outputs.py path/to/simulation_output/bus6or7_4bph
-python python/extract_trip_stats.py -i python/events.parquet -o python/
+Plots saved in `simulation_output/bus6or7_4bph/boarding_comparison/`.
+
+### 3. Cross-scenario comparison (after all three runs)
+
+```bash
+python python/compare_bph_scenarios.py
 ```
 
 ---
 
-## R Script Outputs
+## Key simulation settings
 
-| Script | Output Files |
-|--------|-------------|
-| `linkFlow_lubridate.R` | `linkViolin.png`, `myMap.html` (traffic flow map) |
-| `linkFlow2.R` | `_violinPlot.png`, hourly faceted traffic maps |
-| `agentPlansHeatmap.R` | `agentActivityHeatmap.png` |
-| `pt/boardingCount.R` | `boardingCount{N}bph.rds` per frequency |
-| `pt/bphComparison.R` | `passengersBPH.html` (grouped bar chart by route and frequency) |
-| `pt/bubbleMap.R` | Boarding bubble maps |
-| `pt/modeShift.R` | Mode shift analysis |
+| Setting | Value | Why |
+|---------|-------|-----|
+| Population | 5,000 agents | Represents bus 6 & 7 corridor residents |
+| Sample size | 10% (`flowCapacityFactor=0.1`) | Keeps road network manageable |
+| Modes | `pt` and `walk` only | Like-for-like with bus ticketing data |
+| Iterations | 50 | Agents converge on best plan |
+| Coordinate system | EPSG:27700 (British National Grid) | Matches OS data |
 
 ---
 
 ## Prerequisites
 
-### Java (MATSim simulation)
-- Java 21+
-- Maven 3.8+
+**Java** (simulation)
+- Java 21+, Maven 3.8+
+- Build: `mvn clean package`
 
-### Python (analysis)
+**Python** (analysis)
 ```bash
 pip install -r python/requirements.txt
 ```
 
-### R (analysis)
+**R** (population generation)
 ```r
-install.packages(c("lubridate", "sf", "tmap", "tmaptools", "xts",
-                    "ggplot2", "viridis", "plotly", "hrbrthemes",
-                    "RColorBrewer", "janitor"))
-```
-
----
-
-## Running the Simulation
-
-```bash
-# Build
-mvn clean package
-
-# Run (default: WECA 4bph scenario)
-java -cp target/*.jar org.matsim.project.RunMatsim
-
-# Run with different config
-java -cp target/*.jar org.matsim.project.RunMatsim scenarios/weca/bus6or7_config_6bph.xml
-```
-
-Or use the PowerShell script:
-```powershell
-.\scenarios\weca\run_matsim_weca.ps1
+install.packages(c("sf", "dplyr", "ggplot2", "lubridate",
+                   "tmap", "tmaptools", "xts", "plotly"))
 ```
