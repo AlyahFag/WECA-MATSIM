@@ -1,0 +1,1732 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<!DOCTYPE transitSchedule SYSTEM "http://www.matsim.org/files/dtd/transitSchedule_v2.dtd"> 
+ 
+<transitSchedule> 
+   <transitStops> 
+     <stopFacility id="010000002" x="358596" y="172845" linkRefId="L0BB72" name="The Centre" isBlocking="false"/>
+     <stopFacility id="0100BRA10783" x="358923" y="173254" linkRefId="L0EP9Q" name="Nelson Street" isBlocking="false"/>
+     <stopFacility id="0100BRP90404" x="359094" y="173442" linkRefId="L0U3XM" name="The Horsefair" isBlocking="false"/>
+     <stopFacility id="0100BRA10785" x="359358" y="173367" linkRefId="L0CU4X" name="Penn Street" isBlocking="false"/>
+     <stopFacility id="0100BRA46646" x="359635" y="173156" linkRefId="L07806" name="Old Market Str" isBlocking="false"/>
+     <stopFacility id="0100BRP90163" x="359840" y="173400" linkRefId="L04NF4" name="Lamb Street" isBlocking="false"/>
+     <stopFacility id="0100BRA46648" x="360282" y="173459" linkRefId="L0AY5V" name="Easton Road" isBlocking="false"/>
+     <stopFacility id="0100BRA46649" x="360608" y="173423" linkRefId="L07NG8" name="Croydon Street" isBlocking="false"/>
+     <stopFacility id="0100BRA10454" x="360855" y="173378" linkRefId="L04NKU" name="Lawrence Hill Station" isBlocking="false"/>
+     <stopFacility id="0100BRA10492" x="360971" y="173602" linkRefId="L021UL" name="Russell Town Avenue" isBlocking="false"/>
+     <stopFacility id="0100BRA10494" x="361290" y="173803" linkRefId="L0B5J1" name="Devon Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10496" x="361538" y="173795" linkRefId="L0J3KW" name="Lyppiat Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10499" x="361892" y="174039" linkRefId="L0LMGK" name="Gordon Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10501" x="362148" y="174108" linkRefId="L0BDJY" name="Embassy Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10504" x="362510" y="174249" linkRefId="L038TV" name="Crofts End" isBlocking="false"/>
+     <stopFacility id="0100BRA10506" x="362847" y="174301" linkRefId="L0NH2P" name="Ventnor Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10508" x="363166" y="174344" linkRefId="L0GGHL" name="Harewood Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10510" x="363606" y="174350" linkRefId="L0ZU4M" name="Whiteway Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10511" x="363837" y="174326" linkRefId="L063JD" name="Charlton Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10513" x="363980" y="174320" linkRefId="L011CB" name="Dalkeith Avenue" isBlocking="false"/>
+     <stopFacility id="0100BRA10515" x="364209" y="174329" linkRefId="L01TAG" name="Lodgeside Avenue" isBlocking="false"/>
+     <stopFacility id="0170SGB20396" x="364667" y="174469" linkRefId="L0GLY2" name="Syston Way" isBlocking="false"/>
+     <stopFacility id="0170SGB20397" x="364963" y="174432" linkRefId="L06JHC" name="Northend Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20398" x="365224" y="174386" linkRefId="L0L49H" name="Spring Hill" isBlocking="false"/>
+     <stopFacility id="0170SGB20399" x="365470" y="174284" linkRefId="L06C3V" name="Alma Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20400" x="365785" y="174363" linkRefId="L0KE1B" name="Pinewood" isBlocking="false"/>
+     <stopFacility id="0170SGB20401" x="366126" y="174505" linkRefId="L0TLTD" name="The Made For Ever" isBlocking="false"/>
+     <stopFacility id="0170SGB20402" x="366221" y="174664" linkRefId="L0W73G" name="Siston Common Roundabout" isBlocking="false"/>
+     <stopFacility id="0170SGB20403" x="365972" y="175080" linkRefId="L0W9C1" name="Chiphouse Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20404" x="365877" y="175209" linkRefId="L0BXQD" name="Bridge Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20405" x="365648" y="175297" linkRefId="L0FZ0T" name="Middle Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20406" x="365425" y="175290" linkRefId="L0CBTD" name="Larch Road" isBlocking="false"/>
+     <stopFacility id="0170SGA56548" x="365215" y="175288" linkRefId="L0HH08" name="Gloucester Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20407" x="364940" y="175443" linkRefId="L0X4JQ" name="Morley Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20072" x="364883" y="175814" linkRefId="L0YTEA" name="The Portcullis" isBlocking="false"/>
+     <stopFacility id="0170SGB20408" x="364959" y="175921" linkRefId="L00TL3" name="The Portcullis" isBlocking="false"/>
+     <stopFacility id="0170SGY38492" x="365280" y="175901" linkRefId="L0LNB5" name="Teewell Hill" isBlocking="false"/>
+     <stopFacility id="0170SGB20014" x="365242" y="175888" linkRefId="L0DBMN" name="Teewell Hill" isBlocking="false"/>
+     <stopFacility id="0170SGB20071" x="364900" y="175833" linkRefId="L0VW1Y" name="The Portcullis" isBlocking="false"/>
+     <stopFacility id="0170SGA56547" x="365013" y="175390" linkRefId="L0GR1E" name="Morley Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20411" x="365224" y="175305" linkRefId="L0EX1M" name="Gloucester Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20412" x="365406" y="175301" linkRefId="L0YGPU" name="Larch Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20413" x="365674" y="175303" linkRefId="L0AADV" name="Middle Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20414" x="365944" y="175169" linkRefId="L0LR4K" name="Bridge Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20415" x="366009" y="175038" linkRefId="L015CF" name="Chiphouse Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20416" x="366233" y="174659" linkRefId="L0B1GM" name="Siston Common Roundabout" isBlocking="false"/>
+     <stopFacility id="0170SGB20040" x="366076" y="174387" linkRefId="L01YVZ" name="The Made For Ever" isBlocking="false"/>
+     <stopFacility id="0170SGB20041" x="365766" y="174351" linkRefId="L0CU1Y" name="Pinewood" isBlocking="false"/>
+     <stopFacility id="0170SGB20420" x="365415" y="174278" linkRefId="L0QJ6K" name="Alma Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20421" x="365224" y="174371" linkRefId="L04R6V" name="Spring Hill" isBlocking="false"/>
+     <stopFacility id="0170SGB20422" x="364991" y="174414" linkRefId="L0NBCC" name="Northend Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20423" x="364698" y="174456" linkRefId="L0GQFX" name="Syston Way" isBlocking="false"/>
+     <stopFacility id="0100BRA10516" x="364340" y="174336" linkRefId="L0NFTG" name="Lodgeside Avenue" isBlocking="false"/>
+     <stopFacility id="0100BRA10514" x="364004" y="174307" linkRefId="L0U7QG" name="Dalkeith Avenue" isBlocking="false"/>
+     <stopFacility id="0100BRA10512" x="363797" y="174325" linkRefId="L00EUV" name="Charlton Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10509" x="363541" y="174347" linkRefId="L0C753" name="Whiteway Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10507" x="363101" y="174313" linkRefId="L0C2PA" name="Harewood Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10505" x="362812" y="174282" linkRefId="L09803" name="Ventnor Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10502" x="362376" y="174224" linkRefId="L07B9N" name="Crofts End" isBlocking="false"/>
+     <stopFacility id="0100BRA10500" x="362102" y="174074" linkRefId="L0YAT4" name="Embassy Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10498" x="361784" y="173990" linkRefId="L0VWHP" name="Gordon Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10497" x="361517" y="173779" linkRefId="L0H9RM" name="Lyppiat Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10495" x="361257" y="173793" linkRefId="L0Q7RL" name="Devon Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10493" x="361003" y="173505" linkRefId="L0HPV3" name="Russell Town Avenue" isBlocking="false"/>
+     <stopFacility id="0100BRA10456" x="360853" y="173367" linkRefId="L0K8JL" name="Lawrence Hill Station" isBlocking="false"/>
+     <stopFacility id="0100BRA46651" x="360551" y="173405" linkRefId="L0337H" name="Croydon Street" isBlocking="false"/>
+     <stopFacility id="0100BRA10225" x="360281" y="173394" linkRefId="L04QR3" name="Easton Road" isBlocking="false"/>
+     <stopFacility id="0100BRP90221" x="359945" y="173274" linkRefId="L0DM6T" name="West Street" isBlocking="false"/>
+     <stopFacility id="0100BRA46647" x="359706" y="173174" linkRefId="L0BM6E" name="Old Market Str" isBlocking="false"/>
+     <stopFacility id="0100BRP90354" x="359479" y="173244" linkRefId="L0AXET" name="Cabot Circus South" isBlocking="false"/>
+     <stopFacility id="0100BRP90365" x="359116" y="173530" linkRefId="L0MZM5" name="Bond Street" isBlocking="false"/>
+     <stopFacility id="0100BRP90369" x="358786" y="173259" linkRefId="L0256D" name="Rupert Street" isBlocking="false"/>
+     <stopFacility id="0100BRA10811" x="358609" y="172802" linkRefId="L06N5N" name="The Centre" isBlocking="false"/>
+     <stopFacility id="0170SGB20113" x="364862" y="173720" linkRefId="L07QH1" name="Cecil Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20116" x="364721" y="173877" linkRefId="L0LPY2" name="Kings Chase Centre" isBlocking="false"/>
+     <stopFacility id="0170SGB20123" x="365012" y="173849" linkRefId="L01AGA" name="Clock Tower" isBlocking="false"/>
+     <stopFacility id="0170SGB20124" x="365288" y="173809" linkRefId="L0Z51H" name="Civic Centre" isBlocking="false"/>
+     <stopFacility id="0170SGB20055" x="365375" y="173888" linkRefId="L0WTLJ" name="Kingswood Health Centre" isBlocking="false"/>
+     <stopFacility id="0170SGB20057" x="365566" y="173976" linkRefId="L0A1PJ" name="Shortwoood Drive" isBlocking="false"/>
+     <stopFacility id="0170SGB20060" x="365753" y="174063" linkRefId="L04ZJW" name="Honeyhill Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20062" x="365942" y="174232" linkRefId="L0V5BG" name="Holly Green" isBlocking="false"/>
+     <stopFacility id="0170SGB20063" x="365980" y="174453" linkRefId="L084D0" name="The Ride" isBlocking="false"/>
+     <stopFacility id="0170SGB20064" x="365893" y="174618" linkRefId="L0B4UL" name="Champion Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20065" x="365675" y="174718" linkRefId="L0D7AL" name="Highview Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20066" x="365439" y="174987" linkRefId="L0T5LY" name="Pool Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20425" x="365201" y="175158" linkRefId="L04BBZ" name="St Stephens Close" isBlocking="false"/>
+     <stopFacility id="0170SGB20075" x="364783" y="174987" linkRefId="L0D1KQ" name="The Turnpike" isBlocking="false"/>
+     <stopFacility id="0170SGA19749" x="364628" y="174856" linkRefId="L0K6V8" name="Woodland Avenue" isBlocking="false"/>
+     <stopFacility id="0100BRA16942" x="364424" y="174867" linkRefId="L07M52" name="St Bede's Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10866" x="364361" y="175068" linkRefId="L0NCCT" name="Market Square" isBlocking="false"/>
+     <stopFacility id="0100BRA10522" x="364406" y="175385" linkRefId="L0MQLP" name="Rose Walk" isBlocking="false"/>
+     <stopFacility id="0100BRA10524" x="364132" y="175406" linkRefId="L0J3CG" name="Briar Way" isBlocking="false"/>
+     <stopFacility id="0100BRA10527" x="364019" y="175055" linkRefId="L0YP7U" name="Quadrant West" isBlocking="false"/>
+     <stopFacility id="0100BRA10529" x="363890" y="174789" linkRefId="L04M8W" name="Worcester Close" isBlocking="false"/>
+     <stopFacility id="0100BRA10532" x="363623" y="174961" linkRefId="L0GC44" name="Forest Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10534" x="363431" y="174728" linkRefId="L0Y2PM" name="Mayfield Park" isBlocking="false"/>
+     <stopFacility id="0100BRA10536" x="363303" y="174633" linkRefId="L0FYHR" name="Duncombe Lane" isBlocking="false"/>
+     <stopFacility id="0100BRA10537" x="363063" y="174533" linkRefId="L0Z5BA" name="Whitefield Avenue" isBlocking="false"/>
+     <stopFacility id="0100BRA10540" x="362731" y="174407" linkRefId="L0AVB8" name="Whitewood Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10503" x="362427" y="174268" linkRefId="L0XDTM" name="Crofts End" isBlocking="false"/>
+     <stopFacility id="0100BRA10539" x="362776" y="174424" linkRefId="L05VXG" name="Whitewood Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10538" x="363010" y="174508" linkRefId="L01FCM" name="Whitefield Avenue" isBlocking="false"/>
+     <stopFacility id="0100BRA10535" x="363369" y="174687" linkRefId="L09FMC" name="Duncombe Lane" isBlocking="false"/>
+     <stopFacility id="0100BRA10533" x="363494" y="174828" linkRefId="L04CMD" name="Mayfield Park" isBlocking="false"/>
+     <stopFacility id="0100BRA10531" x="363641" y="174957" linkRefId="L0YMHA" name="Forest Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10530" x="363879" y="174810" linkRefId="L0W3LW" name="Worcester Close" isBlocking="false"/>
+     <stopFacility id="0100BRA10528" x="363969" y="174830" linkRefId="L039PT" name="Heathcote Road" isBlocking="false"/>
+     <stopFacility id="0100BRA10525" x="364041" y="175153" linkRefId="L0P1J6" name="Quadrant West" isBlocking="false"/>
+     <stopFacility id="0100BRA10523" x="364174" y="175466" linkRefId="L0LTTX" name="Briar Way" isBlocking="false"/>
+     <stopFacility id="0100BRA10521" x="364424" y="175387" linkRefId="L0LE44" name="Rose Walk" isBlocking="false"/>
+     <stopFacility id="0100BRA10867" x="364370" y="175083" linkRefId="L0ZGQT" name="Market Square" isBlocking="false"/>
+     <stopFacility id="0100BRA16943" x="364411" y="174875" linkRefId="L00D65" name="St Bede's Road" isBlocking="false"/>
+     <stopFacility id="0100BRA16944" x="364599" y="174877" linkRefId="L0605H" name="Woodland Avenue" isBlocking="false"/>
+     <stopFacility id="0170SGB20076" x="364767" y="174992" linkRefId="L0D4HD" name="The Turnpike" isBlocking="false"/>
+     <stopFacility id="0170SGB20424" x="365006" y="175048" linkRefId="L09K1P" name="Kingswood Leisure Centre" isBlocking="false"/>
+     <stopFacility id="0170SGB20067" x="365203" y="175165" linkRefId="L0ZQMD" name="St Stephens Close" isBlocking="false"/>
+     <stopFacility id="0170SGB20426" x="365423" y="175055" linkRefId="L00PDM" name="Pool Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20427" x="365690" y="174729" linkRefId="L0VRH0" name="Highview Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20428" x="365880" y="174636" linkRefId="L04EW3" name="Champion Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20051" x="365999" y="174410" linkRefId="L0Z04T" name="The Ride" isBlocking="false"/>
+     <stopFacility id="0170SGB20061" x="365932" y="174201" linkRefId="L0W23B" name="Holly Green" isBlocking="false"/>
+     <stopFacility id="0170SGB20059" x="365724" y="174036" linkRefId="L0ZY2K" name="Honeyhill Road" isBlocking="false"/>
+     <stopFacility id="0170SGB20058" x="365578" y="173973" linkRefId="L040DV" name="Shortwood Drive" isBlocking="false"/>
+     <stopFacility id="0170SGB20056" x="365453" y="173907" linkRefId="L0J0DL" name="Kingswood Health Centre" isBlocking="false"/>
+     <stopFacility id="0170SGB20147" x="365266" y="173804" linkRefId="L0J45H" name="Civic Centre" isBlocking="false"/>
+   </transitStops> 
+ 
+ 
+   <transitLine id="6515">
+      <attributes>
+        <attribute name="gtfs_agency_id" class="java.lang.String">OP736</attribute>
+        <attribute name="gtfs_route_short_name" class="java.lang.String">7</attribute>
+        <attribute name="gtfs_route_type" class="java.lang.String">3</attribute>
+      </attributes>
+
+      <transitRoute id="6515_7_310BristolCityCentre36">
+       <transportMode>pt</transportMode>
+
+       <routeProfile> 
+          <stop refId="0170SGB20014" arrivalOffset="00:00:00" departureOffset="00:00:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20071" arrivalOffset="00:01:00" departureOffset="00:01:00" awaitDeparture="true" /> 
+          <stop refId="0170SGA56547" arrivalOffset="00:03:00" departureOffset="00:03:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20411" arrivalOffset="00:04:00" departureOffset="00:04:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20412" arrivalOffset="00:05:00" departureOffset="00:05:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20413" arrivalOffset="00:06:00" departureOffset="00:06:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20414" arrivalOffset="00:07:00" departureOffset="00:07:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20415" arrivalOffset="00:08:00" departureOffset="00:08:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20416" arrivalOffset="00:10:00" departureOffset="00:10:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20040" arrivalOffset="00:11:00" departureOffset="00:11:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20041" arrivalOffset="00:12:00" departureOffset="00:12:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20420" arrivalOffset="00:13:00" departureOffset="00:13:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20421" arrivalOffset="00:14:00" departureOffset="00:14:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20422" arrivalOffset="00:15:00" departureOffset="00:15:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20423" arrivalOffset="00:16:00" departureOffset="00:16:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10516" arrivalOffset="00:17:00" departureOffset="00:17:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10514" arrivalOffset="00:18:00" departureOffset="00:18:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10512" arrivalOffset="00:19:00" departureOffset="00:19:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10509" arrivalOffset="00:20:00" departureOffset="00:20:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10507" arrivalOffset="00:21:00" departureOffset="00:21:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10505" arrivalOffset="00:22:00" departureOffset="00:22:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10502" arrivalOffset="00:24:00" departureOffset="00:24:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10500" arrivalOffset="00:25:00" departureOffset="00:25:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10498" arrivalOffset="00:26:00" departureOffset="00:26:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10497" arrivalOffset="00:28:00" departureOffset="00:28:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10495" arrivalOffset="00:29:00" departureOffset="00:29:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10493" arrivalOffset="00:31:00" departureOffset="00:31:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10456" arrivalOffset="00:32:00" departureOffset="00:32:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA46651" arrivalOffset="00:34:00" departureOffset="00:34:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10225" arrivalOffset="00:35:00" departureOffset="00:35:00" awaitDeparture="true" /> 
+          <stop refId="0100BRP90221" arrivalOffset="00:36:00" departureOffset="00:36:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA46647" arrivalOffset="00:37:00" departureOffset="00:37:00" awaitDeparture="true" /> 
+          <stop refId="0100BRP90354" arrivalOffset="00:38:00" departureOffset="00:38:00" awaitDeparture="true" /> 
+          <stop refId="0100BRP90365" arrivalOffset="00:41:00" departureOffset="00:41:00" awaitDeparture="true" /> 
+          <stop refId="0100BRP90369" arrivalOffset="00:43:00" departureOffset="00:43:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10811" arrivalOffset="00:46:00" departureOffset="00:46:00" awaitDeparture="true" /> 
+        </routeProfile> 
+ 
+        <route> 
+         <link refId="L0DBMN"/>
+         <link refId="L0KAM2"/>
+         <link refId="L0R4EF"/>
+         <link refId="L0C6E5"/>
+         <link refId="L0YQVF"/>
+         <link refId="L0LA54"/>
+         <link refId="L0X5MW"/>
+         <link refId="L0RK02"/>
+         <link refId="L078YM"/>
+         <link refId="L0VW1Y"/>
+         <link refId="L00Q8A"/>
+         <link refId="L09MHZ"/>
+         <link refId="L0MZTP"/>
+         <link refId="L0QQ6M"/>
+         <link refId="L03YZB"/>
+         <link refId="L01AJN"/>
+         <link refId="L07X6Y"/>
+         <link refId="L0G0AQ"/>
+         <link refId="L0GR1E"/>
+         <link refId="L0XMXG"/>
+         <link refId="L0T8MN"/>
+         <link refId="L007AH"/>
+         <link refId="L0GVYE"/>
+         <link refId="L0EX1M"/>
+         <link refId="L0ATDL"/>
+         <link refId="L0YGPU"/>
+         <link refId="L0PC67"/>
+         <link refId="L0PPPN"/>
+         <link refId="L0AADV"/>
+         <link refId="L0YWJL"/>
+         <link refId="L04DTC"/>
+         <link refId="L0LR4K"/>
+         <link refId="L0JZZU"/>
+         <link refId="L015CF"/>
+         <link refId="L02Q1D"/>
+         <link refId="L09HDY"/>
+         <link refId="L01N0Z"/>
+         <link refId="L0207P"/>
+         <link refId="L03C56"/>
+         <link refId="L0WTP7"/>
+         <link refId="L0A88E"/>
+         <link refId="L0NQBU"/>
+         <link refId="L0B1GM"/>
+         <link refId="L0650T"/>
+         <link refId="L0ACQZ"/>
+         <link refId="L0ZKJJ"/>
+         <link refId="L04W47"/>
+         <link refId="L0NNBF"/>
+         <link refId="L0Z2C1"/>
+         <link refId="L0JDJW"/>
+         <link refId="L01YVZ"/>
+         <link refId="L01WM2"/>
+         <link refId="L0ZAGD"/>
+         <link refId="L0FC2Q"/>
+         <link refId="L0FMW5"/>
+         <link refId="L0QYCK"/>
+         <link refId="L0CU1Y"/>
+         <link refId="L0CP2B"/>
+         <link refId="L01F09"/>
+         <link refId="L0QJ6K"/>
+         <link refId="L0YL95"/>
+         <link refId="L0QL7D"/>
+         <link refId="L084M5"/>
+         <link refId="L04R6V"/>
+         <link refId="L0JAEY"/>
+         <link refId="L0ATJL"/>
+         <link refId="L0ZRJD"/>
+         <link refId="L0NBCC"/>
+         <link refId="L0P0LZ"/>
+         <link refId="L0GQFX"/>
+         <link refId="L05W3G"/>
+         <link refId="L0461U"/>
+         <link refId="L0J6G4"/>
+         <link refId="L06CBH"/>
+         <link refId="L04A6L"/>
+         <link refId="L0NFTG"/>
+         <link refId="L06GVZ"/>
+         <link refId="L0UD04"/>
+         <link refId="L0U7QG"/>
+         <link refId="L00EUV"/>
+         <link refId="L0M1QW"/>
+         <link refId="L0K7TX"/>
+         <link refId="L0R3FZ"/>
+         <link refId="L0JCRC"/>
+         <link refId="L0C753"/>
+         <link refId="L06QY8"/>
+         <link refId="L0FNXT"/>
+         <link refId="L02KVK"/>
+         <link refId="L06D9B"/>
+         <link refId="L0PJ7Q"/>
+         <link refId="L0C2PA"/>
+         <link refId="L0BRN5"/>
+         <link refId="L09803"/>
+         <link refId="L0D6LH"/>
+         <link refId="L0RVUB"/>
+         <link refId="L0BPKG"/>
+         <link refId="L0D57G"/>
+         <link refId="L07B9N"/>
+         <link refId="L0RVRG"/>
+         <link refId="L08B2X"/>
+         <link refId="L0J822"/>
+         <link refId="L08PVL"/>
+         <link refId="L0YAT4"/>
+         <link refId="L0F77D"/>
+         <link refId="L0XXN0"/>
+         <link refId="L0JY1T"/>
+         <link refId="L0LN5C"/>
+         <link refId="L0DY4J"/>
+         <link refId="L0PNTK"/>
+         <link refId="L0K42C"/>
+         <link refId="L0VWHP"/>
+         <link refId="L0ECX4"/>
+         <link refId="L0EE9T"/>
+         <link refId="L0APLM"/>
+         <link refId="L0VYT6"/>
+         <link refId="L000EJ"/>
+         <link refId="L0KN56"/>
+         <link refId="L0C1FH"/>
+         <link refId="L0FBUU"/>
+         <link refId="L0H9RM"/>
+         <link refId="L023GG"/>
+         <link refId="L0FK8F"/>
+         <link refId="L0WX5J"/>
+         <link refId="L03RWK"/>
+         <link refId="L0938M"/>
+         <link refId="L0YZGW"/>
+         <link refId="L0Q7RL"/>
+         <link refId="L0E9CX"/>
+         <link refId="L036GA"/>
+         <link refId="L0KLBJ"/>
+         <link refId="L0VUPJ"/>
+         <link refId="L0HPV3"/>
+         <link refId="L02G8J"/>
+         <link refId="L06KCA"/>
+         <link refId="L0MWQH"/>
+         <link refId="L0GP9H"/>
+         <link refId="L0V3BG"/>
+         <link refId="L06GVG"/>
+         <link refId="L0WNWJ"/>
+         <link refId="L04Q7B"/>
+         <link refId="L0K8JL"/>
+         <link refId="L0URY0"/>
+         <link refId="L01B4W"/>
+         <link refId="L0G440"/>
+         <link refId="L0418V"/>
+         <link refId="L04CYA"/>
+         <link refId="L0TY7N"/>
+         <link refId="L0A39C"/>
+         <link refId="L095X9"/>
+         <link refId="L0W9JH"/>
+         <link refId="L0JLLP"/>
+         <link refId="L0337H"/>
+         <link refId="L0MW21"/>
+         <link refId="L0FNYY"/>
+         <link refId="L0745H"/>
+         <link refId="L04QR3"/>
+         <link refId="L03QCF"/>
+         <link refId="L0QM8Q"/>
+         <link refId="L0DM6T"/>
+         <link refId="L05ZFC"/>
+         <link refId="L0XRG8"/>
+         <link refId="L0P8M7"/>
+         <link refId="L0613R"/>
+         <link refId="L0AGWB"/>
+         <link refId="L0XMKF"/>
+         <link refId="L010A9"/>
+         <link refId="L0U79P"/>
+         <link refId="L0J91T"/>
+         <link refId="L0BM6E"/>
+         <link refId="L0UB7D"/>
+         <link refId="L0UL52"/>
+         <link refId="L0W9LC"/>
+         <link refId="L0LL45"/>
+         <link refId="L0D2KP"/>
+         <link refId="L0YTQW"/>
+         <link refId="L0WR6V"/>
+         <link refId="L0EV7L"/>
+         <link refId="L0AXET"/>
+         <link refId="L0HHTF"/>
+         <link refId="L0BW8E"/>
+         <link refId="L0VM6M"/>
+         <link refId="L0JN0X"/>
+         <link refId="L0YKU2"/>
+         <link refId="L0FTYX"/>
+         <link refId="L06GBR"/>
+         <link refId="L064Q3"/>
+         <link refId="L0MZM5"/>
+         <link refId="L0Y74K"/>
+         <link refId="L0G6JP"/>
+         <link refId="L0A3TR"/>
+         <link refId="L0GNK4"/>
+         <link refId="L011GY"/>
+         <link refId="L0422H"/>
+         <link refId="L09942"/>
+         <link refId="L0256D"/>
+         <link refId="L0Q9Z5"/>
+         <link refId="L08T4J"/>
+         <link refId="L07KM0"/>
+         <link refId="L0X8NB"/>
+         <link refId="L025H5"/>
+         <link refId="L0RU1B"/>
+         <link refId="L0VE6R"/>
+         <link refId="L00QZZ"/>
+         <link refId="L0A7DJ"/>
+         <link refId="L06N5N"/>
+        </route> 
+ 
+        <departures> 
+         <departure id="7U19x" departureTime="05:30:00" vehicleRefId="bus7Zx94vW"/>
+         <departure id="7l64U" departureTime="05:37:30" vehicleRefId="bus7yNN0OF"/>
+         <departure id="7SQPS" departureTime="05:45:00" vehicleRefId="bus7nMwwwj"/>
+         <departure id="72RqL" departureTime="05:52:30" vehicleRefId="bus78w2mdM"/>
+         <departure id="71lcx" departureTime="06:00:00" vehicleRefId="bus7aFP4V1"/>
+         <departure id="7aY32" departureTime="06:07:30" vehicleRefId="bus7k4rOAm"/>
+         <departure id="7mtK4" departureTime="06:15:00" vehicleRefId="bus723fUz2"/>
+         <departure id="7nGx6" departureTime="06:22:30" vehicleRefId="bus7zNH2cN"/>
+         <departure id="7E9sV" departureTime="06:30:00" vehicleRefId="bus756z1Ki"/>
+         <departure id="7GJjh" departureTime="06:37:30" vehicleRefId="bus7e2O3V4"/>
+         <departure id="7BV4s" departureTime="06:45:00" vehicleRefId="bus7MpSi82"/>
+         <departure id="7v3hL" departureTime="06:52:30" vehicleRefId="bus7CPLljK"/>
+         <departure id="7YO80" departureTime="07:00:00" vehicleRefId="bus7kFcx9G"/>
+         <departure id="7hzxH" departureTime="07:07:30" vehicleRefId="bus7Hv9FP6"/>
+         <departure id="7ivID" departureTime="07:15:00" vehicleRefId="bus70kvTwz"/>
+         <departure id="7APWP" departureTime="07:22:30" vehicleRefId="bus7E2mOCT"/>
+         <departure id="7jOPN" departureTime="07:30:00" vehicleRefId="bus773x9aF"/>
+         <departure id="7x0D0" departureTime="07:37:30" vehicleRefId="bus7T05epu"/>
+         <departure id="7M3Ud" departureTime="07:45:00" vehicleRefId="bus72Du549"/>
+         <departure id="7ofs3" departureTime="07:52:30" vehicleRefId="bus7ggAF48"/>
+         <departure id="7Fw1m" departureTime="08:00:00" vehicleRefId="bus7CkXmRW"/>
+         <departure id="7hz0u" departureTime="08:07:30" vehicleRefId="bus7RivqZw"/>
+         <departure id="7TY8W" departureTime="08:15:00" vehicleRefId="bus7V1eAQI"/>
+         <departure id="7VjXf" departureTime="08:22:30" vehicleRefId="bus7OzVW9j"/>
+         <departure id="7zxV9" departureTime="08:30:00" vehicleRefId="bus7iSFA54"/>
+         <departure id="7ulwF" departureTime="08:37:30" vehicleRefId="bus7caC2TD"/>
+         <departure id="73fph" departureTime="08:45:00" vehicleRefId="bus7GkRHPG"/>
+         <departure id="7avU2" departureTime="08:52:30" vehicleRefId="bus7HRTVPu"/>
+         <departure id="7ZIwz" departureTime="09:00:00" vehicleRefId="bus7Vj6CvI"/>
+         <departure id="78jN0" departureTime="09:07:30" vehicleRefId="bus7cVTi6r"/>
+         <departure id="7nUJq" departureTime="09:15:00" vehicleRefId="bus7lH7PiL"/>
+         <departure id="7qoIm" departureTime="09:22:30" vehicleRefId="bus7aVLB3G"/>
+         <departure id="7vFc4" departureTime="09:30:00" vehicleRefId="bus7omAUm7"/>
+         <departure id="7BhdD" departureTime="09:37:30" vehicleRefId="bus76eMVkv"/>
+         <departure id="7b6hw" departureTime="09:45:00" vehicleRefId="bus78gr8Fb"/>
+         <departure id="7kCwL" departureTime="09:52:30" vehicleRefId="bus7mIWLIL"/>
+         <departure id="7GXcB" departureTime="10:00:00" vehicleRefId="bus7qeYFZc"/>
+         <departure id="7SVsn" departureTime="10:07:30" vehicleRefId="bus74fyMIy"/>
+         <departure id="7HV8Q" departureTime="10:15:00" vehicleRefId="bus7HJPGwZ"/>
+         <departure id="7rudf" departureTime="10:22:30" vehicleRefId="bus7kSQleh"/>
+         <departure id="7cYua" departureTime="10:30:00" vehicleRefId="bus7RHTHjF"/>
+         <departure id="7aHzC" departureTime="10:37:30" vehicleRefId="bus74gWP5W"/>
+         <departure id="7xpP6" departureTime="10:45:00" vehicleRefId="bus7O2fzdI"/>
+         <departure id="7SIf2" departureTime="10:52:30" vehicleRefId="bus7RwRuoJ"/>
+         <departure id="7XZnB" departureTime="11:00:00" vehicleRefId="bus7S8IYd4"/>
+         <departure id="7SxHe" departureTime="11:07:30" vehicleRefId="bus7NvEzO7"/>
+         <departure id="7riki" departureTime="11:15:00" vehicleRefId="bus7jmike3"/>
+         <departure id="7VVL1" departureTime="11:22:30" vehicleRefId="bus7OLdVHH"/>
+         <departure id="7lTBr" departureTime="11:30:00" vehicleRefId="bus7Tk6nPA"/>
+         <departure id="7z7aD" departureTime="11:37:30" vehicleRefId="bus7gPb35E"/>
+         <departure id="7wPYh" departureTime="11:45:00" vehicleRefId="bus7ghvwO6"/>
+         <departure id="7B3Yx" departureTime="11:52:30" vehicleRefId="bus7n5bzv2"/>
+         <departure id="7hPuZ" departureTime="12:00:00" vehicleRefId="bus7RShE7h"/>
+         <departure id="7kIZv" departureTime="12:07:30" vehicleRefId="bus7fbQqpW"/>
+         <departure id="7O1Ot" departureTime="12:15:00" vehicleRefId="bus7hk8s34"/>
+         <departure id="7Og9Z" departureTime="12:22:30" vehicleRefId="bus7rqsANn"/>
+         <departure id="7s7CA" departureTime="12:30:00" vehicleRefId="bus7dJNSfH"/>
+         <departure id="7EjN3" departureTime="12:37:30" vehicleRefId="bus7RWGdAE"/>
+         <departure id="7QNbZ" departureTime="12:45:00" vehicleRefId="bus79xPpVC"/>
+         <departure id="7u6x1" departureTime="12:52:30" vehicleRefId="bus7J3HJAk"/>
+         <departure id="7IUS1" departureTime="13:00:00" vehicleRefId="bus7oVJHeg"/>
+         <departure id="7zvVZ" departureTime="13:07:30" vehicleRefId="bus76RSznE"/>
+         <departure id="7YeDa" departureTime="13:15:00" vehicleRefId="bus70KEWsk"/>
+         <departure id="7Jmvl" departureTime="13:22:30" vehicleRefId="bus7bx0MA9"/>
+         <departure id="7NXHq" departureTime="13:30:00" vehicleRefId="bus7lROoDW"/>
+         <departure id="7BhCY" departureTime="13:37:30" vehicleRefId="bus7jlaER5"/>
+         <departure id="7xzn9" departureTime="13:45:00" vehicleRefId="bus7b23q5x"/>
+         <departure id="7DwrY" departureTime="13:52:30" vehicleRefId="bus7fQGygi"/>
+         <departure id="7loeP" departureTime="14:00:00" vehicleRefId="bus7SoHTva"/>
+         <departure id="7E75r" departureTime="14:07:30" vehicleRefId="bus7dPHnPm"/>
+         <departure id="7NfF9" departureTime="14:15:00" vehicleRefId="bus7Lw7i8f"/>
+         <departure id="70kWV" departureTime="14:22:30" vehicleRefId="bus7ZO70bN"/>
+         <departure id="7qRsq" departureTime="14:30:00" vehicleRefId="bus798hRy3"/>
+         <departure id="7nTLY" departureTime="14:37:30" vehicleRefId="bus7GklBnc"/>
+         <departure id="7B792" departureTime="14:45:00" vehicleRefId="bus7Ax8YmY"/>
+         <departure id="7mx5v" departureTime="14:52:30" vehicleRefId="bus71G9ony"/>
+         <departure id="7HRDk" departureTime="15:00:00" vehicleRefId="bus7wc97dC"/>
+         <departure id="7L6HV" departureTime="15:07:30" vehicleRefId="bus798u0y4"/>
+         <departure id="7XoW2" departureTime="15:15:00" vehicleRefId="bus7UBxo04"/>
+         <departure id="7YGLT" departureTime="15:22:30" vehicleRefId="bus7eNxHbH"/>
+         <departure id="7rh1V" departureTime="15:30:00" vehicleRefId="bus76jMrNX"/>
+         <departure id="78VtO" departureTime="15:37:30" vehicleRefId="bus7QOtRIM"/>
+         <departure id="71qD2" departureTime="15:45:00" vehicleRefId="bus7m8UpfC"/>
+         <departure id="7Vbsc" departureTime="15:52:30" vehicleRefId="bus72F1mjA"/>
+         <departure id="7rnm2" departureTime="16:00:00" vehicleRefId="bus7CT1k97"/>
+         <departure id="7HpD3" departureTime="16:07:30" vehicleRefId="bus7tmiIXC"/>
+         <departure id="7JObC" departureTime="16:15:00" vehicleRefId="bus7rn1XJX"/>
+         <departure id="7WiPq" departureTime="16:22:30" vehicleRefId="bus7w1GFd1"/>
+         <departure id="7zYK8" departureTime="16:30:00" vehicleRefId="bus7W4hJdw"/>
+         <departure id="7fRFe" departureTime="16:37:30" vehicleRefId="bus7532WoD"/>
+         <departure id="77oCj" departureTime="16:45:00" vehicleRefId="bus7LA6zDG"/>
+         <departure id="7le2T" departureTime="16:52:30" vehicleRefId="bus7GuWxBo"/>
+         <departure id="7oE9d" departureTime="17:00:00" vehicleRefId="bus7w7okev"/>
+         <departure id="7j8GO" departureTime="17:07:30" vehicleRefId="bus77gU4Zg"/>
+         <departure id="7cGZ7" departureTime="17:15:00" vehicleRefId="bus70v4W2Y"/>
+         <departure id="7FJqO" departureTime="17:22:30" vehicleRefId="bus7XUuNwW"/>
+         <departure id="7vdK7" departureTime="17:30:00" vehicleRefId="bus71FZ0OQ"/>
+         <departure id="76jt8" departureTime="17:37:30" vehicleRefId="bus7qNafPi"/>
+         <departure id="77t30" departureTime="17:45:00" vehicleRefId="bus7QIkHHC"/>
+         <departure id="7JDLW" departureTime="17:52:30" vehicleRefId="bus7dVB94o"/>
+         <departure id="7pE1P" departureTime="18:00:00" vehicleRefId="bus7qM7N5E"/>
+         <departure id="7QXQd" departureTime="18:07:30" vehicleRefId="bus7OJ5ita"/>
+         <departure id="7qHa3" departureTime="18:15:00" vehicleRefId="bus7MciwoJ"/>
+         <departure id="7Mt3z" departureTime="18:22:30" vehicleRefId="bus79QxqJo"/>
+         <departure id="7uVrw" departureTime="18:30:00" vehicleRefId="bus7cchTPi"/>
+         <departure id="7upz1" departureTime="18:37:30" vehicleRefId="bus7eiIaDc"/>
+         <departure id="7P1PQ" departureTime="18:45:00" vehicleRefId="bus7Nd7aSS"/>
+         <departure id="7o6IX" departureTime="18:52:30" vehicleRefId="bus7LEBC6O"/>
+         <departure id="7HpQL" departureTime="19:00:00" vehicleRefId="bus7Ig8hjm"/>
+         <departure id="7IkEW" departureTime="19:07:30" vehicleRefId="bus7QvLw1M"/>
+         <departure id="7TlIz" departureTime="19:15:00" vehicleRefId="bus7EHEtBZ"/>
+         <departure id="7V4A0" departureTime="19:22:30" vehicleRefId="bus7CcSREh"/>
+         <departure id="7Apbr" departureTime="19:30:00" vehicleRefId="bus7K8QvN5"/>
+         <departure id="7SHTV" departureTime="19:37:30" vehicleRefId="bus7qw7Dmd"/>
+         <departure id="7nJtL" departureTime="19:45:00" vehicleRefId="bus7QMUXd4"/>
+         <departure id="78Sgo" departureTime="19:52:30" vehicleRefId="bus77wLLXc"/>
+         <departure id="7vHTH" departureTime="20:00:00" vehicleRefId="bus7ZjYNZL"/>
+         <departure id="7uwPH" departureTime="20:07:30" vehicleRefId="bus7K33pn7"/>
+         <departure id="7XaTv" departureTime="20:15:00" vehicleRefId="bus7m1btCp"/>
+         <departure id="7zccp" departureTime="20:22:30" vehicleRefId="bus7IDw0DF"/>
+         <departure id="7QV9o" departureTime="20:30:00" vehicleRefId="bus7MyaipI"/>
+         <departure id="78aC6" departureTime="20:37:30" vehicleRefId="bus7CTGiCe"/>
+         <departure id="7KYMN" departureTime="20:45:00" vehicleRefId="bus7ICaCWx"/>
+         <departure id="70RFu" departureTime="20:52:30" vehicleRefId="bus7IInH6c"/>
+         <departure id="7LqAg" departureTime="21:00:00" vehicleRefId="bus741VeIJ"/>
+         <departure id="7t2P7" departureTime="21:07:30" vehicleRefId="bus7LiRewH"/>
+         <departure id="7Flx3" departureTime="21:15:00" vehicleRefId="bus7diq8PS"/>
+         <departure id="7meRY" departureTime="21:22:30" vehicleRefId="bus7YHjxdG"/>
+         <departure id="7TENa" departureTime="21:30:00" vehicleRefId="bus7URXZiZ"/>
+         <departure id="75bMI" departureTime="21:37:30" vehicleRefId="bus75ILacL"/>
+         <departure id="72wrf" departureTime="21:45:00" vehicleRefId="bus7HNT4QA"/>
+         <departure id="7vk7w" departureTime="21:52:30" vehicleRefId="bus7orQzH5"/>
+         <departure id="7KX05" departureTime="22:00:00" vehicleRefId="bus7YZMd4w"/>
+         <departure id="7JvaG" departureTime="22:07:30" vehicleRefId="bus7QEzvWE"/>
+         <departure id="7Recl" departureTime="22:15:00" vehicleRefId="bus7hiJxOP"/>
+         <departure id="73QHk" departureTime="22:22:30" vehicleRefId="bus79Bbe9a"/>
+         <departure id="76IOv" departureTime="22:30:00" vehicleRefId="bus7nOiyjS"/>
+         <departure id="7rl6o" departureTime="22:37:30" vehicleRefId="bus73vFyqk"/>
+         <departure id="75Snf" departureTime="22:45:00" vehicleRefId="bus7bm1NIa"/>
+         <departure id="7Gjtw" departureTime="22:52:30" vehicleRefId="bus7s9n03z"/>
+         <departure id="7pDU1" departureTime="23:00:00" vehicleRefId="bus7vbwiPC"/>
+        </departures> 
+      </transitRoute> 
+ 
+ 
+      <transitRoute id="6515_7_310StapleHill37">
+       <transportMode>pt</transportMode>
+
+       <routeProfile> 
+          <stop refId="010000002" arrivalOffset="00:00:00" departureOffset="00:00:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10783" arrivalOffset="00:02:00" departureOffset="00:02:00" awaitDeparture="true" /> 
+          <stop refId="0100BRP90404" arrivalOffset="00:04:00" departureOffset="00:04:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10785" arrivalOffset="00:07:00" departureOffset="00:07:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA46646" arrivalOffset="00:09:00" departureOffset="00:09:00" awaitDeparture="true" /> 
+          <stop refId="0100BRP90163" arrivalOffset="00:12:00" departureOffset="00:12:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA46648" arrivalOffset="00:14:00" departureOffset="00:14:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA46649" arrivalOffset="00:17:00" departureOffset="00:17:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10454" arrivalOffset="00:18:00" departureOffset="00:18:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10492" arrivalOffset="00:19:00" departureOffset="00:19:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10494" arrivalOffset="00:20:00" departureOffset="00:20:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10496" arrivalOffset="00:21:00" departureOffset="00:21:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10499" arrivalOffset="00:22:00" departureOffset="00:22:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10501" arrivalOffset="00:23:00" departureOffset="00:23:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10504" arrivalOffset="00:25:00" departureOffset="00:25:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10506" arrivalOffset="00:25:00" departureOffset="00:25:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10508" arrivalOffset="00:26:00" departureOffset="00:26:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10510" arrivalOffset="00:27:00" departureOffset="00:27:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10511" arrivalOffset="00:28:00" departureOffset="00:28:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10513" arrivalOffset="00:29:00" departureOffset="00:29:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10515" arrivalOffset="00:30:00" departureOffset="00:30:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20396" arrivalOffset="00:30:00" departureOffset="00:30:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20397" arrivalOffset="00:31:00" departureOffset="00:31:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20398" arrivalOffset="00:32:00" departureOffset="00:32:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20399" arrivalOffset="00:33:00" departureOffset="00:33:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20400" arrivalOffset="00:34:00" departureOffset="00:34:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20401" arrivalOffset="00:35:00" departureOffset="00:35:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20402" arrivalOffset="00:36:00" departureOffset="00:36:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20403" arrivalOffset="00:37:00" departureOffset="00:37:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20404" arrivalOffset="00:38:00" departureOffset="00:38:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20405" arrivalOffset="00:39:00" departureOffset="00:39:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20406" arrivalOffset="00:40:00" departureOffset="00:40:00" awaitDeparture="true" /> 
+          <stop refId="0170SGA56548" arrivalOffset="00:41:00" departureOffset="00:41:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20407" arrivalOffset="00:42:00" departureOffset="00:42:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20072" arrivalOffset="00:43:00" departureOffset="00:43:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20408" arrivalOffset="00:44:00" departureOffset="00:44:00" awaitDeparture="true" /> 
+          <stop refId="0170SGY38492" arrivalOffset="00:45:00" departureOffset="00:45:00" awaitDeparture="true" /> 
+        </routeProfile> 
+ 
+        <route> 
+         <link refId="L0BB72"/>
+         <link refId="L0YKG5"/>
+         <link refId="L0JPLU"/>
+         <link refId="L017T7"/>
+         <link refId="L0CQNM"/>
+         <link refId="L0XRR0"/>
+         <link refId="L0UEJG"/>
+         <link refId="L064BK"/>
+         <link refId="L0CQKZ"/>
+         <link refId="L04EQR"/>
+         <link refId="L0CWC6"/>
+         <link refId="L080NJ"/>
+         <link refId="L0EKT5"/>
+         <link refId="L0Y89R"/>
+         <link refId="L0E14R"/>
+         <link refId="L0EP9Q"/>
+         <link refId="LXP105"/>
+         <link refId="L0H3D7"/>
+         <link refId="L0U3XM"/>
+         <link refId="L0B7LB"/>
+         <link refId="L0CU4X"/>
+         <link refId="L0XQ8R"/>
+         <link refId="L01B5M"/>
+         <link refId="L0RD1L"/>
+         <link refId="L0P70K"/>
+         <link refId="L0L251"/>
+         <link refId="L0E66C"/>
+         <link refId="L0579Q"/>
+         <link refId="L0EV7L"/>
+         <link refId="L01TJZ"/>
+         <link refId="L02VQW"/>
+         <link refId="L0FLJC"/>
+         <link refId="L04QRP"/>
+         <link refId="L061Q4"/>
+         <link refId="L07806"/>
+         <link refId="L038WG"/>
+         <link refId="L0W2V7"/>
+         <link refId="L0APL3"/>
+         <link refId="L0FYD2"/>
+         <link refId="L0F03P"/>
+         <link refId="L0QJKK"/>
+         <link refId="L0ERGV"/>
+         <link refId="L04NF4"/>
+         <link refId="L0CYPH"/>
+         <link refId="L0CNVN"/>
+         <link refId="L0P289"/>
+         <link refId="L0VUD3"/>
+         <link refId="L0FJWL"/>
+         <link refId="L06E6E"/>
+         <link refId="L03QN2"/>
+         <link refId="L0LT0V"/>
+         <link refId="L0AY5V"/>
+         <link refId="L0GBDD"/>
+         <link refId="L04UAA"/>
+         <link refId="L0K5L8"/>
+         <link refId="L01D58"/>
+         <link refId="L07NG8"/>
+         <link refId="L01U6Y"/>
+         <link refId="L001Z1"/>
+         <link refId="L0MTR8"/>
+         <link refId="L03U15"/>
+         <link refId="L0WUDF"/>
+         <link refId="L0KWFH"/>
+         <link refId="L0VQ7C"/>
+         <link refId="L0H0RD"/>
+         <link refId="L04NKU"/>
+         <link refId="L0ZA6J"/>
+         <link refId="L0DU3J"/>
+         <link refId="L0AFFV"/>
+         <link refId="L02A63"/>
+         <link refId="L02ADA"/>
+         <link refId="L01XCB"/>
+         <link refId="L0HT3K"/>
+         <link refId="L036FR"/>
+         <link refId="L021UL"/>
+         <link refId="L0QHYL"/>
+         <link refId="L0UWHP"/>
+         <link refId="L0D4D3"/>
+         <link refId="L0BXYA"/>
+         <link refId="L0B5J1"/>
+         <link refId="L0PJY0"/>
+         <link refId="L0A8YC"/>
+         <link refId="L0EBJ8"/>
+         <link refId="L01G10"/>
+         <link refId="L0LR7W"/>
+         <link refId="L0TVX3"/>
+         <link refId="L0J3KW"/>
+         <link refId="L0KAZJ"/>
+         <link refId="L0RA82"/>
+         <link refId="L0AYBG"/>
+         <link refId="L0F2ZR"/>
+         <link refId="L0YLRT"/>
+         <link refId="L0EV91"/>
+         <link refId="L06CEC"/>
+         <link refId="L06R3F"/>
+         <link refId="L034KT"/>
+         <link refId="L0NWYZ"/>
+         <link refId="L0LMGK"/>
+         <link refId="L09RFF"/>
+         <link refId="L0NK1R"/>
+         <link refId="L0E5QW"/>
+         <link refId="L0PYAY"/>
+         <link refId="L0E1WX"/>
+         <link refId="L01JEX"/>
+         <link refId="L0KLLH"/>
+         <link refId="L0BDJY"/>
+         <link refId="L0B0H6"/>
+         <link refId="L0KZ6M"/>
+         <link refId="L09KLJ"/>
+         <link refId="L0GV47"/>
+         <link refId="L038TV"/>
+         <link refId="L0MVQ6"/>
+         <link refId="L044MH"/>
+         <link refId="L0NH2P"/>
+         <link refId="L0EC90"/>
+         <link refId="L0Y6EP"/>
+         <link refId="L0GGHL"/>
+         <link refId="L0CZF4"/>
+         <link refId="L0YAJG"/>
+         <link refId="L0T9B5"/>
+         <link refId="L0KGUH"/>
+         <link refId="L0ZU4M"/>
+         <link refId="L0Y4G5"/>
+         <link refId="L0T8UU"/>
+         <link refId="L0858V"/>
+         <link refId="L0TCM6"/>
+         <link refId="L063JD"/>
+         <link refId="L011CB"/>
+         <link refId="L0UFQ9"/>
+         <link refId="L06VZF"/>
+         <link refId="L01TAG"/>
+         <link refId="L0CVUH"/>
+         <link refId="L05ZAC"/>
+         <link refId="L015RY"/>
+         <link refId="L0GXQH"/>
+         <link refId="L0GLY2"/>
+         <link refId="L00RX4"/>
+         <link refId="L0B257"/>
+         <link refId="L06JHC"/>
+         <link refId="L0WHKM"/>
+         <link refId="L0FBKQ"/>
+         <link refId="L0CRRJ"/>
+         <link refId="L0L49H"/>
+         <link refId="L08P3J"/>
+         <link refId="L02VZ1"/>
+         <link refId="L06C3V"/>
+         <link refId="L0JQH7"/>
+         <link refId="L02AGV"/>
+         <link refId="L0KE1B"/>
+         <link refId="L0ZF9H"/>
+         <link refId="L0KVCB"/>
+         <link refId="L0W1UZ"/>
+         <link refId="L0X36R"/>
+         <link refId="L03KXH"/>
+         <link refId="L0TA9K"/>
+         <link refId="L0FD8D"/>
+         <link refId="L0PJWX"/>
+         <link refId="L0TLTD"/>
+         <link refId="L0W73G"/>
+         <link refId="L0W0ED"/>
+         <link refId="L0AQ6L"/>
+         <link refId="L0TN3L"/>
+         <link refId="L0H78W"/>
+         <link refId="L0REQU"/>
+         <link refId="L027Q4"/>
+         <link refId="L0B60N"/>
+         <link refId="L0W9C1"/>
+         <link refId="L014KH"/>
+         <link refId="L0BXQD"/>
+         <link refId="L0R1XA"/>
+         <link refId="L0FZ0T"/>
+         <link refId="L0QM93"/>
+         <link refId="L05RK7"/>
+         <link refId="L0CBTD"/>
+         <link refId="L07KB8"/>
+         <link refId="L0HH08"/>
+         <link refId="L0DAYN"/>
+         <link refId="L0W9JD"/>
+         <link refId="L049GB"/>
+         <link refId="L0LJPP"/>
+         <link refId="L0W8HT"/>
+         <link refId="L07GRB"/>
+         <link refId="L0MAW1"/>
+         <link refId="L0X4JQ"/>
+         <link refId="L0105H"/>
+         <link refId="L086YK"/>
+         <link refId="L062MJ"/>
+         <link refId="L01YQF"/>
+         <link refId="L0YTEA"/>
+         <link refId="L0N00W"/>
+         <link refId="L0Y3H4"/>
+         <link refId="L00TL3"/>
+         <link refId="L0VUB4"/>
+         <link refId="L0YNEP"/>
+         <link refId="L0MLA5"/>
+         <link refId="L0H607"/>
+         <link refId="L03ZAE"/>
+         <link refId="L0L767"/>
+         <link refId="L0GXFE"/>
+         <link refId="L0LNB5"/>
+        </route> 
+ 
+        <departures> 
+         <departure id="7GU0c" departureTime="05:30:00" vehicleRefId="bus7n9DRPD"/>
+         <departure id="7M7Lb" departureTime="05:37:30" vehicleRefId="bus76RNK1i"/>
+         <departure id="7dwCL" departureTime="05:45:00" vehicleRefId="bus7w1KMqF"/>
+         <departure id="7J9DE" departureTime="05:52:30" vehicleRefId="bus7cx1XRR"/>
+         <departure id="7kD1G" departureTime="06:00:00" vehicleRefId="bus7o16j1m"/>
+         <departure id="7KAV5" departureTime="06:07:30" vehicleRefId="bus7xgteMs"/>
+         <departure id="7J2Ya" departureTime="06:15:00" vehicleRefId="bus77EXKCk"/>
+         <departure id="7fAQC" departureTime="06:22:30" vehicleRefId="bus7R7blOm"/>
+         <departure id="7HVXT" departureTime="06:30:00" vehicleRefId="bus7tcZmu5"/>
+         <departure id="7OnKw" departureTime="06:37:30" vehicleRefId="bus7QW37XQ"/>
+         <departure id="7cy3r" departureTime="06:45:00" vehicleRefId="bus7JIEyJQ"/>
+         <departure id="7cNmR" departureTime="06:52:30" vehicleRefId="bus7NkfCaZ"/>
+         <departure id="7jHaZ" departureTime="07:00:00" vehicleRefId="bus7Xeiv4u"/>
+         <departure id="7DDzT" departureTime="07:07:30" vehicleRefId="bus73tFyDf"/>
+         <departure id="7zjhc" departureTime="07:15:00" vehicleRefId="bus7Hm0pV7"/>
+         <departure id="7pK0R" departureTime="07:22:30" vehicleRefId="bus7hXDKqP"/>
+         <departure id="7h5TB" departureTime="07:30:00" vehicleRefId="bus7EJPhRd"/>
+         <departure id="7W0hw" departureTime="07:37:30" vehicleRefId="bus79z7kwS"/>
+         <departure id="7uJJt" departureTime="07:45:00" vehicleRefId="bus7ROx5cS"/>
+         <departure id="7HN60" departureTime="07:52:30" vehicleRefId="bus7IGj1xw"/>
+         <departure id="7e7zZ" departureTime="08:00:00" vehicleRefId="bus7UM46Eo"/>
+         <departure id="7uKdt" departureTime="08:07:30" vehicleRefId="bus7GMwSiW"/>
+         <departure id="707cy" departureTime="08:15:00" vehicleRefId="bus7BCDxo4"/>
+         <departure id="7Cz5z" departureTime="08:22:30" vehicleRefId="bus7pTgK7h"/>
+         <departure id="7TImq" departureTime="08:30:00" vehicleRefId="bus7fynuRC"/>
+         <departure id="7xOJW" departureTime="08:37:30" vehicleRefId="bus7z8YDRm"/>
+         <departure id="7kp5X" departureTime="08:45:00" vehicleRefId="bus7Y14Qh1"/>
+         <departure id="7azjn" departureTime="08:52:30" vehicleRefId="bus78MB6up"/>
+         <departure id="7SD5L" departureTime="09:00:00" vehicleRefId="bus7f6655F"/>
+         <departure id="7aw0L" departureTime="09:07:30" vehicleRefId="bus72SezjU"/>
+         <departure id="76GCU" departureTime="09:15:00" vehicleRefId="bus7ADTCet"/>
+         <departure id="7yrDH" departureTime="09:22:30" vehicleRefId="bus7f8WmPx"/>
+         <departure id="7qha2" departureTime="09:30:00" vehicleRefId="bus7rHaVpU"/>
+         <departure id="7tt9y" departureTime="09:37:30" vehicleRefId="bus7CMVslS"/>
+         <departure id="7uNwe" departureTime="09:45:00" vehicleRefId="bus7ubdseH"/>
+         <departure id="7R3Ao" departureTime="09:52:30" vehicleRefId="bus7pX6CwA"/>
+         <departure id="71BSX" departureTime="10:00:00" vehicleRefId="bus7Vhy8zq"/>
+         <departure id="77PuF" departureTime="10:07:30" vehicleRefId="bus7c8dC8T"/>
+         <departure id="7u0d3" departureTime="10:15:00" vehicleRefId="bus78I1WvL"/>
+         <departure id="78S0a" departureTime="10:22:30" vehicleRefId="bus7FV8nnM"/>
+         <departure id="7DYFC" departureTime="10:30:00" vehicleRefId="bus7p4CulB"/>
+         <departure id="7Mm6W" departureTime="10:37:30" vehicleRefId="bus7IlXXN8"/>
+         <departure id="7mH7C" departureTime="10:45:00" vehicleRefId="bus7prSTNU"/>
+         <departure id="7PKaN" departureTime="10:52:30" vehicleRefId="bus7nkMlYW"/>
+         <departure id="75jvW" departureTime="11:00:00" vehicleRefId="bus7M4nDa8"/>
+         <departure id="73dWk" departureTime="11:07:30" vehicleRefId="bus7emCO5w"/>
+         <departure id="7uSPV" departureTime="11:15:00" vehicleRefId="bus7BlItmf"/>
+         <departure id="7rWqa" departureTime="11:22:30" vehicleRefId="bus7Dqld8k"/>
+         <departure id="7Aman" departureTime="11:30:00" vehicleRefId="bus7MTmkNY"/>
+         <departure id="7TptC" departureTime="11:37:30" vehicleRefId="bus7MFVZBf"/>
+         <departure id="7wrwO" departureTime="11:45:00" vehicleRefId="bus7j0X6Yh"/>
+         <departure id="7hPby" departureTime="11:52:30" vehicleRefId="bus7Ky08rs"/>
+         <departure id="7rRWO" departureTime="12:00:00" vehicleRefId="bus7by5iaU"/>
+         <departure id="73sRI" departureTime="12:07:30" vehicleRefId="bus7r5Oq0h"/>
+         <departure id="7zRXj" departureTime="12:15:00" vehicleRefId="bus7WHUeUW"/>
+         <departure id="7hbEX" departureTime="12:22:30" vehicleRefId="bus7c4q0Yu"/>
+         <departure id="761JL" departureTime="12:30:00" vehicleRefId="bus7QYTpY5"/>
+         <departure id="743ca" departureTime="12:37:30" vehicleRefId="bus7LmfzAt"/>
+         <departure id="7CLJq" departureTime="12:45:00" vehicleRefId="bus7Nlwihh"/>
+         <departure id="7tekm" departureTime="12:52:30" vehicleRefId="bus7lCQTi6"/>
+         <departure id="7R5VJ" departureTime="13:00:00" vehicleRefId="bus7Dw7BSw"/>
+         <departure id="7C3Zd" departureTime="13:07:30" vehicleRefId="bus79geey1"/>
+         <departure id="75KqG" departureTime="13:15:00" vehicleRefId="bus7nrQ8Ei"/>
+         <departure id="7njvV" departureTime="13:22:30" vehicleRefId="bus7DNXIEk"/>
+         <departure id="7R9TB" departureTime="13:30:00" vehicleRefId="bus7GkbsiD"/>
+         <departure id="7Bj1e" departureTime="13:37:30" vehicleRefId="bus7NZUbd8"/>
+         <departure id="7xbfF" departureTime="13:45:00" vehicleRefId="bus7sXMQZw"/>
+         <departure id="7nuXH" departureTime="13:52:30" vehicleRefId="bus78wy2eJ"/>
+         <departure id="76EHX" departureTime="14:00:00" vehicleRefId="bus7XWoiat"/>
+         <departure id="78I2T" departureTime="14:07:30" vehicleRefId="bus72Hs2e3"/>
+         <departure id="788iR" departureTime="14:15:00" vehicleRefId="bus7OOJabJ"/>
+         <departure id="7t4DW" departureTime="14:22:30" vehicleRefId="bus73Rxgnj"/>
+         <departure id="7oqcq" departureTime="14:30:00" vehicleRefId="bus7q7H7mD"/>
+         <departure id="7Gjhb" departureTime="14:37:30" vehicleRefId="bus7fu71Lq"/>
+         <departure id="7VGgm" departureTime="14:45:00" vehicleRefId="bus7vtChet"/>
+         <departure id="7W1GZ" departureTime="14:52:30" vehicleRefId="bus7vq3nZ2"/>
+         <departure id="79x3Z" departureTime="15:00:00" vehicleRefId="bus7triRNt"/>
+         <departure id="7epH4" departureTime="15:07:30" vehicleRefId="bus7cWTWEB"/>
+         <departure id="72v9t" departureTime="15:15:00" vehicleRefId="bus7c4KTDE"/>
+         <departure id="7Au0b" departureTime="15:22:30" vehicleRefId="bus7AyPLbB"/>
+         <departure id="730Kp" departureTime="15:30:00" vehicleRefId="bus7irDxoE"/>
+         <departure id="7u7vc" departureTime="15:37:30" vehicleRefId="bus7Gc4Jd3"/>
+         <departure id="7CQ1V" departureTime="15:45:00" vehicleRefId="bus76QJcjB"/>
+         <departure id="7nBfJ" departureTime="15:52:30" vehicleRefId="bus7ApE5ML"/>
+         <departure id="7tsEr" departureTime="16:00:00" vehicleRefId="bus7F4UnMF"/>
+         <departure id="7wy9Q" departureTime="16:07:30" vehicleRefId="bus7IIhjZv"/>
+         <departure id="7XRZX" departureTime="16:15:00" vehicleRefId="bus76pa4yP"/>
+         <departure id="7gIpb" departureTime="16:22:30" vehicleRefId="bus72LTSF4"/>
+         <departure id="7NTP1" departureTime="16:30:00" vehicleRefId="bus7bZuv5X"/>
+         <departure id="7WeVy" departureTime="16:37:30" vehicleRefId="bus7nrUJB8"/>
+         <departure id="78IQz" departureTime="16:45:00" vehicleRefId="bus7ty4Z7E"/>
+         <departure id="7TsXf" departureTime="16:52:30" vehicleRefId="bus7xxEgnJ"/>
+         <departure id="78O2z" departureTime="17:00:00" vehicleRefId="bus7TCEO5m"/>
+         <departure id="76NzK" departureTime="17:07:30" vehicleRefId="bus7QjtNx9"/>
+         <departure id="7YIOs" departureTime="17:15:00" vehicleRefId="bus781VDl4"/>
+         <departure id="7HymM" departureTime="17:22:30" vehicleRefId="bus7l1Ia9y"/>
+         <departure id="7C14E" departureTime="17:30:00" vehicleRefId="bus7mKKJyq"/>
+         <departure id="7Cg8Z" departureTime="17:37:30" vehicleRefId="bus7IexC2b"/>
+         <departure id="7DFwU" departureTime="17:45:00" vehicleRefId="bus7e0Ij4A"/>
+         <departure id="75eud" departureTime="17:52:30" vehicleRefId="bus73EHicm"/>
+         <departure id="7vDN6" departureTime="18:00:00" vehicleRefId="bus7BQ6eML"/>
+         <departure id="7rUH9" departureTime="18:07:30" vehicleRefId="bus7nDBnTF"/>
+         <departure id="7aS53" departureTime="18:15:00" vehicleRefId="bus7pmIghR"/>
+         <departure id="7zaVy" departureTime="18:22:30" vehicleRefId="bus76RiFaY"/>
+         <departure id="7B5Tb" departureTime="18:30:00" vehicleRefId="bus7qbXo4I"/>
+         <departure id="7NbLn" departureTime="18:37:30" vehicleRefId="bus7Zbf8P3"/>
+         <departure id="70MAu" departureTime="18:45:00" vehicleRefId="bus7qIivIs"/>
+         <departure id="7oxgl" departureTime="18:52:30" vehicleRefId="bus7inI7jb"/>
+         <departure id="7Sngb" departureTime="19:00:00" vehicleRefId="bus7Ql7hX1"/>
+         <departure id="7DWhj" departureTime="19:07:30" vehicleRefId="bus70wcKKA"/>
+         <departure id="7LKSf" departureTime="19:15:00" vehicleRefId="bus7l8BoIv"/>
+         <departure id="7BuyN" departureTime="19:22:30" vehicleRefId="bus7o0AXKG"/>
+         <departure id="7LoXm" departureTime="19:30:00" vehicleRefId="bus7qUngdp"/>
+         <departure id="7IGFk" departureTime="19:37:30" vehicleRefId="bus7H61WDg"/>
+         <departure id="7oXRK" departureTime="19:45:00" vehicleRefId="bus7Kv3OaW"/>
+         <departure id="7WkzM" departureTime="19:52:30" vehicleRefId="bus7tsL2I8"/>
+         <departure id="7ZRoT" departureTime="20:00:00" vehicleRefId="bus7ZuVok4"/>
+         <departure id="7SA3j" departureTime="20:07:30" vehicleRefId="bus7ZlxbeU"/>
+         <departure id="70gin" departureTime="20:15:00" vehicleRefId="bus7PLFz6d"/>
+         <departure id="7QPhn" departureTime="20:22:30" vehicleRefId="bus7iCARtX"/>
+         <departure id="7eWxV" departureTime="20:30:00" vehicleRefId="bus7cvldE6"/>
+         <departure id="76kkX" departureTime="20:37:30" vehicleRefId="bus7hqpzW3"/>
+         <departure id="7GzmP" departureTime="20:45:00" vehicleRefId="bus7yRVmYa"/>
+         <departure id="7CXxm" departureTime="20:52:30" vehicleRefId="bus7eBRIbT"/>
+         <departure id="7JGoI" departureTime="21:00:00" vehicleRefId="bus7ZT5KCy"/>
+         <departure id="7SP9r" departureTime="21:07:30" vehicleRefId="bus7wZeK2S"/>
+         <departure id="7dpQj" departureTime="21:15:00" vehicleRefId="bus7m2xp2H"/>
+         <departure id="7K3pr" departureTime="21:22:30" vehicleRefId="bus7hpi1MZ"/>
+         <departure id="7snlv" departureTime="21:30:00" vehicleRefId="bus7kLVhWe"/>
+         <departure id="77NNP" departureTime="21:37:30" vehicleRefId="bus78w8lz2"/>
+         <departure id="7ixYm" departureTime="21:45:00" vehicleRefId="bus7kq8AAU"/>
+         <departure id="7Zh8T" departureTime="21:52:30" vehicleRefId="bus7qD9lWc"/>
+         <departure id="7ezHp" departureTime="22:00:00" vehicleRefId="bus77IIDhJ"/>
+         <departure id="7UGYU" departureTime="22:07:30" vehicleRefId="bus7X94UW1"/>
+         <departure id="7SfNb" departureTime="22:15:00" vehicleRefId="bus7m863dg"/>
+         <departure id="7sXfp" departureTime="22:22:30" vehicleRefId="bus7wvbLed"/>
+         <departure id="74AaB" departureTime="22:30:00" vehicleRefId="bus7FIhUJq"/>
+         <departure id="7nUgS" departureTime="22:37:30" vehicleRefId="bus7yuexR2"/>
+         <departure id="73TkA" departureTime="22:45:00" vehicleRefId="bus7dBVZ1a"/>
+         <departure id="7IAtr" departureTime="22:52:30" vehicleRefId="bus7ODjvhk"/>
+         <departure id="7Frsc" departureTime="23:00:00" vehicleRefId="bus73PsK4t"/>
+        </departures> 
+      </transitRoute> 
+ 
+ 
+   </transitLine> 
+   <transitLine id="6753">
+      <attributes>
+        <attribute name="gtfs_agency_id" class="java.lang.String">OP736</attribute>
+        <attribute name="gtfs_route_short_name" class="java.lang.String">6</attribute>
+        <attribute name="gtfs_route_type" class="java.lang.String">3</attribute>
+      </attributes>
+
+      <transitRoute id="6753_6_310BristolCityCentre41">
+       <transportMode>pt</transportMode>
+
+       <routeProfile> 
+          <stop refId="0170SGB20113" arrivalOffset="00:00:00" departureOffset="00:00:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20116" arrivalOffset="00:00:00" departureOffset="00:00:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20123" arrivalOffset="00:01:00" departureOffset="00:01:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20124" arrivalOffset="00:02:00" departureOffset="00:02:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20055" arrivalOffset="00:03:00" departureOffset="00:03:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20057" arrivalOffset="00:04:00" departureOffset="00:04:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20060" arrivalOffset="00:05:00" departureOffset="00:05:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20062" arrivalOffset="00:05:00" departureOffset="00:05:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20063" arrivalOffset="00:06:00" departureOffset="00:06:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20064" arrivalOffset="00:07:00" departureOffset="00:07:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20065" arrivalOffset="00:08:00" departureOffset="00:08:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20066" arrivalOffset="00:09:00" departureOffset="00:09:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20425" arrivalOffset="00:10:00" departureOffset="00:10:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20075" arrivalOffset="00:11:00" departureOffset="00:11:00" awaitDeparture="true" /> 
+          <stop refId="0170SGA19749" arrivalOffset="00:12:00" departureOffset="00:12:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA16942" arrivalOffset="00:13:00" departureOffset="00:13:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10866" arrivalOffset="00:14:00" departureOffset="00:14:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10522" arrivalOffset="00:15:00" departureOffset="00:15:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10524" arrivalOffset="00:16:00" departureOffset="00:16:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10527" arrivalOffset="00:17:00" departureOffset="00:17:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10529" arrivalOffset="00:18:00" departureOffset="00:18:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10532" arrivalOffset="00:19:00" departureOffset="00:19:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10534" arrivalOffset="00:20:00" departureOffset="00:20:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10536" arrivalOffset="00:21:00" departureOffset="00:21:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10537" arrivalOffset="00:22:00" departureOffset="00:22:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10540" arrivalOffset="00:24:00" departureOffset="00:24:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10502" arrivalOffset="00:25:00" departureOffset="00:25:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10500" arrivalOffset="00:26:00" departureOffset="00:26:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10498" arrivalOffset="00:27:00" departureOffset="00:27:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10497" arrivalOffset="00:28:00" departureOffset="00:28:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10495" arrivalOffset="00:30:00" departureOffset="00:30:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10493" arrivalOffset="00:31:00" departureOffset="00:31:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10456" arrivalOffset="00:32:00" departureOffset="00:32:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA46651" arrivalOffset="00:34:00" departureOffset="00:34:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10225" arrivalOffset="00:35:00" departureOffset="00:35:00" awaitDeparture="true" /> 
+          <stop refId="0100BRP90221" arrivalOffset="00:36:00" departureOffset="00:36:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA46647" arrivalOffset="00:38:00" departureOffset="00:38:00" awaitDeparture="true" /> 
+          <stop refId="0100BRP90354" arrivalOffset="00:39:00" departureOffset="00:39:00" awaitDeparture="true" /> 
+          <stop refId="0100BRP90365" arrivalOffset="00:41:00" departureOffset="00:41:00" awaitDeparture="true" /> 
+          <stop refId="0100BRP90369" arrivalOffset="00:42:00" departureOffset="00:42:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10811" arrivalOffset="00:44:00" departureOffset="00:44:00" awaitDeparture="true" /> 
+        </routeProfile> 
+ 
+        <route> 
+         <link refId="L07QH1"/>
+         <link refId="L0H98R"/>
+         <link refId="L096B4"/>
+         <link refId="L04BFD"/>
+         <link refId="L08BJP"/>
+         <link refId="LEM110"/>
+         <link refId="L0LPY2"/>
+         <link refId="LMM101"/>
+         <link refId="L0YZ0F"/>
+         <link refId="L0WB92"/>
+         <link refId="L0FJAC"/>
+         <link refId="L01X51"/>
+         <link refId="L01AGA"/>
+         <link refId="L0KFZD"/>
+         <link refId="L0Z51H"/>
+         <link refId="L0E9QK"/>
+         <link refId="L0WTLJ"/>
+         <link refId="L043LX"/>
+         <link refId="L0TFE4"/>
+         <link refId="L0LXBT"/>
+         <link refId="L0A1PJ"/>
+         <link refId="L0BR53"/>
+         <link refId="L04ZJW"/>
+         <link refId="L0V5BG"/>
+         <link refId="L0VTR9"/>
+         <link refId="L0ZAGD"/>
+         <link refId="L0FKZU"/>
+         <link refId="L084D0"/>
+         <link refId="L0AM6K"/>
+         <link refId="L0KWBH"/>
+         <link refId="L0B4UL"/>
+         <link refId="L0NRF5"/>
+         <link refId="L0D7AL"/>
+         <link refId="L0JXAZ"/>
+         <link refId="L06D8J"/>
+         <link refId="L056MW"/>
+         <link refId="L02QLQ"/>
+         <link refId="L0T5LY"/>
+         <link refId="L0Z6BJ"/>
+         <link refId="L0ELPH"/>
+         <link refId="L0UL8J"/>
+         <link refId="L04BBZ"/>
+         <link refId="L02URG"/>
+         <link refId="L0CJF3"/>
+         <link refId="L0MNJA"/>
+         <link refId="L0YQEJ"/>
+         <link refId="L0Z3UM"/>
+         <link refId="L0DKLW"/>
+         <link refId="L0D1KQ"/>
+         <link refId="L0PWQ4"/>
+         <link refId="L0C210"/>
+         <link refId="L0K6V8"/>
+         <link refId="L0DFMC"/>
+         <link refId="L0UC9N"/>
+         <link refId="L0XZ46"/>
+         <link refId="L07M52"/>
+         <link refId="L07H1A"/>
+         <link refId="L0FJZB"/>
+         <link refId="L0YNJ0"/>
+         <link refId="L0NCCT"/>
+         <link refId="L0VPV5"/>
+         <link refId="L0YNGF"/>
+         <link refId="L0MQLP"/>
+         <link refId="L0C0UJ"/>
+         <link refId="L0DN2U"/>
+         <link refId="L0HP8Z"/>
+         <link refId="L0J3CG"/>
+         <link refId="L07R1W"/>
+         <link refId="L0N0UZ"/>
+         <link refId="L0YP7U"/>
+         <link refId="L0M7YG"/>
+         <link refId="L0Z8PN"/>
+         <link refId="L09ZLZ"/>
+         <link refId="L04M8W"/>
+         <link refId="L0JED2"/>
+         <link refId="L0N9RR"/>
+         <link refId="L02LTE"/>
+         <link refId="L07PKZ"/>
+         <link refId="L0GC44"/>
+         <link refId="L0JL1B"/>
+         <link refId="L0RYKB"/>
+         <link refId="L0BG8N"/>
+         <link refId="L08G95"/>
+         <link refId="L0Y2PM"/>
+         <link refId="L0FYHR"/>
+         <link refId="L0PFHN"/>
+         <link refId="L0XFRK"/>
+         <link refId="L0Z5BA"/>
+         <link refId="L0CKMJ"/>
+         <link refId="L0D3FX"/>
+         <link refId="L01P6W"/>
+         <link refId="L0AVB8"/>
+         <link refId="L0GRPU"/>
+         <link refId="L0GBFQ"/>
+         <link refId="L00NJN"/>
+         <link refId="L02VDK"/>
+         <link refId="L07B9N"/>
+         <link refId="L0RVRG"/>
+         <link refId="L08B2X"/>
+         <link refId="L0J822"/>
+         <link refId="L08PVL"/>
+         <link refId="L0YAT4"/>
+         <link refId="L0F77D"/>
+         <link refId="L0XXN0"/>
+         <link refId="L0JY1T"/>
+         <link refId="L0LN5C"/>
+         <link refId="L0DY4J"/>
+         <link refId="L0PNTK"/>
+         <link refId="L0K42C"/>
+         <link refId="L0VWHP"/>
+         <link refId="L0ECX4"/>
+         <link refId="L0EE9T"/>
+         <link refId="L0APLM"/>
+         <link refId="L0VYT6"/>
+         <link refId="L000EJ"/>
+         <link refId="L0KN56"/>
+         <link refId="L0C1FH"/>
+         <link refId="L0FBUU"/>
+         <link refId="L0H9RM"/>
+         <link refId="L023GG"/>
+         <link refId="L0FK8F"/>
+         <link refId="L0WX5J"/>
+         <link refId="L03RWK"/>
+         <link refId="L0938M"/>
+         <link refId="L0YZGW"/>
+         <link refId="L0Q7RL"/>
+         <link refId="L0E9CX"/>
+         <link refId="L036GA"/>
+         <link refId="L0KLBJ"/>
+         <link refId="L0VUPJ"/>
+         <link refId="L0HPV3"/>
+         <link refId="L02G8J"/>
+         <link refId="L06KCA"/>
+         <link refId="L0MWQH"/>
+         <link refId="L0GP9H"/>
+         <link refId="L0V3BG"/>
+         <link refId="L06GVG"/>
+         <link refId="L0WNWJ"/>
+         <link refId="L04Q7B"/>
+         <link refId="L0K8JL"/>
+         <link refId="L0URY0"/>
+         <link refId="L01B4W"/>
+         <link refId="L0G440"/>
+         <link refId="L0418V"/>
+         <link refId="L04CYA"/>
+         <link refId="L0TY7N"/>
+         <link refId="L0A39C"/>
+         <link refId="L095X9"/>
+         <link refId="L0W9JH"/>
+         <link refId="L0JLLP"/>
+         <link refId="L0337H"/>
+         <link refId="L0MW21"/>
+         <link refId="L0FNYY"/>
+         <link refId="L0745H"/>
+         <link refId="L04QR3"/>
+         <link refId="L03QCF"/>
+         <link refId="L0QM8Q"/>
+         <link refId="L0DM6T"/>
+         <link refId="L05ZFC"/>
+         <link refId="L0XRG8"/>
+         <link refId="L0P8M7"/>
+         <link refId="L0613R"/>
+         <link refId="L0AGWB"/>
+         <link refId="L0XMKF"/>
+         <link refId="L010A9"/>
+         <link refId="L0U79P"/>
+         <link refId="L0J91T"/>
+         <link refId="L0BM6E"/>
+         <link refId="L0UB7D"/>
+         <link refId="L0UL52"/>
+         <link refId="L0W9LC"/>
+         <link refId="L0LL45"/>
+         <link refId="L0D2KP"/>
+         <link refId="L0YTQW"/>
+         <link refId="L0WR6V"/>
+         <link refId="L0EV7L"/>
+         <link refId="L0AXET"/>
+         <link refId="L0HHTF"/>
+         <link refId="L0BW8E"/>
+         <link refId="L0VM6M"/>
+         <link refId="L0JN0X"/>
+         <link refId="L0YKU2"/>
+         <link refId="L0FTYX"/>
+         <link refId="L06GBR"/>
+         <link refId="L064Q3"/>
+         <link refId="L0MZM5"/>
+         <link refId="L0Y74K"/>
+         <link refId="L0G6JP"/>
+         <link refId="L0A3TR"/>
+         <link refId="L0GNK4"/>
+         <link refId="L011GY"/>
+         <link refId="L0422H"/>
+         <link refId="L09942"/>
+         <link refId="L0256D"/>
+         <link refId="L0Q9Z5"/>
+         <link refId="L08T4J"/>
+         <link refId="L07KM0"/>
+         <link refId="L0X8NB"/>
+         <link refId="L025H5"/>
+         <link refId="L0RU1B"/>
+         <link refId="L0VE6R"/>
+         <link refId="L00QZZ"/>
+         <link refId="L0A7DJ"/>
+         <link refId="L06N5N"/>
+        </route> 
+ 
+        <departures> 
+         <departure id="6ceWW" departureTime="05:30:00" vehicleRefId="bus6BT0l1U"/>
+         <departure id="6mycJ" departureTime="05:37:30" vehicleRefId="bus6gAoaZi"/>
+         <departure id="6WgV1" departureTime="05:45:00" vehicleRefId="bus6ul4DZ6"/>
+         <departure id="66Zb2" departureTime="05:52:30" vehicleRefId="bus6kwRztS"/>
+         <departure id="6qoJE" departureTime="06:00:00" vehicleRefId="bus6xyzIA2"/>
+         <departure id="6vCTR" departureTime="06:07:30" vehicleRefId="bus6XWF8DC"/>
+         <departure id="6nUy4" departureTime="06:15:00" vehicleRefId="bus6IwsaLw"/>
+         <departure id="6Gv96" departureTime="06:22:30" vehicleRefId="bus6SJUKhO"/>
+         <departure id="6qwbp" departureTime="06:30:00" vehicleRefId="bus6dZkdX5"/>
+         <departure id="68DBb" departureTime="06:37:30" vehicleRefId="bus6AHJM4M"/>
+         <departure id="6OjCg" departureTime="06:45:00" vehicleRefId="bus6ZyuAkB"/>
+         <departure id="62TRH" departureTime="06:52:30" vehicleRefId="bus6wUaqvC"/>
+         <departure id="6vI5O" departureTime="07:00:00" vehicleRefId="bus6BbJ115"/>
+         <departure id="6mopt" departureTime="07:07:30" vehicleRefId="bus6bPowvO"/>
+         <departure id="6bEeP" departureTime="07:15:00" vehicleRefId="bus6yNkK75"/>
+         <departure id="6mZW0" departureTime="07:22:30" vehicleRefId="bus61e7X4J"/>
+         <departure id="65iGZ" departureTime="07:30:00" vehicleRefId="bus6eIhFln"/>
+         <departure id="6F2yM" departureTime="07:37:30" vehicleRefId="bus6cwCvGc"/>
+         <departure id="6PYpa" departureTime="07:45:00" vehicleRefId="bus6w459Xq"/>
+         <departure id="6FAeM" departureTime="07:52:30" vehicleRefId="bus6jCdeZx"/>
+         <departure id="6Rl7c" departureTime="08:00:00" vehicleRefId="bus6L0RJQI"/>
+         <departure id="6T5nM" departureTime="08:07:30" vehicleRefId="bus60W18v8"/>
+         <departure id="6kYYL" departureTime="08:15:00" vehicleRefId="bus6W8XhqX"/>
+         <departure id="6pyr4" departureTime="08:22:30" vehicleRefId="bus6wIY1py"/>
+         <departure id="6EWuz" departureTime="08:30:00" vehicleRefId="bus6xeXJjo"/>
+         <departure id="6I8Gu" departureTime="08:37:30" vehicleRefId="bus6OHiGfR"/>
+         <departure id="6968F" departureTime="08:45:00" vehicleRefId="bus66S3Qb6"/>
+         <departure id="6nn4i" departureTime="08:52:30" vehicleRefId="bus643N1sG"/>
+         <departure id="61w8F" departureTime="09:00:00" vehicleRefId="bus6gYzAa2"/>
+         <departure id="6bMDP" departureTime="09:07:30" vehicleRefId="bus6xJbUwy"/>
+         <departure id="6K5gD" departureTime="09:15:00" vehicleRefId="bus6lcupCr"/>
+         <departure id="6p7WC" departureTime="09:22:30" vehicleRefId="bus6NgFNJv"/>
+         <departure id="6sgmn" departureTime="09:30:00" vehicleRefId="bus6i3BuoO"/>
+         <departure id="6inEE" departureTime="09:37:30" vehicleRefId="bus6vFhlIQ"/>
+         <departure id="6ViDX" departureTime="09:45:00" vehicleRefId="bus6WuFDtB"/>
+         <departure id="6JZFk" departureTime="09:52:30" vehicleRefId="bus6axGO3u"/>
+         <departure id="67BIl" departureTime="10:00:00" vehicleRefId="bus61Uyi7S"/>
+         <departure id="6zdGL" departureTime="10:07:30" vehicleRefId="bus63A2S6W"/>
+         <departure id="6wL3b" departureTime="10:15:00" vehicleRefId="bus63riNik"/>
+         <departure id="6h40V" departureTime="10:22:30" vehicleRefId="bus6UvcdHg"/>
+         <departure id="6vRwj" departureTime="10:30:00" vehicleRefId="bus6nDX79z"/>
+         <departure id="6QuCp" departureTime="10:37:30" vehicleRefId="bus6rurHyP"/>
+         <departure id="6G5JF" departureTime="10:45:00" vehicleRefId="bus67Ste0D"/>
+         <departure id="6DLLO" departureTime="10:52:30" vehicleRefId="bus6X5T6Wn"/>
+         <departure id="6uNIK" departureTime="11:00:00" vehicleRefId="bus6yhjn2i"/>
+         <departure id="69UyT" departureTime="11:07:30" vehicleRefId="bus6jecwnP"/>
+         <departure id="6FZU4" departureTime="11:15:00" vehicleRefId="bus684wFKN"/>
+         <departure id="6LCBI" departureTime="11:22:30" vehicleRefId="bus6YfOplH"/>
+         <departure id="60NxN" departureTime="11:30:00" vehicleRefId="bus6WhgaLY"/>
+         <departure id="6mIZc" departureTime="11:37:30" vehicleRefId="bus62YE7Kh"/>
+         <departure id="6RGSW" departureTime="11:45:00" vehicleRefId="bus6zTceri"/>
+         <departure id="6IpgW" departureTime="11:52:30" vehicleRefId="bus6WPxGXq"/>
+         <departure id="6t5ko" departureTime="12:00:00" vehicleRefId="bus6cCFikr"/>
+         <departure id="6licr" departureTime="12:07:30" vehicleRefId="bus61Lfutl"/>
+         <departure id="6IPZ1" departureTime="12:15:00" vehicleRefId="bus6iftIJx"/>
+         <departure id="6VmLI" departureTime="12:22:30" vehicleRefId="bus6Xq4bGU"/>
+         <departure id="6Dg1l" departureTime="12:30:00" vehicleRefId="bus6wQoiQk"/>
+         <departure id="657RF" departureTime="12:37:30" vehicleRefId="bus6Aaqbjg"/>
+         <departure id="62i0s" departureTime="12:45:00" vehicleRefId="bus6og4sby"/>
+         <departure id="6BSCW" departureTime="12:52:30" vehicleRefId="bus6u9jG2r"/>
+         <departure id="6OOhm" departureTime="13:00:00" vehicleRefId="bus63goCh3"/>
+         <departure id="6rX4q" departureTime="13:07:30" vehicleRefId="bus6wBAH0i"/>
+         <departure id="6UaZz" departureTime="13:15:00" vehicleRefId="bus6VJcviQ"/>
+         <departure id="6wCXW" departureTime="13:22:30" vehicleRefId="bus6M0kqTN"/>
+         <departure id="60nKn" departureTime="13:30:00" vehicleRefId="bus6C6muOp"/>
+         <departure id="6IOCU" departureTime="13:37:30" vehicleRefId="bus6udrQ7M"/>
+         <departure id="6ZcmL" departureTime="13:45:00" vehicleRefId="bus6qQg19c"/>
+         <departure id="6FA8R" departureTime="13:52:30" vehicleRefId="bus66qDar5"/>
+         <departure id="6gE1m" departureTime="14:00:00" vehicleRefId="bus6LxqeuW"/>
+         <departure id="67BXt" departureTime="14:07:30" vehicleRefId="bus6wFmMK9"/>
+         <departure id="6ggDv" departureTime="14:15:00" vehicleRefId="bus6Gsxb6L"/>
+         <departure id="6WOym" departureTime="14:22:30" vehicleRefId="bus66T7jri"/>
+         <departure id="6HWII" departureTime="14:30:00" vehicleRefId="bus65H7YcU"/>
+         <departure id="6LlBu" departureTime="14:37:30" vehicleRefId="bus6fIxV1i"/>
+         <departure id="69Yls" departureTime="14:45:00" vehicleRefId="bus6jg61qj"/>
+         <departure id="6psrX" departureTime="14:52:30" vehicleRefId="bus6qpIghD"/>
+         <departure id="6HKwO" departureTime="15:00:00" vehicleRefId="bus6vaRFnh"/>
+         <departure id="6vI3P" departureTime="15:07:30" vehicleRefId="bus6elpMEt"/>
+         <departure id="6jAPa" departureTime="15:15:00" vehicleRefId="bus6ehAFry"/>
+         <departure id="6S03b" departureTime="15:22:30" vehicleRefId="bus6Lop9Jm"/>
+         <departure id="6iE1o" departureTime="15:30:00" vehicleRefId="bus6SO2UVx"/>
+         <departure id="6hAtO" departureTime="15:37:30" vehicleRefId="bus6wMtmbK"/>
+         <departure id="6mbAD" departureTime="15:45:00" vehicleRefId="bus6kOD2Wn"/>
+         <departure id="6ksDx" departureTime="15:52:30" vehicleRefId="bus6FOo40A"/>
+         <departure id="6KKvo" departureTime="16:00:00" vehicleRefId="bus6zcCUsx"/>
+         <departure id="6X93n" departureTime="16:07:30" vehicleRefId="bus6wsRBn3"/>
+         <departure id="6d4AN" departureTime="16:15:00" vehicleRefId="bus63BeCRq"/>
+         <departure id="64Gkb" departureTime="16:22:30" vehicleRefId="bus64Tnp55"/>
+         <departure id="6O0wc" departureTime="16:30:00" vehicleRefId="bus6GqDGHS"/>
+         <departure id="6Ig5n" departureTime="16:37:30" vehicleRefId="bus6pifsRh"/>
+         <departure id="6V0Sf" departureTime="16:45:00" vehicleRefId="bus6q2RlHt"/>
+         <departure id="6E4ki" departureTime="16:52:30" vehicleRefId="bus6n5PFln"/>
+         <departure id="6YaOf" departureTime="17:00:00" vehicleRefId="bus6mPyMUp"/>
+         <departure id="67QXk" departureTime="17:07:30" vehicleRefId="bus65P4YHm"/>
+         <departure id="6xiHC" departureTime="17:15:00" vehicleRefId="bus6IxPCvR"/>
+         <departure id="6oA6h" departureTime="17:22:30" vehicleRefId="bus65bYhLl"/>
+         <departure id="6ve5m" departureTime="17:30:00" vehicleRefId="bus6MOx1gQ"/>
+         <departure id="670kt" departureTime="17:37:30" vehicleRefId="bus6kEYyPl"/>
+         <departure id="6otJn" departureTime="17:45:00" vehicleRefId="bus6rMMyx0"/>
+         <departure id="64V5n" departureTime="17:52:30" vehicleRefId="bus6VCliPS"/>
+         <departure id="69fOb" departureTime="18:00:00" vehicleRefId="bus6XNS283"/>
+         <departure id="6gk0f" departureTime="18:07:30" vehicleRefId="bus6q36xgg"/>
+         <departure id="6LZ8o" departureTime="18:15:00" vehicleRefId="bus6K26z15"/>
+         <departure id="6gW3Q" departureTime="18:22:30" vehicleRefId="bus6mvv9Bp"/>
+         <departure id="6gIKy" departureTime="18:30:00" vehicleRefId="bus6Eg1h4d"/>
+         <departure id="6evFX" departureTime="18:37:30" vehicleRefId="bus6aPai6H"/>
+         <departure id="6gnIL" departureTime="18:45:00" vehicleRefId="bus6qPkxLv"/>
+         <departure id="6L31c" departureTime="18:52:30" vehicleRefId="bus6zZADsm"/>
+         <departure id="6U7bp" departureTime="19:00:00" vehicleRefId="bus6iS1eP9"/>
+         <departure id="61iss" departureTime="19:07:30" vehicleRefId="bus6ZpYgio"/>
+         <departure id="6qpBr" departureTime="19:15:00" vehicleRefId="bus6SLylEB"/>
+         <departure id="69loi" departureTime="19:22:30" vehicleRefId="bus6e2yw5Q"/>
+         <departure id="66O4g" departureTime="19:30:00" vehicleRefId="bus6soZV4U"/>
+         <departure id="6NC6b" departureTime="19:37:30" vehicleRefId="bus6gCCfyP"/>
+         <departure id="6UsgJ" departureTime="19:45:00" vehicleRefId="bus6PsOe7x"/>
+         <departure id="6gfX4" departureTime="19:52:30" vehicleRefId="bus6mLbQxX"/>
+         <departure id="66XyG" departureTime="20:00:00" vehicleRefId="bus6IhSFYd"/>
+         <departure id="6LaSk" departureTime="20:07:30" vehicleRefId="bus6FD0L19"/>
+         <departure id="6JCgx" departureTime="20:15:00" vehicleRefId="bus6OFya48"/>
+         <departure id="6ipik" departureTime="20:22:30" vehicleRefId="bus68aQGft"/>
+         <departure id="6dQxJ" departureTime="20:30:00" vehicleRefId="bus6vYbVtw"/>
+         <departure id="6HhCd" departureTime="20:37:30" vehicleRefId="bus6FGqhy3"/>
+         <departure id="6XH3N" departureTime="20:45:00" vehicleRefId="bus6hSPtXV"/>
+         <departure id="6CzlF" departureTime="20:52:30" vehicleRefId="bus6l0pyeG"/>
+         <departure id="6fhKc" departureTime="21:00:00" vehicleRefId="bus6TrQzsU"/>
+         <departure id="6CWBj" departureTime="21:07:30" vehicleRefId="bus6gFuZjT"/>
+         <departure id="6V9ce" departureTime="21:15:00" vehicleRefId="bus6f0R6Zm"/>
+         <departure id="6yjfs" departureTime="21:22:30" vehicleRefId="bus6qgfRpm"/>
+         <departure id="6hcDZ" departureTime="21:30:00" vehicleRefId="bus6g2EEEB"/>
+         <departure id="6K1NC" departureTime="21:37:30" vehicleRefId="bus6EA5iv4"/>
+         <departure id="6CPzQ" departureTime="21:45:00" vehicleRefId="bus6IEDAeH"/>
+         <departure id="6HUqi" departureTime="21:52:30" vehicleRefId="bus6ZoZcnj"/>
+         <departure id="6KIQF" departureTime="22:00:00" vehicleRefId="bus6OzjQ2p"/>
+         <departure id="6auWz" departureTime="22:07:30" vehicleRefId="bus6eEgqLE"/>
+         <departure id="6VBho" departureTime="22:15:00" vehicleRefId="bus6OOVa0W"/>
+         <departure id="6fXkP" departureTime="22:22:30" vehicleRefId="bus6LdCDki"/>
+         <departure id="69pGM" departureTime="22:30:00" vehicleRefId="bus6gbXaqv"/>
+         <departure id="6XlJo" departureTime="22:37:30" vehicleRefId="bus6LCb1GX"/>
+         <departure id="6nJ3S" departureTime="22:45:00" vehicleRefId="bus6zIIysX"/>
+         <departure id="6cm1x" departureTime="22:52:30" vehicleRefId="bus6Rh9y4z"/>
+         <departure id="6yqSY" departureTime="23:00:00" vehicleRefId="bus6HADiZ5"/>
+        </departures> 
+      </transitRoute> 
+ 
+ 
+      <transitRoute id="6753_6_310Kingswood41">
+       <transportMode>pt</transportMode>
+
+       <routeProfile> 
+          <stop refId="010000002" arrivalOffset="00:00:00" departureOffset="00:00:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10783" arrivalOffset="00:01:00" departureOffset="00:01:00" awaitDeparture="true" /> 
+          <stop refId="0100BRP90404" arrivalOffset="00:03:00" departureOffset="00:03:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10785" arrivalOffset="00:05:00" departureOffset="00:05:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA46646" arrivalOffset="00:06:00" departureOffset="00:06:00" awaitDeparture="true" /> 
+          <stop refId="0100BRP90163" arrivalOffset="00:08:00" departureOffset="00:08:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA46648" arrivalOffset="00:10:00" departureOffset="00:10:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA46649" arrivalOffset="00:12:00" departureOffset="00:12:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10454" arrivalOffset="00:13:00" departureOffset="00:13:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10492" arrivalOffset="00:14:00" departureOffset="00:14:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10494" arrivalOffset="00:15:00" departureOffset="00:15:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10496" arrivalOffset="00:16:00" departureOffset="00:16:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10499" arrivalOffset="00:17:00" departureOffset="00:17:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10501" arrivalOffset="00:18:00" departureOffset="00:18:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10503" arrivalOffset="00:19:00" departureOffset="00:19:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10539" arrivalOffset="00:19:00" departureOffset="00:19:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10538" arrivalOffset="00:20:00" departureOffset="00:20:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10535" arrivalOffset="00:21:00" departureOffset="00:21:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10533" arrivalOffset="00:22:00" departureOffset="00:22:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10531" arrivalOffset="00:22:00" departureOffset="00:22:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10530" arrivalOffset="00:23:00" departureOffset="00:23:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10528" arrivalOffset="00:24:00" departureOffset="00:24:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10525" arrivalOffset="00:25:00" departureOffset="00:25:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10523" arrivalOffset="00:26:00" departureOffset="00:26:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10521" arrivalOffset="00:26:00" departureOffset="00:26:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA10867" arrivalOffset="00:27:00" departureOffset="00:27:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA16943" arrivalOffset="00:28:00" departureOffset="00:28:00" awaitDeparture="true" /> 
+          <stop refId="0100BRA16944" arrivalOffset="00:29:00" departureOffset="00:29:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20076" arrivalOffset="00:30:00" departureOffset="00:30:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20424" arrivalOffset="00:30:00" departureOffset="00:30:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20067" arrivalOffset="00:31:00" departureOffset="00:31:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20426" arrivalOffset="00:32:00" departureOffset="00:32:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20427" arrivalOffset="00:33:00" departureOffset="00:33:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20428" arrivalOffset="00:33:00" departureOffset="00:33:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20051" arrivalOffset="00:34:00" departureOffset="00:34:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20061" arrivalOffset="00:35:00" departureOffset="00:35:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20059" arrivalOffset="00:36:00" departureOffset="00:36:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20058" arrivalOffset="00:36:00" departureOffset="00:36:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20056" arrivalOffset="00:37:00" departureOffset="00:37:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20147" arrivalOffset="00:38:00" departureOffset="00:38:00" awaitDeparture="true" /> 
+          <stop refId="0170SGB20113" arrivalOffset="00:39:00" departureOffset="00:39:00" awaitDeparture="true" /> 
+        </routeProfile> 
+ 
+        <route> 
+         <link refId="L0BB72"/>
+         <link refId="L0YKG5"/>
+         <link refId="L0JPLU"/>
+         <link refId="L017T7"/>
+         <link refId="L0CQNM"/>
+         <link refId="L0XRR0"/>
+         <link refId="L0UEJG"/>
+         <link refId="L064BK"/>
+         <link refId="L0CQKZ"/>
+         <link refId="L04EQR"/>
+         <link refId="L0CWC6"/>
+         <link refId="L080NJ"/>
+         <link refId="L0EKT5"/>
+         <link refId="L0Y89R"/>
+         <link refId="L0E14R"/>
+         <link refId="L0EP9Q"/>
+         <link refId="LXP105"/>
+         <link refId="L0H3D7"/>
+         <link refId="L0U3XM"/>
+         <link refId="L0B7LB"/>
+         <link refId="L0CU4X"/>
+         <link refId="L0XQ8R"/>
+         <link refId="L01B5M"/>
+         <link refId="L0RD1L"/>
+         <link refId="L0P70K"/>
+         <link refId="L0L251"/>
+         <link refId="L0E66C"/>
+         <link refId="L0579Q"/>
+         <link refId="L0EV7L"/>
+         <link refId="L01TJZ"/>
+         <link refId="L02VQW"/>
+         <link refId="L0FLJC"/>
+         <link refId="L04QRP"/>
+         <link refId="L061Q4"/>
+         <link refId="L07806"/>
+         <link refId="L038WG"/>
+         <link refId="L0W2V7"/>
+         <link refId="L0APL3"/>
+         <link refId="L0FYD2"/>
+         <link refId="L0F03P"/>
+         <link refId="L0QJKK"/>
+         <link refId="L0ERGV"/>
+         <link refId="L04NF4"/>
+         <link refId="L0CYPH"/>
+         <link refId="L0CNVN"/>
+         <link refId="L0P289"/>
+         <link refId="L0VUD3"/>
+         <link refId="L0FJWL"/>
+         <link refId="L06E6E"/>
+         <link refId="L03QN2"/>
+         <link refId="L0LT0V"/>
+         <link refId="L0AY5V"/>
+         <link refId="L0GBDD"/>
+         <link refId="L04UAA"/>
+         <link refId="L0K5L8"/>
+         <link refId="L01D58"/>
+         <link refId="L07NG8"/>
+         <link refId="L01U6Y"/>
+         <link refId="L001Z1"/>
+         <link refId="L0MTR8"/>
+         <link refId="L03U15"/>
+         <link refId="L0WUDF"/>
+         <link refId="L0KWFH"/>
+         <link refId="L0VQ7C"/>
+         <link refId="L0H0RD"/>
+         <link refId="L04NKU"/>
+         <link refId="L0ZA6J"/>
+         <link refId="L0DU3J"/>
+         <link refId="L0AFFV"/>
+         <link refId="L02A63"/>
+         <link refId="L02ADA"/>
+         <link refId="L01XCB"/>
+         <link refId="L0HT3K"/>
+         <link refId="L036FR"/>
+         <link refId="L021UL"/>
+         <link refId="L0QHYL"/>
+         <link refId="L0UWHP"/>
+         <link refId="L0D4D3"/>
+         <link refId="L0BXYA"/>
+         <link refId="L0B5J1"/>
+         <link refId="L0PJY0"/>
+         <link refId="L0A8YC"/>
+         <link refId="L0EBJ8"/>
+         <link refId="L01G10"/>
+         <link refId="L0LR7W"/>
+         <link refId="L0TVX3"/>
+         <link refId="L0J3KW"/>
+         <link refId="L0KAZJ"/>
+         <link refId="L0RA82"/>
+         <link refId="L0AYBG"/>
+         <link refId="L0F2ZR"/>
+         <link refId="L0YLRT"/>
+         <link refId="L0EV91"/>
+         <link refId="L06CEC"/>
+         <link refId="L06R3F"/>
+         <link refId="L034KT"/>
+         <link refId="L0NWYZ"/>
+         <link refId="L0LMGK"/>
+         <link refId="L09RFF"/>
+         <link refId="L0NK1R"/>
+         <link refId="L0E5QW"/>
+         <link refId="L0PYAY"/>
+         <link refId="L0E1WX"/>
+         <link refId="L01JEX"/>
+         <link refId="L0KLLH"/>
+         <link refId="L0BDJY"/>
+         <link refId="L0B0H6"/>
+         <link refId="L0KZ6M"/>
+         <link refId="L09KLJ"/>
+         <link refId="L0XDTM"/>
+         <link refId="L0XX1T"/>
+         <link refId="L06X2W"/>
+         <link refId="L0HXJK"/>
+         <link refId="L05VXG"/>
+         <link refId="L0335N"/>
+         <link refId="L08G7E"/>
+         <link refId="L0Y8JJ"/>
+         <link refId="L01FCM"/>
+         <link refId="L0B3VY"/>
+         <link refId="L0GKP7"/>
+         <link refId="L0C4C2"/>
+         <link refId="L09FMC"/>
+         <link refId="L0LZC6"/>
+         <link refId="L04CMD"/>
+         <link refId="L0A2MZ"/>
+         <link refId="L07LP4"/>
+         <link refId="L0CX1H"/>
+         <link refId="L0YMHA"/>
+         <link refId="L0L2FW"/>
+         <link refId="L02248"/>
+         <link refId="L0G75E"/>
+         <link refId="L0W3LW"/>
+         <link refId="L0YF72"/>
+         <link refId="L039PT"/>
+         <link refId="L0F4MV"/>
+         <link refId="L01GKM"/>
+         <link refId="L0P1J6"/>
+         <link refId="L001UF"/>
+         <link refId="L0WWV5"/>
+         <link refId="L0LTTX"/>
+         <link refId="L0YL36"/>
+         <link refId="L08KQT"/>
+         <link refId="L0LE44"/>
+         <link refId="L0GA44"/>
+         <link refId="L03LCN"/>
+         <link refId="L0ZGQT"/>
+         <link refId="L0TUCT"/>
+         <link refId="L0M4C9"/>
+         <link refId="L0QYLU"/>
+         <link refId="L00D65"/>
+         <link refId="L0N8DK"/>
+         <link refId="L0PGH2"/>
+         <link refId="L0605H"/>
+         <link refId="L0GV61"/>
+         <link refId="L0DNUX"/>
+         <link refId="L0LQEF"/>
+         <link refId="L0D4HD"/>
+         <link refId="L0YC4B"/>
+         <link refId="L0A49P"/>
+         <link refId="L09K1P"/>
+         <link refId="L078XD"/>
+         <link refId="L02JKY"/>
+         <link refId="L04DV0"/>
+         <link refId="L0ZQMD"/>
+         <link refId="L0NK5L"/>
+         <link refId="L0F7BN"/>
+         <link refId="L00PDM"/>
+         <link refId="L0JABJ"/>
+         <link refId="L0LUBF"/>
+         <link refId="L0CRH1"/>
+         <link refId="L0LKA6"/>
+         <link refId="L0M2JU"/>
+         <link refId="L0VRH0"/>
+         <link refId="L0WK5V"/>
+         <link refId="L04EW3"/>
+         <link refId="L0EUMR"/>
+         <link refId="L0T74M"/>
+         <link refId="L00EQF"/>
+         <link refId="L0Z04T"/>
+         <link refId="L0X36R"/>
+         <link refId="L0CQ0T"/>
+         <link refId="L0W23B"/>
+         <link refId="L0Z160"/>
+         <link refId="L0ZY2K"/>
+         <link refId="L040DV"/>
+         <link refId="L0VAAN"/>
+         <link refId="L016G7"/>
+         <link refId="L0J0DL"/>
+         <link refId="L0CA4L"/>
+         <link refId="L0V57R"/>
+         <link refId="L0J45H"/>
+         <link refId="L0NRAY"/>
+         <link refId="L0WZT6"/>
+         <link refId="L09D4W"/>
+         <link refId="L0ZTCH"/>
+         <link refId="L09A2J"/>
+         <link refId="L06L2Y"/>
+         <link refId="L07QH1"/>
+        </route> 
+ 
+        <departures> 
+         <departure id="6N9yP" departureTime="05:30:00" vehicleRefId="bus6hKiHTz"/>
+         <departure id="6sIqU" departureTime="05:37:30" vehicleRefId="bus6at4TFb"/>
+         <departure id="6wPhn" departureTime="05:45:00" vehicleRefId="bus6AFsq6y"/>
+         <departure id="6i1Ah" departureTime="05:52:30" vehicleRefId="bus64j4jn5"/>
+         <departure id="68v0l" departureTime="06:00:00" vehicleRefId="bus6fojGbz"/>
+         <departure id="6s7Z1" departureTime="06:07:30" vehicleRefId="bus6o2xw85"/>
+         <departure id="6aQt9" departureTime="06:15:00" vehicleRefId="bus6NiSw4p"/>
+         <departure id="6xG8H" departureTime="06:22:30" vehicleRefId="bus6yGu7f0"/>
+         <departure id="6lZ8M" departureTime="06:30:00" vehicleRefId="bus6eFjUT7"/>
+         <departure id="603Xm" departureTime="06:37:30" vehicleRefId="bus6P1U6Iy"/>
+         <departure id="6Oox4" departureTime="06:45:00" vehicleRefId="bus6NSPOwC"/>
+         <departure id="6IjLP" departureTime="06:52:30" vehicleRefId="bus6r4D9r6"/>
+         <departure id="65okT" departureTime="07:00:00" vehicleRefId="bus6HX0vF7"/>
+         <departure id="6Tm0k" departureTime="07:07:30" vehicleRefId="bus6oWf8I6"/>
+         <departure id="6hGuj" departureTime="07:15:00" vehicleRefId="bus6FBsWKY"/>
+         <departure id="6d8YC" departureTime="07:22:30" vehicleRefId="bus63ec46j"/>
+         <departure id="6sEXq" departureTime="07:30:00" vehicleRefId="bus6h8APix"/>
+         <departure id="6hkBw" departureTime="07:37:30" vehicleRefId="bus6OkhFUh"/>
+         <departure id="6NhnF" departureTime="07:45:00" vehicleRefId="bus6dvcpW8"/>
+         <departure id="67Xof" departureTime="07:52:30" vehicleRefId="bus6D18s2P"/>
+         <departure id="66ZEb" departureTime="08:00:00" vehicleRefId="bus6lpfgOX"/>
+         <departure id="68BEe" departureTime="08:07:30" vehicleRefId="bus6pWlYqH"/>
+         <departure id="6zJdl" departureTime="08:15:00" vehicleRefId="bus6nFlo2i"/>
+         <departure id="6l27p" departureTime="08:22:30" vehicleRefId="bus6Bfe9Ak"/>
+         <departure id="6Tj1k" departureTime="08:30:00" vehicleRefId="bus6NEYOFI"/>
+         <departure id="6EZPJ" departureTime="08:37:30" vehicleRefId="bus6rSQrxm"/>
+         <departure id="6FVrk" departureTime="08:45:00" vehicleRefId="bus6VyDDxC"/>
+         <departure id="6ckHx" departureTime="08:52:30" vehicleRefId="bus6me55OG"/>
+         <departure id="63K1G" departureTime="09:00:00" vehicleRefId="bus6l4vqGK"/>
+         <departure id="6Brz8" departureTime="09:07:30" vehicleRefId="bus6XzMf6W"/>
+         <departure id="6pfJo" departureTime="09:15:00" vehicleRefId="bus6Mbg2cJ"/>
+         <departure id="64K3a" departureTime="09:22:30" vehicleRefId="bus6KH08gf"/>
+         <departure id="6RYSY" departureTime="09:30:00" vehicleRefId="bus6lBMKt0"/>
+         <departure id="6ayHf" departureTime="09:37:30" vehicleRefId="bus6Uuma2u"/>
+         <departure id="6rKOX" departureTime="09:45:00" vehicleRefId="bus6KOGcWc"/>
+         <departure id="6HImB" departureTime="09:52:30" vehicleRefId="bus6t9RHYG"/>
+         <departure id="6lBaz" departureTime="10:00:00" vehicleRefId="bus6NOWbgK"/>
+         <departure id="6JB0O" departureTime="10:07:30" vehicleRefId="bus6LPXIyE"/>
+         <departure id="68XvX" departureTime="10:15:00" vehicleRefId="bus6Uw2p8P"/>
+         <departure id="69OjB" departureTime="10:22:30" vehicleRefId="bus69eIpIY"/>
+         <departure id="6oTK4" departureTime="10:30:00" vehicleRefId="bus6dtg5np"/>
+         <departure id="6ehFc" departureTime="10:37:30" vehicleRefId="bus61vormV"/>
+         <departure id="6lVvL" departureTime="10:45:00" vehicleRefId="bus6eLkmv0"/>
+         <departure id="6JsVH" departureTime="10:52:30" vehicleRefId="bus6wfcvUs"/>
+         <departure id="6KHHu" departureTime="11:00:00" vehicleRefId="bus6OUBrTi"/>
+         <departure id="6vUrm" departureTime="11:07:30" vehicleRefId="bus6Tvw34X"/>
+         <departure id="6Jbtp" departureTime="11:15:00" vehicleRefId="bus64Z2pSo"/>
+         <departure id="6vs0L" departureTime="11:22:30" vehicleRefId="bus6t7jY5Q"/>
+         <departure id="6VW3B" departureTime="11:30:00" vehicleRefId="bus69k2ZTl"/>
+         <departure id="6jB14" departureTime="11:37:30" vehicleRefId="bus6xKdRIE"/>
+         <departure id="6ll8L" departureTime="11:45:00" vehicleRefId="bus6uvNNIW"/>
+         <departure id="6vPh8" departureTime="11:52:30" vehicleRefId="bus6lQRMs0"/>
+         <departure id="63DHU" departureTime="12:00:00" vehicleRefId="bus66b8RrH"/>
+         <departure id="6w1ST" departureTime="12:07:30" vehicleRefId="bus6GtSx08"/>
+         <departure id="6zn0d" departureTime="12:15:00" vehicleRefId="bus6Fq8Gsn"/>
+         <departure id="6C7pY" departureTime="12:22:30" vehicleRefId="bus6RUdBhl"/>
+         <departure id="6Ldud" departureTime="12:30:00" vehicleRefId="bus6CO4XRe"/>
+         <departure id="6cuMv" departureTime="12:37:30" vehicleRefId="bus6OOanfT"/>
+         <departure id="6qt1i" departureTime="12:45:00" vehicleRefId="bus6f4XhnY"/>
+         <departure id="6Qniz" departureTime="12:52:30" vehicleRefId="bus6wWEkws"/>
+         <departure id="6FIXd" departureTime="13:00:00" vehicleRefId="bus652IQcY"/>
+         <departure id="6mGmG" departureTime="13:07:30" vehicleRefId="bus6zIhGDz"/>
+         <departure id="6Atfx" departureTime="13:15:00" vehicleRefId="bus65nvk7G"/>
+         <departure id="64xXu" departureTime="13:22:30" vehicleRefId="bus6b9iF4J"/>
+         <departure id="67BVX" departureTime="13:30:00" vehicleRefId="bus6fh0piV"/>
+         <departure id="6lplk" departureTime="13:37:30" vehicleRefId="bus6epXhLs"/>
+         <departure id="6ktgD" departureTime="13:45:00" vehicleRefId="bus6VMdIc1"/>
+         <departure id="67SMz" departureTime="13:52:30" vehicleRefId="bus6jTz0G7"/>
+         <departure id="64BDw" departureTime="14:00:00" vehicleRefId="bus6Fybr7s"/>
+         <departure id="6xvJc" departureTime="14:07:30" vehicleRefId="bus67jHFy7"/>
+         <departure id="69leM" departureTime="14:15:00" vehicleRefId="bus6f1n1VS"/>
+         <departure id="6fmMm" departureTime="14:22:30" vehicleRefId="bus6UzpRVu"/>
+         <departure id="6kYCB" departureTime="14:30:00" vehicleRefId="bus6VfUbL7"/>
+         <departure id="6QNCI" departureTime="14:37:30" vehicleRefId="bus6nEMizO"/>
+         <departure id="6Y5oh" departureTime="14:45:00" vehicleRefId="bus6tty0FI"/>
+         <departure id="6mmpr" departureTime="14:52:30" vehicleRefId="bus6WpLxso"/>
+         <departure id="6vzrp" departureTime="15:00:00" vehicleRefId="bus6L2q7u8"/>
+         <departure id="6HRgn" departureTime="15:07:30" vehicleRefId="bus6jXqBRH"/>
+         <departure id="6nNnY" departureTime="15:15:00" vehicleRefId="bus6X1t0li"/>
+         <departure id="6xq0d" departureTime="15:22:30" vehicleRefId="bus6wCHyiO"/>
+         <departure id="63xEY" departureTime="15:30:00" vehicleRefId="bus6HeiPlN"/>
+         <departure id="6t5SN" departureTime="15:37:30" vehicleRefId="bus6z7LRho"/>
+         <departure id="6dJCM" departureTime="15:45:00" vehicleRefId="bus6Ts58ko"/>
+         <departure id="6puFj" departureTime="15:52:30" vehicleRefId="bus6d5H5uk"/>
+         <departure id="6iRjm" departureTime="16:00:00" vehicleRefId="bus6Zb88mE"/>
+         <departure id="69sXh" departureTime="16:07:30" vehicleRefId="bus6RPdDSY"/>
+         <departure id="6GvfN" departureTime="16:15:00" vehicleRefId="bus6QSFakS"/>
+         <departure id="60Um1" departureTime="16:22:30" vehicleRefId="bus6rbu8gF"/>
+         <departure id="66ZR3" departureTime="16:30:00" vehicleRefId="bus6oz3PqE"/>
+         <departure id="6q9AP" departureTime="16:37:30" vehicleRefId="bus6rWT6tk"/>
+         <departure id="6VSCv" departureTime="16:45:00" vehicleRefId="bus6gP1x34"/>
+         <departure id="6nAXs" departureTime="16:52:30" vehicleRefId="bus60f5coa"/>
+         <departure id="63Zle" departureTime="17:00:00" vehicleRefId="bus6UCioXT"/>
+         <departure id="6H2Bz" departureTime="17:07:30" vehicleRefId="bus6BMcunH"/>
+         <departure id="6WAOm" departureTime="17:15:00" vehicleRefId="bus6ZW5bZy"/>
+         <departure id="6g6iX" departureTime="17:22:30" vehicleRefId="bus6MKxyeC"/>
+         <departure id="6Ey4x" departureTime="17:30:00" vehicleRefId="bus64VdwNO"/>
+         <departure id="6BAue" departureTime="17:37:30" vehicleRefId="bus6uyLU3E"/>
+         <departure id="6Kky2" departureTime="17:45:00" vehicleRefId="bus66E2nvC"/>
+         <departure id="6Bx73" departureTime="17:52:30" vehicleRefId="bus6cXSX3x"/>
+         <departure id="6Z7tP" departureTime="18:00:00" vehicleRefId="bus6JhLRKn"/>
+         <departure id="6tEzU" departureTime="18:07:30" vehicleRefId="bus6PyRBoH"/>
+         <departure id="6pMXG" departureTime="18:15:00" vehicleRefId="bus6jt8jCB"/>
+         <departure id="6kFFf" departureTime="18:22:30" vehicleRefId="bus6Fb3bY1"/>
+         <departure id="6sGFO" departureTime="18:30:00" vehicleRefId="bus6RNRtYb"/>
+         <departure id="6q71v" departureTime="18:37:30" vehicleRefId="bus6FlMU56"/>
+         <departure id="6wA69" departureTime="18:45:00" vehicleRefId="bus6xqzVt9"/>
+         <departure id="63l7L" departureTime="18:52:30" vehicleRefId="bus6b5uobO"/>
+         <departure id="69TDB" departureTime="19:00:00" vehicleRefId="bus6gs8dsv"/>
+         <departure id="6BCZc" departureTime="19:07:30" vehicleRefId="bus6foQD1g"/>
+         <departure id="69krI" departureTime="19:15:00" vehicleRefId="bus6AzL5QU"/>
+         <departure id="6h0EA" departureTime="19:22:30" vehicleRefId="bus6Wz0MFZ"/>
+         <departure id="64O0d" departureTime="19:30:00" vehicleRefId="bus6hyqvXy"/>
+         <departure id="6hMdG" departureTime="19:37:30" vehicleRefId="bus6D8qbNe"/>
+         <departure id="6pDpJ" departureTime="19:45:00" vehicleRefId="bus6pnbRL4"/>
+         <departure id="6Cb2A" departureTime="19:52:30" vehicleRefId="bus6pQvo8A"/>
+         <departure id="6BONj" departureTime="20:00:00" vehicleRefId="bus6dRwwhE"/>
+         <departure id="6EGkT" departureTime="20:07:30" vehicleRefId="bus6tK03gX"/>
+         <departure id="6jhBL" departureTime="20:15:00" vehicleRefId="bus6uJyAUP"/>
+         <departure id="6QECj" departureTime="20:22:30" vehicleRefId="bus6mswqou"/>
+         <departure id="61H0E" departureTime="20:30:00" vehicleRefId="bus6rxExHY"/>
+         <departure id="6ZfXV" departureTime="20:37:30" vehicleRefId="bus68U2VEa"/>
+         <departure id="6CHwc" departureTime="20:45:00" vehicleRefId="bus6uvNohm"/>
+         <departure id="60OC8" departureTime="20:52:30" vehicleRefId="bus6r4eIN5"/>
+         <departure id="6LHx2" departureTime="21:00:00" vehicleRefId="bus6zK2Z8T"/>
+         <departure id="6G815" departureTime="21:07:30" vehicleRefId="bus6OTxELp"/>
+         <departure id="6eaYx" departureTime="21:15:00" vehicleRefId="bus6nqjPOO"/>
+         <departure id="6wMaa" departureTime="21:22:30" vehicleRefId="bus6voX0W6"/>
+         <departure id="6ZfoT" departureTime="21:30:00" vehicleRefId="bus6EIaP0i"/>
+         <departure id="6oLfT" departureTime="21:37:30" vehicleRefId="bus6xMbsPO"/>
+         <departure id="6KcDH" departureTime="21:45:00" vehicleRefId="bus6plc2MP"/>
+         <departure id="6QzUf" departureTime="21:52:30" vehicleRefId="bus6N0fB1i"/>
+         <departure id="6De84" departureTime="22:00:00" vehicleRefId="bus67VVvK8"/>
+         <departure id="6VFC1" departureTime="22:07:30" vehicleRefId="bus6Jukepo"/>
+         <departure id="6C5MY" departureTime="22:15:00" vehicleRefId="bus6XSXg9t"/>
+         <departure id="6Jbt6" departureTime="22:22:30" vehicleRefId="bus6NiWKLb"/>
+         <departure id="6doW6" departureTime="22:30:00" vehicleRefId="bus6KecbUC"/>
+         <departure id="61puo" departureTime="22:37:30" vehicleRefId="bus6H1IiMk"/>
+         <departure id="6No8p" departureTime="22:45:00" vehicleRefId="bus6JtcRZc"/>
+         <departure id="6C955" departureTime="22:52:30" vehicleRefId="bus6BaZt9Z"/>
+         <departure id="6h20v" departureTime="23:00:00" vehicleRefId="bus6alaKHT"/>
+        </departures> 
+      </transitRoute> 
+ 
+ 
+   </transitLine> 
+</transitSchedule> 
