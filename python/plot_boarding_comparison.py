@@ -47,7 +47,7 @@ with open(os.path.join(BASE_DIR, "boarding_comparison_by_time.csv")) as f:
     reader = csv.DictReader(f)
     for row in reader:
         times.append(row['time_bin'])
-        sim_vals.append(int(row.get('simulated_scaled', row['simulated_boardings'])))
+        sim_vals.append(int(row['simulated_boardings']))
         real_vals.append(int(row['real_boardings']))
 
 # Convert time strings to hours for x-axis
@@ -60,7 +60,7 @@ hours = [time_to_hours(t) for t in times]
 fig, ax = plt.subplots(figsize=(14, 6))
 width = 0.2
 bars_real = ax.bar([h - width/2 for h in hours], real_vals, width=width, label='Real Ticket Data', color='#2196F3', alpha=0.8)
-bars_sim = ax.bar([h + width/2 for h in hours], sim_vals, width=width, label='MATSim Simulated (scaled)', color='#FF5722', alpha=0.8)
+bars_sim = ax.bar([h + width/2 for h in hours], sim_vals, width=width, label='MATSim Simulated', color='#FF5722', alpha=0.8)
 ax.set_xlabel('Time of Day', fontsize=12)
 ax.set_ylabel('Number of Boardings', fontsize=12)
 ax.set_title('Route 7 Boardings by Time (15-minute bins)', fontsize=14)
@@ -89,7 +89,7 @@ with open(os.path.join(BASE_DIR, "boarding_comparison_by_stop.csv")) as f:
     reader = csv.DictReader(f)
     for row in reader:
         stops.append(row['stop_name'])
-        sim_stop.append(int(row.get('simulated_scaled', row['simulated_boardings'])))
+        sim_stop.append(int(row['simulated_boardings']))
         real_stop.append(int(row['real_boardings']))
 
 # Sort by total boardings (sim + real)
@@ -104,7 +104,7 @@ fig, ax = plt.subplots(figsize=(14, 8))
 y_pos = np.arange(len(stops))
 bar_height = 0.35
 bars_real_h = ax.barh(y_pos - bar_height/2, real_stop, bar_height, label='Real Ticket Data', color='#2196F3', alpha=0.8)
-bars_sim_h = ax.barh(y_pos + bar_height/2, sim_stop, bar_height, label='MATSim Simulated (scaled)', color='#FF5722', alpha=0.8)
+bars_sim_h = ax.barh(y_pos + bar_height/2, sim_stop, bar_height, label='MATSim Simulated', color='#FF5722', alpha=0.8)
 ax.set_yticks(y_pos)
 ax.set_yticklabels(stops, fontsize=9)
 ax.invert_yaxis()
@@ -131,7 +131,7 @@ stops_all, sim_all, real_all = [], [], []
 with open(os.path.join(BASE_DIR, "boarding_comparison_by_stop.csv")) as f:
     reader = csv.DictReader(f)
     for row in reader:
-        s = int(row.get('simulated_scaled', row['simulated_boardings']))
+        s = int(row['simulated_boardings'])
         r = int(row['real_boardings'])
         if s > 0 or r > 0:
             stops_all.append(row['stop_name'])
