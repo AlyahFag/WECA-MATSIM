@@ -1,0 +1,722 @@
+,Bus_Stop,From_Stage,count,Latitude,Longitude
+00:00:00,Lawrence Hill Station,Bristol Zone BCC,2,51.457975,-2.56468
+00:00:00,Old Market Street (M3),Bristol Zone BCC,2,51.455874,-2.582347
+04:45:00,Bridge Road,Bristol Zone SGC,1,51.474341,-2.491715
+04:45:00,"Staple Hill, Teewell Hill",Bristol Zone SGC,1,51.480977,-2.501284
+05:00:00,Charlton Road,Bristol Zone BCC,3,51.46701466666667,-2.5239676666666666
+05:00:00,Harewood Road,Bristol Zone BCC,1,51.466651,-2.532501
+05:00:00,Lodgeside Avenue,Bristol Zone BCC,1,51.466866,-2.515117
+05:00:00,Siston Common Roundabout,Bristol Zone SGC,2,51.463901500000006,-2.5379215000000004
+05:00:00,Spring Hill,Bristol Zone SGC,1,51.467304,-2.502302
+05:00:00,Syston Way,Bristol Zone SGC,1,51.468018,-2.509723
+05:00:00,Ventnor Road,Bristol Zone BCC,1,51.466382,-2.536627
+05:00:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,3,51.465813,-2.543026
+05:15:00,Bridge Road,Bristol Zone SGC,1,51.457937,-2.564843
+05:15:00,Easton Road,Bristol Zone BCC,1,51.458187,-2.573274
+05:15:00,Gloucester Road,Bristol Zone SGC,1,51.475637,-2.501842
+05:15:00,Gordon Road,Bristol Zone BCC,1,51.463667,-2.551383
+05:15:00,Larch Road,Bristol Zone SGC,1,51.475597,-2.499409
+05:15:00,Lawrence Hill Station,Bristol Zone BCC,4,51.45799,-2.564808
+05:30:00,Charlton Road,Bristol Zone BCC,1,51.466764,-2.522518
+05:30:00,Dalkeith Avenue,Bristol Zone BCC,1,51.466656,-2.519552
+05:30:00,Lodgeside Avenue,Bristol Zone BCC,4,51.466869,-2.515086
+05:30:00,Northend Road,Bristol Zone SGC,1,51.467675,-2.505471
+05:30:00,Siston Common Roundabout,Bristol Zone SGC,2,51.469908,-2.487547
+05:30:00,Ventnor Road,Bristol Zone BCC,1,51.466357,-2.536682
+05:30:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,2,51.465776,-2.543082
+05:30:00,Whiteway Road,Bristol Zone BCC,3,51.466953,-2.526059
+05:45:00,"City Centre, The Centre (C4)",Bristol Zone BCC,1,51.452947,-2.596348
+05:45:00,Devon Road,Bristol Zone BCC,1,51.461852,-2.559077
+05:45:00,Gordon Road,Bristol Zone BCC,1,51.463609,-2.551529
+05:45:00,Russell Town Avenue,Bristol Zone BCC,1,51.459207,-2.562751
+05:45:00,The Horsefair (B15),Bristol Zone BCC,1,51.466675,-2.5324
+06:00:00,Devon Road,Bristol Zone BCC,1,51.461837,-2.55859
+06:00:00,Gordon Road,Bristol Zone BCC,2,51.466271500000005,-2.5194305000000004
+06:00:00,Lyppiat Road,Bristol Zone BCC,1,51.461808,-2.554954
+06:15:00,Chiphouse Road,Bristol Zone SGC,1,51.473202,-2.490786
+06:15:00,Middle Road,Bristol Zone SGC,1,51.452908,-2.59718
+06:15:00,Pinewood,Bristol Zone SGC,2,51.467122,-2.494182
+06:15:00,Siston Common Roundabout,Bristol Zone SGC,2,51.469824,-2.48761
+06:15:00,Spring Hill,Bristol Zone SGC,3,51.46461299999999,-2.531435666666667
+06:30:00,Bridge Road,Bristol Zone SGC,4,51.474382,-2.491718
+06:30:00,Charlton Road,Bristol Zone BCC,1,51.459247,-2.589907
+06:30:00,"City Centre, The Centre (C4)",Bristol Zone BCC,2,51.453092,-2.5972894999999996
+06:30:00,Devon Road,Bristol Zone BCC,2,51.461814,-2.559103
+06:30:00,Easton Road,Bristol Zone BCC,1,51.458705,-2.572926
+06:30:00,Embassy Road,Bristol Zone BCC,2,51.461822,-2.5684975000000003
+06:30:00,Gloucester Road,Bristol Zone SGC,1,51.457943,-2.564052
+06:30:00,Gordon Road,Bristol Zone BCC,1,51.457038,-2.585035
+06:30:00,Larch Road,Bristol Zone SGC,1,51.475591,-2.499456
+06:30:00,Lodgeside Avenue,Bristol Zone BCC,1,51.466823,-2.515169
+06:30:00,Pinewood,Bristol Zone SGC,2,51.467136,-2.494196
+06:30:00,Siston Common Roundabout,Bristol Zone SGC,1,51.469865,-2.487596
+06:30:00,"Staple Hill, Teewell Hill",Bristol Zone SGC,1,51.480938,-2.501165
+06:30:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,2,51.480388,-2.506906
+06:30:00,Syston Way,Bristol Zone SGC,5,51.468016,-2.509758
+06:30:00,Ventnor Road,Bristol Zone BCC,4,51.46380375,-2.54776575
+06:30:00,Whiteway Road,Bristol Zone BCC,1,51.466924,-2.526123
+06:45:00,Alma Road,Bristol Zone SGC,3,51.466443,-2.499389
+06:45:00,Charlton Road,Bristol Zone BCC,2,51.4614505,-2.5520625
+06:45:00,Devon Road,Bristol Zone BCC,1,51.466498,-2.49947
+06:45:00,Gordon Road,Bristol Zone BCC,3,51.46114633333334,-2.557936
+06:45:00,Lawrence Hill Station,Bristol Zone BCC,1,51.457977,-2.564665
+06:45:00,Lodgeside Avenue,Bristol Zone BCC,1,51.46685,-2.515206
+06:45:00,Lyppiat Road,Bristol Zone BCC,1,51.461731,-2.555332
+06:45:00,Northend Road,Bristol Zone SGC,2,51.467661,-2.505416
+06:45:00,Spring Hill,Bristol Zone SGC,3,51.46729,-2.502214
+06:45:00,Ventnor Road,Bristol Zone BCC,1,51.466334,-2.536708
+06:45:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,3,51.46574999999999,-2.543172
+06:45:00,Whiteway Road,Bristol Zone BCC,2,51.466946,-2.526085
+07:00:00,Bridge Road,Bristol Zone SGC,2,51.465832,-2.5435815
+07:00:00,Charlton Road,Bristol Zone BCC,1,51.466745,-2.522636
+07:00:00,"City Centre, The Centre (C4)",Bristol Zone BCC,5,51.4529498,-2.5969448
+07:00:00,Devon Road,Bristol Zone BCC,1,51.461876,-2.559093
+07:00:00,Larch Road,Bristol Zone SGC,4,51.475589,-2.499453
+07:00:00,Morley Road,Bristol Zone SGC,1,51.47634,-2.505252
+07:00:00,Penn Street (S9),Bristol Zone BCC,2,51.456961,-2.5734035
+07:00:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,1,51.480398,-2.50695
+07:00:00,Teewell Hill,Bristol Zone SGC,1,51.467116,-2.494256
+07:00:00,The Horsefair (B15),Bristol Zone BCC,2,51.458547,-2.590169
+07:00:00,Whiteway Road,Bristol Zone BCC,2,51.466937,-2.526065
+07:15:00,Anchor Road (C),Bristol Zone SGC,2,51.452549,-2.597263
+07:15:00,Charlton Road,Bristol Zone BCC,5,51.46179119999999,-2.5492398
+07:15:00,Chiphouse Road,Bristol Zone SGC,3,51.46775466666667,-2.525343
+07:15:00,"City Centre, The Centre (C4)",Bristol Zone BCC,3,51.453047,-2.597168
+07:15:00,Dalkeith Avenue,Bristol Zone BCC,1,51.46664,-2.519628
+07:15:00,Devon Road,Bristol Zone BCC,4,51.4618415,-2.5588295
+07:15:00,Embassy Road,Bristol Zone BCC,2,51.461887000000004,-2.567774
+07:15:00,Gordon Road,Bristol Zone BCC,1,51.45704,-2.59414
+07:15:00,Harewood Road,Bristol Zone BCC,1,51.466599,-2.532647
+07:15:00,Lawrence Hill Station,Bristol Zone BCC,3,51.46570966666667,-2.5451143333333333
+07:15:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,1,51.458343,-2.569318
+07:15:00,Lodgeside Avenue,Bristol Zone BCC,3,51.466838,-2.515225
+07:15:00,Lyppiat Road,Bristol Zone BCC,1,51.461708,-2.555335
+07:15:00,Nelson Street (B5),Bristol Zone BCC,2,51.456622,-2.593465
+07:15:00,Northend Road,Bristol Zone SGC,2,51.467665,-2.505454
+07:15:00,Old Market Street (M3),Bristol Zone BCC,1,51.455939,-2.582007
+07:15:00,Pinewood,Bristol Zone SGC,2,51.467116,-2.494256
+07:15:00,Russell Town Avenue,Bristol Zone BCC,2,51.459627499999996,-2.5629299999999997
+07:15:00,Siston Common Roundabout,Bristol Zone SGC,4,51.46318425,-2.53527375
+07:15:00,Spring Hill,Bristol Zone SGC,3,51.467293000000005,-2.502245
+07:15:00,Syston Way,Bristol Zone SGC,10,51.4626265,-2.5418905
+07:15:00,The Hawthornes,Bristol Zone SGC,1,51.481021,-2.496432
+07:15:00,Ventnor Road,Bristol Zone BCC,1,51.466336,-2.536716
+07:15:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,2,51.462533,-2.5660220000000002
+07:30:00,Alma Road,Bristol Zone SGC,4,51.466432999999995,-2.4993077500000003
+07:30:00,Anchor Road (A),Bristol Zone SGC,1,51.468472,-2.488962
+07:30:00,Anchor Road (C),Bristol Zone SGC,1,51.468009,-2.509678
+07:30:00,Bridge Road,Bristol Zone SGC,2,51.474344,-2.491733
+07:30:00,Devon Road,Bristol Zone BCC,3,51.46014333333333,-2.570902333333333
+07:30:00,Gloucester Road,Bristol Zone SGC,1,51.475578,-2.502004
+07:30:00,Gordon Road,Bristol Zone BCC,2,51.463603,-2.551558
+07:30:00,Harewood Road,Bristol Zone BCC,2,51.4666,-2.532648
+07:30:00,Lamb Street,Bristol Zone BCC,1,51.458106,-2.579453
+07:30:00,Larch Road,Bristol Zone SGC,1,51.456311,-2.580626
+07:30:00,Lyppiat Road,Bristol Zone BCC,2,51.4617225,-2.5551310000000003
+07:30:00,Penn Street (S9),Bristol Zone BCC,1,51.457765,-2.586532
+07:30:00,Pinewood,Bristol Zone SGC,2,51.467128,-2.494198
+07:30:00,Siston Common Roundabout,Bristol Zone SGC,3,51.458520666666665,-2.5606993333333334
+07:30:00,Spring Hill,Bristol Zone SGC,4,51.463685,-2.52596225
+07:30:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,1,51.480387,-2.506893
+07:30:00,The Horsefair (B15),Bristol Zone BCC,2,51.458546,-2.590117
+07:30:00,Whiteway Road,Bristol Zone BCC,1,51.466943,-2.526115
+07:45:00,Alma Road,Bristol Zone SGC,1,51.466429,-2.498441
+07:45:00,Anchor Road (A),Bristol Zone SGC,1,51.468498,-2.488974
+07:45:00,Charlton Road,Bristol Zone BCC,5,51.46395640000001,-2.537492
+07:45:00,"City Centre, The Centre (C4)",Bristol Zone BCC,3,51.453105666666666,-2.5972416666666667
+07:45:00,Harewood Road,Bristol Zone BCC,4,51.464766250000004,-2.5469795
+07:45:00,Lodgeside Avenue,Bristol Zone BCC,4,51.466837,-2.515206
+07:45:00,Nelson Street (B5),Bristol Zone BCC,3,51.456562999999996,-2.593724
+07:45:00,Northend Road,Bristol Zone SGC,1,51.467665,-2.505459
+07:45:00,Siston Common Roundabout,Bristol Zone SGC,1,51.469994,-2.487572
+07:45:00,Spring Hill,Bristol Zone SGC,1,51.467294,-2.502211
+07:45:00,Syston Way,Bristol Zone SGC,2,51.468004,-2.509781
+07:45:00,Ventnor Road,Bristol Zone BCC,4,51.465196750000004,-2.54120375
+07:45:00,West Street,Bristol Zone BCC,1,51.457057,-2.577892
+07:45:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,5,51.463170000000005,-2.5539272
+07:45:00,Whiteway Road,Bristol Zone BCC,4,51.46757575,-2.53518025
+08:00:00,Anchor Road (C),Bristol Zone SGC,4,51.46455625,-2.5129402499999998
+08:00:00,Bridge Road,Bristol Zone SGC,4,51.47000525,-2.51494725
+08:00:00,Chiphouse Road,Bristol Zone SGC,5,51.47322799999999,-2.49082
+08:00:00,Devon Road,Bristol Zone BCC,4,51.454488999999995,-2.5894019999999998
+08:00:00,Embassy Road,Bristol Zone BCC,4,51.464398,-2.547049
+08:00:00,Lawrence Hill Station,Bristol Zone BCC,5,51.4577508,-2.5687176000000003
+08:00:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,2,51.458329,-2.569293
+08:00:00,Morley Road,Bristol Zone SGC,2,51.476339,-2.505219
+08:00:00,Old Market Street (M3),Bristol Zone BCC,2,51.464809,-2.5366210000000002
+08:00:00,Penn Street (S9),Bristol Zone BCC,1,51.457906,-2.586283
+08:00:00,Russell Town Avenue,Bristol Zone BCC,3,51.460952999999996,-2.5608683333333335
+08:00:00,Siston Common Roundabout,Bristol Zone SGC,5,51.46435,-2.5252092
+08:00:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,1,51.480414,-2.506939
+08:00:00,The Horsefair (B15),Bristol Zone BCC,3,51.458543999999996,-2.590124
+08:00:00,West Street,Bristol Zone BCC,1,51.457072,-2.577899
+08:15:00,Cabot Circus South (S14),Bristol Zone BCC,1,51.456904,-2.58446
+08:15:00,Charlton Road,Bristol Zone BCC,3,51.46220733333333,-2.547428
+08:15:00,"City Centre, The Centre (C4)",Bristol Zone BCC,10,51.4535484,-2.593964
+08:15:00,Devon Road,Bristol Zone BCC,1,51.461839,-2.558524
+08:15:00,Lodgeside Avenue,Bristol Zone BCC,8,51.46686,-2.515182
+08:15:00,Northend Road,Bristol Zone SGC,2,51.467673,-2.505499
+08:15:00,Old Market Street (M4),Bristol Zone BCC,1,51.45612,-2.581588
+08:15:00,Pinewood,Bristol Zone SGC,1,51.467135,-2.494234
+08:15:00,"Staple Hill, Hill House Road",Bristol Zone SGC,1,51.483369,-2.496645
+08:15:00,"Staple Hill, Teewell Hill",Bristol Zone SGC,1,51.480978,-2.501173
+08:15:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,1,51.480353,-2.506909
+08:15:00,Syston Way,Bristol Zone SGC,2,51.4620525,-2.545677
+08:15:00,Ventnor Road,Bristol Zone BCC,4,51.463753,-2.5480005
+08:15:00,Whiteway Road,Bristol Zone BCC,5,51.466921,-2.526081
+08:30:00,Alma Road,Bristol Zone SGC,4,51.466409,-2.499303
+08:30:00,Anchor Road (C),Bristol Zone SGC,2,51.467402,-2.489987
+08:30:00,Charlton Road,Bristol Zone BCC,2,51.461923999999996,-2.5534525
+08:30:00,Dalkeith Avenue,Bristol Zone BCC,1,51.452631,-2.59706
+08:30:00,Devon Road,Bristol Zone BCC,1,51.461855,-2.559118
+08:30:00,Embassy Road,Bristol Zone BCC,2,51.460641499999994,-2.565861
+08:30:00,Gordon Road,Bristol Zone BCC,4,51.463614,-2.551564
+08:30:00,Lamb Street,Bristol Zone BCC,1,51.458105,-2.579438
+08:30:00,Lawrence Hill Station,Bristol Zone BCC,3,51.45839633333333,-2.5729466666666667
+08:30:00,Lodgeside Avenue,Bristol Zone BCC,1,51.466833,-2.515174
+08:30:00,Lyppiat Road,Bristol Zone BCC,2,51.461686,-2.555391
+08:30:00,Nelson Street (B5),Bristol Zone BCC,4,51.456582,-2.593421
+08:30:00,Siston Common Roundabout,Bristol Zone SGC,3,51.469838,-2.487597
+08:30:00,Spring Hill,Bristol Zone SGC,1,51.4673,-2.50223
+08:30:00,Syston Way,Bristol Zone SGC,1,51.463621,-2.551567
+08:30:00,The Horsefair (B15),Bristol Zone BCC,4,51.45849925,-2.590045
+08:30:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,7,51.46397114285714,-2.55081
+08:30:00,Whiteway Road,Bristol Zone BCC,2,51.466923,-2.526085
+08:45:00,"City Centre, The Centre (C4)",Bristol Zone BCC,5,51.4530934,-2.5969198
+08:45:00,Dalkeith Avenue,Bristol Zone BCC,2,51.4734895,-2.5133710000000002
+08:45:00,Devon Road,Bristol Zone BCC,1,51.461851,-2.559065
+08:45:00,Embassy Road,Bristol Zone BCC,3,51.464449,-2.546983
+08:45:00,Gordon Road,Bristol Zone BCC,6,51.46287983333334,-2.5579296666666664
+08:45:00,Harewood Road,Bristol Zone BCC,2,51.466574,-2.532694
+08:45:00,Lyppiat Road,Bristol Zone BCC,1,51.452631,-2.59706
+08:45:00,Old Market Street (M4),Bristol Zone BCC,1,51.456073,-2.581617
+08:45:00,Russell Town Avenue,Bristol Zone BCC,1,51.459947,-2.563095
+08:45:00,Ventnor Road,Bristol Zone BCC,3,51.471308,-2.5262623333333334
+08:45:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,2,51.465764,-2.543113
+09:00:00,Anchor Road (C),Bristol Zone SGC,1,51.467367,-2.490103
+09:00:00,Gloucester Road,Bristol Zone SGC,1,51.475527,-2.502035
+09:00:00,Larch Road,Bristol Zone SGC,1,51.475576,-2.499491
+09:00:00,Lawrence Hill Station,Bristol Zone BCC,4,51.4577255,-2.57215025
+09:00:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,1,51.458294,-2.569236
+09:00:00,Lyppiat Road,Bristol Zone BCC,2,51.461806,-2.554994
+09:00:00,Nelson Street (B5),Bristol Zone BCC,2,51.456594,-2.593457
+09:00:00,Park Road,Bristol Zone SGC,1,51.483393,-2.500462
+09:00:00,Penn Street (S9),Bristol Zone BCC,3,51.46093666666667,-2.5660076666666662
+09:00:00,Pinewood,Bristol Zone SGC,2,51.467136,-2.494181
+09:00:00,Siston Common Roundabout,Bristol Zone SGC,7,51.46986785714286,-2.487546714285714
+09:00:00,"Staple Hill, Hill House Road",Bristol Zone SGC,1,51.483408,-2.496631
+09:00:00,Teewell Hill,Bristol Zone SGC,1,51.480899,-2.501851
+09:15:00,Alma Road,Bristol Zone SGC,4,51.466432000000005,-2.4990674999999998
+09:15:00,Charlton Road,Bristol Zone BCC,4,51.4684875,-2.5147037500000002
+09:15:00,"City Centre, The Centre (C4)",Bristol Zone BCC,2,51.455451,-2.5826909999999996
+09:15:00,Embassy Road,Bristol Zone BCC,3,51.462721666666674,-2.5609933333333337
+09:15:00,Harewood Road,Bristol Zone BCC,1,51.459321,-2.588976
+09:15:00,Lodgeside Avenue,Bristol Zone BCC,2,51.466842,-2.515146
+09:15:00,Spring Hill,Bristol Zone SGC,1,51.467306,-2.502238
+09:15:00,"Staple Hill, Teewell Hill",Bristol Zone SGC,1,51.480952,-2.501126
+09:15:00,Syston Way,Bristol Zone SGC,2,51.468032,-2.509701
+09:15:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,3,51.46360833333333,-2.5583829999999996
+09:15:00,Whiteway Road,Bristol Zone BCC,1,51.466926,-2.526075
+09:30:00,Bridge Road,Bristol Zone SGC,3,51.474705,-2.4923473333333335
+09:30:00,Charlton Road,Bristol Zone BCC,2,51.46427,-2.5407855
+09:30:00,Chiphouse Road,Bristol Zone SGC,1,51.473712,-2.491273
+09:30:00,"City Centre, The Centre (C4)",Bristol Zone BCC,3,51.45454166666667,-2.5921223333333336
+09:30:00,Devon Road,Bristol Zone BCC,1,51.461837,-2.559064
+09:30:00,Gordon Road,Bristol Zone BCC,2,51.463619,-2.551509
+09:30:00,Larch Road,Bristol Zone SGC,1,51.475561,-2.499284
+09:30:00,Lawrence Hill Station,Bristol Zone BCC,1,51.457912,-2.564819
+09:30:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,2,51.458358000000004,-2.568856
+09:30:00,Lodgeside Avenue,Bristol Zone BCC,1,51.466854,-2.51513
+09:30:00,Lyppiat Road,Bristol Zone BCC,3,51.46172366666667,-2.5551663333333337
+09:30:00,Northend Road,Bristol Zone SGC,1,51.467641,-2.505329
+09:30:00,Russell Town Avenue,Bristol Zone BCC,2,51.460091,-2.563064
+09:30:00,Spring Hill,Bristol Zone SGC,1,51.467284,-2.502118
+09:30:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,2,51.469841,-2.5482839999999998
+09:30:00,Syston Way,Bristol Zone SGC,2,51.468016,-2.509658
+09:45:00,Cabot Circus South (S14),Bristol Zone BCC,1,51.459313,-2.588987
+09:45:00,"City Centre, The Centre (C4)",Bristol Zone BCC,1,51.453051,-2.597216
+09:45:00,Devon Road,Bristol Zone BCC,1,51.453062,-2.597121
+09:45:00,Embassy Road,Bristol Zone BCC,4,51.464421,-2.546993
+09:45:00,Gloucester Road,Bristol Zone SGC,1,51.475602,-2.501986
+09:45:00,Gordon Road,Bristol Zone BCC,1,51.463604,-2.551554
+09:45:00,Old Market Street (M3),Bristol Zone BCC,1,51.455827,-2.582149
+09:45:00,Penn Street (S9),Bristol Zone BCC,1,51.457944,-2.564844
+09:45:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,3,51.474179,-2.5242020000000003
+09:45:00,Teewell Hill,Bristol Zone SGC,1,51.480878,-2.501866
+09:45:00,The Horsefair (B15),Bristol Zone BCC,1,51.458525,-2.590137
+09:45:00,Ventnor Road,Bristol Zone BCC,1,51.466323,-2.536769
+09:45:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,3,51.465768,-2.54307
+09:45:00,Whiteway Road,Bristol Zone BCC,7,51.466931,-2.526083
+10:00:00,Anchor Road (C),Bristol Zone SGC,1,51.467352,-2.490058
+10:00:00,Chiphouse Road,Bristol Zone SGC,2,51.473245,-2.490813
+10:00:00,Embassy Road,Bristol Zone BCC,1,51.464646,-2.546123
+10:00:00,Lawrence Hill Station,Bristol Zone BCC,1,51.457929,-2.564843
+10:00:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,1,51.458314,-2.569227
+10:00:00,Lodgeside Avenue,Bristol Zone BCC,1,51.46684,-2.515096
+10:00:00,Middle Road,Bristol Zone SGC,3,51.475615,-2.495512
+10:00:00,Northend Road,Bristol Zone SGC,1,51.467665,-2.50546
+10:00:00,Pinewood,Bristol Zone SGC,1,51.46713,-2.494176
+10:00:00,Siston Common Roundabout,Bristol Zone SGC,2,51.469856,-2.487559
+10:00:00,"Staple Hill, Teewell Hill",Bristol Zone SGC,1,51.480957,-2.501125
+10:00:00,Syston Way,Bristol Zone SGC,5,51.466264,-2.5256826
+10:00:00,Ventnor Road,Bristol Zone BCC,1,51.466437,-2.53609
+10:00:00,"Whitehall, Crofts End (C)",Bristol Zone BCC,1,51.465945,-2.541062
+10:00:00,Whiteway Road,Bristol Zone BCC,1,51.466919,-2.526107
+10:15:00,Bridge Road,Bristol Zone SGC,1,51.474368,-2.491701
+10:15:00,Chiphouse Road,Bristol Zone SGC,2,51.473695,-2.491228
+10:15:00,"City Centre, The Centre (C4)",Bristol Zone BCC,1,51.453117,-2.59721
+10:15:00,Embassy Road,Bristol Zone BCC,2,51.460232000000005,-2.564264
+10:15:00,Harewood Road,Bristol Zone BCC,2,51.466614,-2.532617
+10:15:00,Lawrence Hill Station,Bristol Zone BCC,3,51.457924,-2.564823
+10:15:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,2,51.458298,-2.569211
+10:15:00,Lyppiat Road,Bristol Zone BCC,1,51.461691,-2.55527
+10:15:00,Penn Street (S9),Bristol Zone BCC,3,51.45788133333334,-2.586294666666667
+10:15:00,Russell Town Avenue,Bristol Zone BCC,4,51.459177,-2.562706
+10:15:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,3,51.480449,-2.50685
+10:15:00,Teewell Hill,Bristol Zone SGC,1,51.480953,-2.501859
+10:15:00,The Horsefair (B15),Bristol Zone BCC,5,51.45839959999999,-2.5849918
+10:15:00,Ventnor Road,Bristol Zone BCC,3,51.459272,-2.589689
+10:15:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,5,51.465741,-2.543067
+10:30:00,Alma Road,Bristol Zone SGC,3,51.466427,-2.499286
+10:30:00,Anchor Road (C),Bristol Zone SGC,1,51.457383,-2.593689
+10:30:00,Harewood Road,Bristol Zone BCC,1,51.466714,-2.532122
+10:30:00,Lawrence Hill Station,Bristol Zone BCC,2,51.457982,-2.564627
+10:30:00,Siston Common Roundabout,Bristol Zone SGC,8,51.466679750000004,-2.5117376250000003
+10:30:00,Spring Hill,Bristol Zone SGC,3,51.4673,-2.502089
+10:30:00,Ventnor Road,Bristol Zone BCC,4,51.466296,-2.536732
+10:30:00,Whiteway Road,Bristol Zone BCC,1,51.466938,-2.52607
+10:45:00,Bridge Road,Bristol Zone SGC,2,51.4775695,-2.4997905
+10:45:00,"City Centre, The Centre (C4)",Bristol Zone BCC,3,51.45292733333334,-2.5971629999999997
+10:45:00,Devon Road,Bristol Zone BCC,5,51.461870999999995,-2.559046
+10:45:00,Embassy Road,Bristol Zone BCC,1,51.459126,-2.588946
+10:45:00,Lawrence Hill Station,Bristol Zone BCC,3,51.458737000000006,-2.580842666666667
+10:45:00,Park Road,Bristol Zone SGC,1,51.483398,-2.50036
+10:45:00,Penn Street (S9),Bristol Zone BCC,2,51.457969,-2.58634
+10:45:00,Siston Common Roundabout,Bristol Zone SGC,1,51.469989,-2.487522
+10:45:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,1,51.480386,-2.506925
+10:45:00,Teewell Hill,Bristol Zone SGC,3,51.48085799999999,-2.501844
+10:45:00,The Horsefair (B15),Bristol Zone BCC,9,51.458568222222226,-2.590069888888889
+11:00:00,Alma Road,Bristol Zone SGC,3,51.46644933333334,-2.4993583333333333
+11:00:00,Bridge Road,Bristol Zone SGC,2,51.474405,-2.49168
+11:00:00,Devon Road,Bristol Zone BCC,1,51.46184,-2.558476
+11:00:00,Gloucester Road,Bristol Zone SGC,1,51.475566,-2.50203
+11:00:00,Lamb Street,Bristol Zone BCC,1,51.458115,-2.579421
+11:00:00,Lawrence Hill Station,Bristol Zone BCC,2,51.457957,-2.564816
+11:00:00,Lyppiat Road,Bristol Zone BCC,1,51.461794,-2.554905
+11:00:00,Morley Road,Bristol Zone SGC,1,51.476333,-2.505208
+11:00:00,Old Market Street (M3),Bristol Zone BCC,2,51.45597,-2.581948
+11:00:00,Siston Common Roundabout,Bristol Zone SGC,2,51.469838,-2.487558
+11:00:00,Spring Hill,Bristol Zone SGC,1,51.467306,-2.502216
+11:00:00,Syston Way,Bristol Zone SGC,4,51.459838500000004,-2.5715422500000003
+11:00:00,Ventnor Road,Bristol Zone BCC,1,51.46644,-2.536076
+11:15:00,Alma Road,Bristol Zone SGC,2,51.46639,-2.498394
+11:15:00,Bridge Road,Bristol Zone SGC,1,51.474867,-2.492683
+11:15:00,Charlton Road,Bristol Zone BCC,2,51.466732,-2.5222125
+11:15:00,"City Centre, The Centre (C4)",Bristol Zone BCC,14,51.45561628571429,-2.592797
+11:15:00,Dalkeith Avenue,Bristol Zone BCC,1,51.466654,-2.519571
+11:15:00,Embassy Road,Bristol Zone BCC,1,51.464435,-2.546973
+11:15:00,Gloucester Road,Bristol Zone SGC,1,51.475529,-2.502072
+11:15:00,Gordon Road,Bristol Zone BCC,1,51.463636,-2.551532
+11:15:00,Harewood Road,Bristol Zone BCC,2,51.461439,-2.5569825
+11:15:00,Lodgeside Avenue,Bristol Zone BCC,7,51.46579571428572,-2.525819714285714
+11:15:00,Teewell Hill,Bristol Zone SGC,3,51.48084600000001,-2.501908
+11:15:00,Whiteway Road,Bristol Zone BCC,1,51.459338,-2.589664
+11:30:00,Anchor Road (C),Bristol Zone SGC,1,51.467335,-2.490019
+11:30:00,Easton Road,Bristol Zone BCC,1,51.458227,-2.573244
+11:30:00,Gordon Road,Bristol Zone BCC,2,51.464023,-2.549822
+11:30:00,Harewood Road,Bristol Zone BCC,1,51.452616,-2.597093
+11:30:00,Larch Road,Bristol Zone SGC,1,51.475577,-2.499321
+11:30:00,Lawrence Hill Station,Bristol Zone BCC,2,51.457950999999994,-2.564606
+11:30:00,Lodgeside Avenue,Bristol Zone BCC,5,51.466845,-2.515164
+11:30:00,Lyppiat Road,Bristol Zone BCC,3,51.461728666666666,-2.5551176666666664
+11:30:00,Northend Road,Bristol Zone SGC,5,51.46765459999999,-2.5054887999999997
+11:30:00,Pinewood,Bristol Zone SGC,1,51.467108,-2.494254
+11:30:00,Syston Way,Bristol Zone SGC,1,51.467997,-2.509702
+11:30:00,The Horsefair (B15),Bristol Zone BCC,1,51.459251,-2.584772
+11:30:00,Ventnor Road,Bristol Zone BCC,4,51.456867,-2.59471325
+11:30:00,"Whitehall, Crofts End (C)",Bristol Zone BCC,1,51.465942,-2.541019
+11:45:00,"City Centre, The Centre (C4)",Bristol Zone BCC,2,51.452886,-2.597195
+11:45:00,Devon Road,Bristol Zone BCC,3,51.46098466666666,-2.5692956666666666
+11:45:00,Embassy Road,Bristol Zone BCC,1,51.464427,-2.546985
+11:45:00,Gordon Road,Bristol Zone BCC,6,51.460649999999994,-2.5646901666666664
+11:45:00,Lawrence Hill Station,Bristol Zone BCC,8,51.457787375,-2.5673171249999998
+11:45:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,1,51.458299,-2.569215
+11:45:00,Lyppiat Road,Bristol Zone BCC,1,51.461699,-2.555363
+11:45:00,Morley Road,Bristol Zone SGC,2,51.476331,-2.505211
+11:45:00,Russell Town Avenue,Bristol Zone BCC,5,51.459159,-2.562689
+11:45:00,Siston Common Roundabout,Bristol Zone SGC,3,51.469977,-2.487556
+11:45:00,Teewell Hill,Bristol Zone SGC,2,51.480842,-2.501883
+11:45:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,3,51.462797333333334,-2.556952666666667
+11:45:00,Whiteway Road,Bristol Zone BCC,2,51.466937,-2.525317
+12:00:00,Cabot Circus South (S14),Bristol Zone BCC,1,51.45688,-2.584692
+12:00:00,Charlton Road,Bristol Zone BCC,2,51.466751,-2.522666
+12:00:00,Chiphouse Road,Bristol Zone SGC,1,51.473239,-2.490778
+12:00:00,Easton Road,Bristol Zone BCC,1,51.458602,-2.573101
+12:00:00,Lodgeside Avenue,Bristol Zone BCC,1,51.466838,-2.515145
+12:00:00,Northend Road,Bristol Zone SGC,2,51.462305,-2.5450505
+12:00:00,Penn Street (S9),Bristol Zone BCC,8,51.4593385,-2.577258875
+12:00:00,Siston Common Roundabout,Bristol Zone SGC,4,51.469895,-2.487535
+12:00:00,Spring Hill,Bristol Zone SGC,2,51.467307000000005,-2.5021925
+12:00:00,The Horsefair (B15),Bristol Zone BCC,1,51.458501,-2.590044
+12:15:00,Bridge Road,Bristol Zone SGC,1,51.456117,-2.581519
+12:15:00,"City Centre, The Centre (C4)",Bristol Zone BCC,4,51.453041,-2.5971640000000003
+12:15:00,Gordon Road,Bristol Zone BCC,2,51.463604,-2.551549
+12:15:00,Harewood Road,Bristol Zone BCC,4,51.466611,-2.532602
+12:15:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,1,51.458315,-2.569183
+12:15:00,Lyppiat Road,Bristol Zone BCC,3,51.461724333333336,-2.5551833333333334
+12:15:00,Nelson Street (B5),Bristol Zone BCC,4,51.4585765,-2.581886
+12:15:00,Penn Street (S9),Bristol Zone BCC,2,51.457894499999995,-2.5862795
+12:15:00,Teewell Hill,Bristol Zone SGC,1,51.480934,-2.501916
+12:15:00,The Horsefair (B15),Bristol Zone BCC,8,51.45895625,-2.58624675
+12:15:00,Ventnor Road,Bristol Zone BCC,1,51.459316,-2.588979
+12:15:00,West Street,Bristol Zone BCC,1,51.457066,-2.577868
+12:15:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,4,51.465759,-2.543142
+12:15:00,"Whitehall, Crofts End (C)",Bristol Zone BCC,1,51.465935,-2.541069
+12:30:00,Alma Road,Bristol Zone SGC,1,51.466421,-2.49929
+12:30:00,Anchor Road (A),Bristol Zone SGC,1,51.468454,-2.488932
+12:30:00,Anchor Road (C),Bristol Zone SGC,1,51.467407,-2.490019
+12:30:00,Bridge Road,Bristol Zone SGC,1,51.456117,-2.581519
+12:30:00,Charlton Road,Bristol Zone BCC,1,51.45595,-2.58261
+12:30:00,Easton Road,Bristol Zone BCC,1,51.458709,-2.572904
+12:30:00,Lamb Street,Bristol Zone BCC,3,51.458109,-2.579429
+12:30:00,Lawrence Hill Station,Bristol Zone BCC,3,51.457974,-2.5647996666666666
+12:30:00,Lodgeside Avenue,Bristol Zone BCC,3,51.45674266666666,-2.5833696666666666
+12:30:00,Northend Road,Bristol Zone SGC,1,51.467692,-2.505445
+12:30:00,Old Market Street (M3),Bristol Zone BCC,7,51.45761614285714,-2.5752897142857143
+12:30:00,Russell Town Avenue,Bristol Zone BCC,2,51.460022,-2.56306
+12:30:00,Syston Way,Bristol Zone SGC,2,51.462385999999995,-2.5465465
+12:30:00,Whiteway Road,Bristol Zone BCC,4,51.466944,-2.526048
+12:45:00,"City Centre, The Centre (C4)",Bristol Zone BCC,4,51.455707000000004,-2.5936565
+12:45:00,Devon Road,Bristol Zone BCC,2,51.45595,-2.58261
+12:45:00,Embassy Road,Bristol Zone BCC,2,51.464422,-2.546956
+12:45:00,Gordon Road,Bristol Zone BCC,2,51.463820999999996,-2.5507014999999997
+12:45:00,Harewood Road,Bristol Zone BCC,2,51.462436499999995,-2.5529175
+12:45:00,Lawrence Hill Station,Bristol Zone BCC,8,51.457966,-2.564822
+12:45:00,Lyppiat Road,Bristol Zone BCC,1,51.461727,-2.555249
+12:45:00,Nelson Street (B5),Bristol Zone BCC,6,51.45749866666667,-2.587548
+12:45:00,Penn Street (S9),Bristol Zone BCC,2,51.457939,-2.586272
+12:45:00,Russell Town Avenue,Bristol Zone BCC,6,51.459195,-2.562668
+12:45:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,6,51.480377,-2.506941
+12:45:00,Syston Way,Bristol Zone SGC,2,51.468045,-2.50996
+12:45:00,The Horsefair (B15),Bristol Zone BCC,8,51.458407,-2.58370575
+12:45:00,Ventnor Road,Bristol Zone BCC,4,51.466313,-2.536704
+12:45:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,1,51.465756,-2.5431
+13:00:00,Alma Road,Bristol Zone SGC,1,51.466439,-2.499293
+13:00:00,Anchor Road (C),Bristol Zone SGC,1,51.467377,-2.49004
+13:00:00,Bridge Road,Bristol Zone SGC,2,51.46683,-2.5407465
+13:00:00,Larch Road,Bristol Zone SGC,1,51.475601,-2.499461
+13:00:00,Lawrence Hill Station,Bristol Zone BCC,8,51.4578205,-2.56706625
+13:00:00,Morley Road,Bristol Zone SGC,2,51.469102,-2.5321175
+13:00:00,Northend Road,Bristol Zone SGC,2,51.467678,-2.505415
+13:00:00,Old Market Street (M3),Bristol Zone BCC,4,51.455974999999995,-2.5819305000000004
+13:00:00,Old Market Street (M4),Bristol Zone BCC,1,51.45595,-2.58261
+13:00:00,Penn Street (S9),Bristol Zone BCC,2,51.4578555,-2.5862275
+13:00:00,Syston Way,Bristol Zone SGC,3,51.468039,-2.509718
+13:15:00,Alma Road,Bristol Zone SGC,1,51.466412,-2.498403
+13:15:00,Charlton Road,Bristol Zone BCC,1,51.466769,-2.52254
+13:15:00,"City Centre, The Centre (C4)",Bristol Zone BCC,13,51.45319661538462,-2.5960896153846154
+13:15:00,Devon Road,Bristol Zone BCC,1,51.461866,-2.559036
+13:15:00,Embassy Road,Bristol Zone BCC,3,51.46272866666667,-2.5612246666666665
+13:15:00,Harewood Road,Bristol Zone BCC,3,51.466649,-2.532601
+13:15:00,Lodgeside Avenue,Bristol Zone BCC,1,51.466865,-2.515113
+13:15:00,Lyppiat Road,Bristol Zone BCC,2,51.4599645,-2.564237
+13:15:00,The Hawthornes,Bristol Zone SGC,1,51.48102,-2.496402
+13:15:00,Ventnor Road,Bristol Zone BCC,1,51.466366,-2.536668
+13:15:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,6,51.46361533333334,-2.558632
+13:15:00,Whiteway Road,Bristol Zone BCC,6,51.466962,-2.5259169999999997
+13:30:00,Anchor Road (C),Bristol Zone SGC,2,51.467357,-2.490018
+13:30:00,"City Centre, The Centre (C4)",Bristol Zone BCC,14,51.45768557142857,-2.5855078571428574
+13:30:00,Lamb Street,Bristol Zone BCC,1,51.458088,-2.579376
+13:30:00,Lawrence Hill Station,Bristol Zone BCC,3,51.45794333333333,-2.564828
+13:30:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,1,51.458331,-2.569158
+13:30:00,Old Market Street (M4),Bristol Zone BCC,1,51.456154,-2.581538
+13:30:00,Penn Street (S9),Bristol Zone BCC,14,51.45989814285714,-2.5701655000000003
+13:30:00,Siston Common Roundabout,Bristol Zone SGC,6,51.46983533333333,-2.487630333333333
+13:30:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,1,51.46167,-2.555312
+13:30:00,Syston Way,Bristol Zone SGC,1,51.468028,-2.509729
+13:30:00,West Street,Bristol Zone BCC,1,51.457109,-2.577832
+13:45:00,"City Centre, The Centre (C4)",Bristol Zone BCC,8,51.454052625,-2.59237575
+13:45:00,Devon Road,Bristol Zone BCC,2,51.460544,-2.5744255000000003
+13:45:00,Embassy Road,Bristol Zone BCC,1,51.46441,-2.54704
+13:45:00,Gordon Road,Bristol Zone BCC,2,51.463584,-2.551574
+13:45:00,Harewood Road,Bristol Zone BCC,1,51.466615,-2.532648
+13:45:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,1,51.458364,-2.568309
+13:45:00,Lodgeside Avenue,Bristol Zone BCC,3,51.46432933333333,-2.540035
+13:45:00,Lyppiat Road,Bristol Zone BCC,2,51.461774,-2.554908
+13:45:00,Nelson Street (B5),Bristol Zone BCC,5,51.458685,-2.5798265999999996
+13:45:00,Russell Town Avenue,Bristol Zone BCC,1,51.459175,-2.562721
+13:45:00,Teewell Hill,Bristol Zone SGC,3,51.480877,-2.501922
+13:45:00,The Horsefair (B15),Bristol Zone BCC,8,51.458530874999994,-2.590139875
+13:45:00,Ventnor Road,Bristol Zone BCC,3,51.466321,-2.536696
+14:00:00,Anchor Road (C),Bristol Zone SGC,2,51.467355,-2.490059
+14:00:00,Easton Road,Bristol Zone BCC,5,51.458659,-2.572933
+14:00:00,Lamb Street,Bristol Zone BCC,1,51.458091,-2.579428
+14:00:00,Lawrence Hill Station,Bristol Zone BCC,13,51.458187461538465,-2.5642533076923075
+14:00:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,2,51.458296,-2.569095
+14:00:00,Morley Road,Bristol Zone SGC,1,51.476314,-2.505193
+14:00:00,Penn Street (S9),Bristol Zone BCC,1,51.466913,-2.525393
+14:00:00,Pinewood,Bristol Zone SGC,1,51.467149,-2.494129
+14:00:00,Siston Common Roundabout,Bristol Zone SGC,2,51.469835,-2.487536
+14:00:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,4,51.480381,-2.506926
+14:00:00,Syston Way,Bristol Zone SGC,3,51.45782,-2.568006
+14:00:00,The Horsefair (B15),Bristol Zone BCC,4,51.458535,-2.590132
+14:00:00,Ventnor Road,Bristol Zone BCC,1,51.466645,-2.532386
+14:15:00,"City Centre, The Centre (C4)",Bristol Zone BCC,7,51.45640728571429,-2.5817970000000003
+14:15:00,Devon Road,Bristol Zone BCC,1,51.461813,-2.558515
+14:15:00,Lawrence Hill Station,Bristol Zone BCC,4,51.456593749999996,-2.57290375
+14:15:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,2,51.458291,-2.569235
+14:15:00,Lodgeside Avenue,Bristol Zone BCC,4,51.466847,-2.515147
+14:15:00,Lyppiat Road,Bristol Zone BCC,4,51.4617325,-2.5550405
+14:15:00,Ventnor Road,Bristol Zone BCC,3,51.46322866666666,-2.5522983333333333
+14:15:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,2,51.456818999999996,-2.589662
+14:15:00,Whiteway Road,Bristol Zone BCC,3,51.46690433333333,-2.526082333333333
+14:30:00,Alma Road,Bristol Zone SGC,1,51.466406,-2.499276
+14:30:00,Easton Road,Bristol Zone BCC,2,51.458725,-2.572961
+14:30:00,Lamb Street,Bristol Zone BCC,2,51.458002,-2.579383
+14:30:00,Old Market Street (M3),Bristol Zone BCC,1,51.455913,-2.582008
+14:30:00,Penn Street (S9),Bristol Zone BCC,16,51.4578314375,-2.5863474375
+14:30:00,Pinewood,Bristol Zone SGC,2,51.467106,-2.494228
+14:30:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,2,51.480366,-2.506876
+14:30:00,Teewell Hill,Bristol Zone SGC,1,51.480906,-2.501906
+14:30:00,The Horsefair (B15),Bristol Zone BCC,2,51.458526,-2.590131
+14:30:00,West Street,Bristol Zone BCC,1,51.457016,-2.578014
+14:45:00,"City Centre, The Centre (C4)",Bristol Zone BCC,4,51.456382000000005,-2.5821294999999997
+14:45:00,Embassy Road,Bristol Zone BCC,1,51.464381,-2.546978
+14:45:00,Gordon Road,Bristol Zone BCC,3,51.46357700000001,-2.551562
+14:45:00,Harewood Road,Bristol Zone BCC,1,51.466602,-2.532561
+14:45:00,Lawrence Hill Station,Bristol Zone BCC,2,51.457965,-2.564595
+14:45:00,Lodgeside Avenue,Bristol Zone BCC,2,51.456958,-2.584373
+14:45:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,3,51.465719,-2.543114
+14:45:00,Whiteway Road,Bristol Zone BCC,1,51.466922,-2.526039
+15:00:00,Anchor Road (C),Bristol Zone SGC,1,51.467391,-2.490003
+15:00:00,Bridge Road,Bristol Zone SGC,1,51.474403,-2.491628
+15:00:00,"City Centre, The Centre (C4)",Bristol Zone BCC,1,51.453021,-2.597124
+15:00:00,Devon Road,Bristol Zone BCC,2,51.461816,-2.559013
+15:00:00,Larch Road,Bristol Zone SGC,1,51.475544,-2.499236
+15:00:00,Lawrence Hill Station,Bristol Zone BCC,8,51.457938,-2.564846
+15:00:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,4,51.458315,-2.569245
+15:00:00,Nelson Street (B5),Bristol Zone BCC,3,51.456637,-2.593717
+15:00:00,Old Market Street (M3),Bristol Zone BCC,4,51.455883,-2.582174
+15:00:00,Penn Street (S9),Bristol Zone BCC,14,51.45834607142857,-2.583589357142857
+15:00:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,1,51.480373,-2.506944
+15:00:00,The Horsefair (B15),Bristol Zone BCC,9,51.45871488888889,-2.5871073333333334
+15:00:00,West Street,Bristol Zone BCC,1,51.457075,-2.577988
+15:15:00,"City Centre, The Centre (C4)",Bristol Zone BCC,12,51.45376383333333,-2.5938925833333335
+15:15:00,Embassy Road,Bristol Zone BCC,1,51.464657,-2.54611
+15:15:00,Gordon Road,Bristol Zone BCC,1,51.46404,-2.54984
+15:15:00,Lawrence Hill Station,Bristol Zone BCC,2,51.457971,-2.564573
+15:15:00,Lodgeside Avenue,Bristol Zone BCC,3,51.466855,-2.515112
+15:15:00,Nelson Street (B5),Bristol Zone BCC,2,51.456566,-2.59343
+15:15:00,Northend Road,Bristol Zone SGC,1,51.467646,-2.505432
+15:15:00,Penn Street (S9),Bristol Zone BCC,5,51.4596122,-2.5762279999999995
+15:15:00,Spring Hill,Bristol Zone SGC,1,51.467286,-2.502206
+15:15:00,The Horsefair (B15),Bristol Zone BCC,4,51.458526,-2.590135
+15:15:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,4,51.465757,-2.543071
+15:30:00,Alma Road,Bristol Zone SGC,1,51.466403,-2.498377
+15:30:00,Devon Road,Bristol Zone BCC,4,51.461204,-2.566574
+15:30:00,Gordon Road,Bristol Zone BCC,3,51.46362200000001,-2.551526
+15:30:00,Pinewood,Bristol Zone SGC,1,51.467165,-2.493854
+15:30:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,1,51.480362,-2.506897
+15:30:00,Teewell Hill,Bristol Zone SGC,1,51.480886,-2.501909
+15:30:00,Whiteway Road,Bristol Zone BCC,1,51.46693,-2.525195
+15:45:00,Anchor Road (C),Bristol Zone SGC,2,51.467377,-2.490028
+15:45:00,Bridge Road,Bristol Zone SGC,1,51.466633,-2.519538
+15:45:00,Lodgeside Avenue,Bristol Zone BCC,1,51.466858,-2.515073
+15:45:00,Siston Common Roundabout,Bristol Zone SGC,3,51.469837000000005,-2.487559
+15:45:00,Spring Hill,Bristol Zone SGC,1,51.467303,-2.502153
+15:45:00,Syston Way,Bristol Zone SGC,2,51.460435000000004,-2.553412
+15:45:00,Whiteway Road,Bristol Zone BCC,1,51.466901,-2.525258
+16:00:00,Alma Road,Bristol Zone SGC,1,51.466399,-2.498384
+16:00:00,Charlton Road,Bristol Zone BCC,1,51.466728,-2.522498
+16:00:00,"City Centre, The Centre (C4)",Bristol Zone BCC,39,51.454118692307695,-2.5949326153846153
+16:00:00,Embassy Road,Bristol Zone BCC,1,51.464435,-2.546936
+16:00:00,Harewood Road,Bristol Zone BCC,2,51.466607,-2.532617
+16:00:00,Penn Street (S9),Bristol Zone BCC,17,51.45847911764706,-2.5804640588235292
+16:00:00,Spring Hill,Bristol Zone SGC,1,51.467319,-2.501903
+16:00:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,2,51.480304,-2.506911
+16:00:00,Teewell Hill,Bristol Zone SGC,1,51.480871,-2.50183
+16:00:00,The Horsefair (B15),Bristol Zone BCC,10,51.458569,-2.590153
+16:00:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,3,51.465753,-2.543037
+16:00:00,Whiteway Road,Bristol Zone BCC,1,51.466939,-2.526045
+16:15:00,Anchor Road (C),Bristol Zone SGC,1,51.467376,-2.490049
+16:15:00,Bridge Road,Bristol Zone SGC,1,51.474385,-2.49168
+16:15:00,"City Centre, The Centre (C4)",Bristol Zone BCC,14,51.45579864285714,-2.5816575
+16:15:00,Devon Road,Bristol Zone BCC,1,51.461804,-2.559032
+16:15:00,Harewood Road,Bristol Zone BCC,1,51.466601,-2.532618
+16:15:00,Lawrence Hill Station,Bristol Zone BCC,2,51.457312,-2.5747359999999997
+16:15:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,1,51.458319,-2.569243
+16:15:00,Nelson Street (B5),Bristol Zone BCC,6,51.456591,-2.5933911666666667
+16:15:00,Penn Street (S9),Bristol Zone BCC,16,51.460588125,-2.565077875
+16:15:00,Russell Town Avenue,Bristol Zone BCC,1,51.459171,-2.562696
+16:15:00,Siston Common Roundabout,Bristol Zone SGC,3,51.46554533333333,-2.5199209999999996
+16:15:00,Whiteway Road,Bristol Zone BCC,1,51.466929,-2.526062
+16:30:00,Easton Road,Bristol Zone BCC,1,51.458634,-2.573121
+16:30:00,Gordon Road,Bristol Zone BCC,3,51.46229033333333,-2.5637216666666665
+16:30:00,Lawrence Hill Station,Bristol Zone BCC,5,51.4578664,-2.564858
+16:30:00,Lyppiat Road,Bristol Zone BCC,1,51.46637,-2.536409
+16:30:00,Morley Road,Bristol Zone SGC,1,51.476344,-2.505165
+16:30:00,Old Market Street (M3),Bristol Zone BCC,9,51.45773122222222,-2.5729427777777776
+16:30:00,Penn Street (S9),Bristol Zone BCC,10,51.457765099999996,-2.5863022
+16:30:00,Russell Town Avenue,Bristol Zone BCC,1,51.460022,-2.563048
+16:30:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,1,51.480416,-2.506932
+16:30:00,Teewell Hill,Bristol Zone SGC,2,51.480907,-2.501894
+16:30:00,The Horsefair (B15),Bristol Zone BCC,19,51.45937705263158,-2.5837767368421054
+16:30:00,Ventnor Road,Bristol Zone BCC,1,51.466298,-2.536808
+16:30:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,2,51.465736,-2.54308
+16:45:00,Bridge Road,Bristol Zone SGC,1,51.474373,-2.49167
+16:45:00,Devon Road,Bristol Zone BCC,1,51.461839,-2.558519
+16:45:00,Lawrence Hill Station,Bristol Zone BCC,4,51.4604835,-2.5508735000000002
+16:45:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,1,51.458323,-2.568513
+16:45:00,Lodgeside Avenue,Bristol Zone BCC,4,51.466873,-2.515118
+16:45:00,Russell Town Avenue,Bristol Zone BCC,1,51.460002,-2.562988
+16:45:00,Siston Common Roundabout,Bristol Zone SGC,4,51.469832,-2.487596
+16:45:00,Spring Hill,Bristol Zone SGC,1,51.467301,-2.502102
+16:45:00,West Street,Bristol Zone BCC,3,51.456964,-2.583379666666666
+17:00:00,Bridge Road,Bristol Zone SGC,1,51.479887,-2.507074
+17:00:00,Charlton Road,Bristol Zone BCC,1,51.466719,-2.521843
+17:00:00,"City Centre, The Centre (C4)",Bristol Zone BCC,26,51.45521607692308,-2.586233230769231
+17:00:00,Devon Road,Bristol Zone BCC,1,51.453039,-2.597083
+17:00:00,Larch Road,Bristol Zone SGC,1,51.475599,-2.499292
+17:00:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,1,51.458298,-2.569156
+17:00:00,Nelson Street (B5),Bristol Zone BCC,15,51.457078333333335,-2.5905723333333337
+17:00:00,Pinewood,Bristol Zone SGC,1,51.467193,-2.493982
+17:00:00,Siston Common Roundabout,Bristol Zone SGC,1,51.470006,-2.487596
+17:00:00,Ventnor Road,Bristol Zone BCC,1,51.466336,-2.536775
+17:00:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,2,51.465778,-2.543078
+17:00:00,Whiteway Road,Bristol Zone BCC,3,51.466935,-2.526052
+17:15:00,Bridge Road,Bristol Zone SGC,3,51.467129666666665,-2.5268436666666667
+17:15:00,Chiphouse Road,Bristol Zone SGC,1,51.473707,-2.491254
+17:15:00,"City Centre, The Centre (C4)",Bristol Zone BCC,4,51.452813,-2.597086
+17:15:00,Gloucester Road,Bristol Zone SGC,1,51.475571,-2.502053
+17:15:00,Old Market Street (M3),Bristol Zone BCC,13,51.46180076923077,-2.5521830769230767
+17:15:00,Penn Street (S9),Bristol Zone BCC,14,51.45999957142857,-2.5751593571428573
+17:15:00,"Staple Hill, Hill House Road",Bristol Zone SGC,1,51.476822,-2.506095
+17:15:00,"Staple Hill, Teewell Hill",Bristol Zone SGC,1,51.480959,-2.501226
+17:15:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,3,51.47875966666667,-2.5052676666666667
+17:15:00,The Horsefair (B15),Bristol Zone BCC,19,51.45919605263158,-2.58438
+17:30:00,Alma Road,Bristol Zone SGC,3,51.46641400000001,-2.49928
+17:30:00,Anchor Road (C),Bristol Zone SGC,2,51.467383,-2.489996
+17:30:00,Charlton Road,Bristol Zone BCC,2,51.462102,-2.5498244999999997
+17:30:00,"City Centre, The Centre (C4)",Bristol Zone BCC,20,51.45565925,-2.5849774500000002
+17:30:00,Harewood Road,Bristol Zone BCC,1,51.466588,-2.532614
+17:30:00,Lawrence Hill Station,Bristol Zone BCC,4,51.457962,-2.564654
+17:30:00,Lodgeside Avenue,Bristol Zone BCC,1,51.466838,-2.515129
+17:30:00,Nelson Street (B5),Bristol Zone BCC,11,51.456702,-2.593727
+17:30:00,Northend Road,Bristol Zone SGC,1,51.467655,-2.505461
+17:30:00,Old Market Street (M3),Bristol Zone BCC,7,51.46103814285714,-2.5525664285714287
+17:30:00,Penn Street (S9),Bristol Zone BCC,5,51.45918880000001,-2.5789684
+17:30:00,Russell Town Avenue,Bristol Zone BCC,3,51.460015,-2.563069
+17:30:00,Siston Common Roundabout,Bristol Zone SGC,2,51.469857,-2.487592
+17:30:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,1,51.480378,-2.506921
+17:30:00,Syston Way,Bristol Zone SGC,1,51.456092,-2.581558
+17:30:00,The Horsefair (B15),Bristol Zone BCC,8,51.458960375000004,-2.58565825
+17:30:00,Whiteway Road,Bristol Zone BCC,6,51.465421166666665,-2.5324928333333334
+17:45:00,Charlton Road,Bristol Zone BCC,1,51.466641,-2.521484
+17:45:00,"City Centre, The Centre (C4)",Bristol Zone BCC,30,51.4557433,-2.5857955999999995
+17:45:00,Devon Road,Bristol Zone BCC,1,51.461841,-2.559069
+17:45:00,Easton Road,Bristol Zone BCC,1,51.458685,-2.5729
+17:45:00,Gordon Road,Bristol Zone BCC,3,51.463616,-2.551525
+17:45:00,Lawrence Hill Station,Bristol Zone BCC,4,51.458901499999996,-2.5623455
+17:45:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,2,51.458334,-2.569191
+17:45:00,Lodgeside Avenue,Bristol Zone BCC,3,51.466825,-2.515139
+17:45:00,Lyppiat Road,Bristol Zone BCC,3,51.46101266666667,-2.566466333333333
+17:45:00,Russell Town Avenue,Bristol Zone BCC,5,51.45869600000001,-2.5670195999999996
+17:45:00,Syston Way,Bristol Zone SGC,1,51.468009,-2.509709
+17:45:00,Whiteway Road,Bristol Zone BCC,1,51.466919,-2.525372
+18:00:00,"City Centre, The Centre (C4)",Bristol Zone BCC,26,51.457141538461535,-2.58922
+18:00:00,Devon Road,Bristol Zone BCC,1,51.461843,-2.559059
+18:00:00,Embassy Road,Bristol Zone BCC,4,51.46248875,-2.55639625
+18:00:00,Gordon Road,Bristol Zone BCC,1,51.463613,-2.551555
+18:00:00,Harewood Road,Bristol Zone BCC,2,51.466616,-2.532624
+18:00:00,Lawrence Hill Station,Bristol Zone BCC,3,51.45795433333333,-2.564935333333333
+18:00:00,Lyppiat Road,Bristol Zone BCC,1,51.461698,-2.555366
+18:00:00,Ventnor Road,Bristol Zone BCC,1,51.466309,-2.536764
+18:00:00,"Whitehall, Crofts End (A)",Bristol Zone BCC,2,51.465747,-2.54308
+18:00:00,Whiteway Road,Bristol Zone BCC,2,51.466933,-2.526083
+18:15:00,Anchor Road (C),Bristol Zone SGC,1,51.467388,-2.490042
+18:15:00,Bridge Road,Bristol Zone SGC,1,51.474409,-2.491684
+18:15:00,Cabot Circus South (S14),Bristol Zone BCC,2,51.4566755,-2.584531
+18:15:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,1,51.458308,-2.569193
+18:15:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,2,51.48036,-2.506912
+18:30:00,Lodgeside Avenue,Bristol Zone BCC,1,51.46682,-2.515128
+18:30:00,Northend Road,Bristol Zone SGC,1,51.467657,-2.505446
+18:30:00,Ventnor Road,Bristol Zone BCC,4,51.4663,-2.53675
+18:30:00,Whiteway Road,Bristol Zone BCC,1,51.466926,-2.526073
+18:45:00,Anchor Road (C),Bristol Zone SGC,1,51.467368,-2.490019
+18:45:00,"City Centre, The Centre (C4)",Bristol Zone BCC,7,51.45302,-2.597023
+18:45:00,Devon Road,Bristol Zone BCC,2,51.461819,-2.55903
+18:45:00,Easton Road,Bristol Zone BCC,1,51.456973,-2.594096
+18:45:00,Gloucester Road,Bristol Zone SGC,1,51.475575,-2.502029
+18:45:00,Lawrence Hill Station,Bristol Zone BCC,5,51.45792200000001,-2.564854
+18:45:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,1,51.459236,-2.589786
+18:45:00,Lyppiat Road,Bristol Zone BCC,2,51.456093,-2.581608
+18:45:00,Morley Road,Bristol Zone SGC,1,51.476307,-2.505181
+18:45:00,Russell Town Avenue,Bristol Zone BCC,2,51.456233999999995,-2.5809865
+19:00:00,Devon Road,Bristol Zone BCC,2,51.4592775,-2.576948
+19:00:00,Easton Road,Bristol Zone BCC,2,51.458704,-2.572934
+19:00:00,Lawrence Hill Station,Bristol Zone BCC,5,51.4536436,-2.5907014
+19:00:00,Morley Road,Bristol Zone SGC,1,51.476323,-2.505137
+19:00:00,Nelson Street (B5),Bristol Zone BCC,3,51.456705666666664,-2.5935623333333333
+19:00:00,Old Market Street (M3),Bristol Zone BCC,2,51.455924,-2.581988
+19:00:00,Penn Street (S9),Bristol Zone BCC,8,51.46197125,-2.5626437500000003
+19:00:00,"Staple Hill, Hill House Road",Bristol Zone SGC,1,51.483405,-2.496619
+19:00:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,1,51.480415,-2.506883
+19:00:00,The Horsefair (B15),Bristol Zone BCC,9,51.458544,-2.590135
+19:00:00,Ventnor Road,Bristol Zone BCC,2,51.466334,-2.536715
+19:15:00,"City Centre, The Centre (C4)",Bristol Zone BCC,4,51.452708,-2.597188
+19:15:00,Harewood Road,Bristol Zone BCC,2,51.4642385,-2.5458600000000002
+19:15:00,Lawrence Hill Station,Bristol Zone BCC,2,51.462342,-2.543279
+19:15:00,Lodgeside Avenue,Bristol Zone BCC,2,51.466853,-2.515236
+19:15:00,Nelson Street (B5),Bristol Zone BCC,4,51.459351,-2.570569
+19:15:00,Penn Street (S9),Bristol Zone BCC,9,51.45787177777778,-2.5862579999999995
+19:15:00,The Horsefair (B15),Bristol Zone BCC,4,51.458538,-2.590106
+19:15:00,Whiteway Road,Bristol Zone BCC,2,51.466945,-2.526045
+19:30:00,Anchor Road (A),Bristol Zone SGC,1,51.48122,-2.506085
+19:30:00,"City Centre, The Centre (C4)",Bristol Zone BCC,3,51.453068,-2.597187
+19:30:00,Easton Road,Bristol Zone BCC,1,51.458204,-2.573275
+19:30:00,Embassy Road,Bristol Zone BCC,1,51.464422,-2.547046
+19:30:00,Lawrence Hill Station,Bristol Zone BCC,2,51.457953,-2.564651
+19:30:00,Lyppiat Road,Bristol Zone BCC,2,51.457297499999996,-2.5760189999999996
+19:30:00,Old Market Street (M4),Bristol Zone BCC,1,51.452815,-2.597126
+19:30:00,West Street,Bristol Zone BCC,1,51.457022,-2.577915
+19:45:00,Penn Street (S9),Bristol Zone BCC,9,51.459796555555556,-2.5749245555555555
+19:45:00,The Horsefair (B15),Bristol Zone BCC,6,51.458507,-2.59011
+20:00:00,Easton Road,Bristol Zone BCC,1,51.4639,-2.550698
+20:00:00,Gordon Road,Bristol Zone BCC,1,51.464005,-2.549864
+20:00:00,Lamb Street,Bristol Zone BCC,1,51.460021,-2.563082
+20:00:00,Lawrence Hill Station,Bristol Zone BCC,2,51.457945,-2.564902
+20:00:00,Old Market Street (M3),Bristol Zone BCC,2,51.4663345,-2.5280329999999998
+20:15:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,1,51.48034,-2.506944
+20:30:00,"City Centre, The Centre (C4)",Bristol Zone BCC,5,51.452913,-2.597177
+20:30:00,Nelson Street (B5),Bristol Zone BCC,2,51.456634,-2.593554
+20:30:00,Siston Common Roundabout,Bristol Zone SGC,1,51.469879,-2.487516
+20:30:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,2,51.48034,-2.506944
+20:30:00,The Horsefair (B15),Bristol Zone BCC,8,51.458526,-2.590176
+20:45:00,Devon Road,Bristol Zone BCC,1,51.461779,-2.559098
+20:45:00,Lawrence Hill Station,Bristol Zone BCC,4,51.45827175,-2.5709947499999997
+20:45:00,"Lawrence Hill, Croydon Street",Bristol Zone BCC,1,51.458263,-2.569248
+20:45:00,Lyppiat Road,Bristol Zone BCC,1,51.461751,-2.554921
+20:45:00,Penn Street (S9),Bristol Zone BCC,2,51.464352,-2.5421385
+21:00:00,Lodgeside Avenue,Bristol Zone BCC,1,51.466744,-2.51666
+21:30:00,"City Centre, The Centre (C4)",Bristol Zone BCC,13,51.454666,-2.5878006153846154
+21:30:00,Nelson Street (B5),Bristol Zone BCC,3,51.45834366666667,-2.580678666666667
+21:30:00,"Staple Hill, The Portcullis (C)",Bristol Zone SGC,1,51.480413,-2.506959
+21:30:00,The Horsefair (B15),Bristol Zone BCC,5,51.45860259999999,-2.5901538000000004
+21:45:00,Bridge Road,Bristol Zone SGC,1,51.474349,-2.491639
+21:45:00,Easton Road,Bristol Zone BCC,1,51.466888,-2.525235
+21:45:00,Lawrence Hill Station,Bristol Zone BCC,2,51.457949,-2.564653
+21:45:00,Old Market Street (M3),Bristol Zone BCC,5,51.45586860000001,-2.582113
+21:45:00,Penn Street (S9),Bristol Zone BCC,5,51.4579452,-2.586232
+21:45:00,Russell Town Avenue,Bristol Zone BCC,2,51.460001,-2.56304
+22:00:00,Russell Town Avenue,Bristol Zone BCC,2,51.459175,-2.562731
+22:00:00,Syston Way,Bristol Zone SGC,1,51.468409,-2.488933
+22:00:00,Ventnor Road,Bristol Zone BCC,2,51.466431,-2.536112
+22:30:00,"City Centre, The Centre (C4)",Bristol Zone BCC,16,51.4557541875,-2.5828788125
+22:30:00,Nelson Street (B5),Bristol Zone BCC,2,51.456531,-2.593417
+22:30:00,The Horsefair (B15),Bristol Zone BCC,3,51.458416,-2.590042
+22:45:00,Gordon Road,Bristol Zone BCC,1,51.463616,-2.551578
+22:45:00,Lamb Street,Bristol Zone BCC,2,51.458092,-2.579443
+22:45:00,Lawrence Hill Station,Bristol Zone BCC,1,51.465914,-2.541104
+22:45:00,Lyppiat Road,Bristol Zone BCC,1,51.461771,-2.554921
+22:45:00,Old Market Street (M3),Bristol Zone BCC,1,51.455848,-2.582092
+22:45:00,Penn Street (S9),Bristol Zone BCC,2,51.462156,-2.5612329999999996

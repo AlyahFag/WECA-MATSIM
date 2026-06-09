@@ -1,0 +1,5 @@
+grid_m,original_stops,unique_cells,stops_lost,boardings_merged,total_boardings
+100,6106,594,5512,7953,8636
+250,6106,390,5716,8157,8636
+500,6106,244,5862,8303,8636
+1000,6106,125,5981,8422,8636

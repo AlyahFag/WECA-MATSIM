@@ -48,6 +48,24 @@ SEED = 99  # match global.randomSeed in the config
 # each in-catchment agent is rewritten into an off-peak shopper/leisurer.
 OFFPEAK_SHARE = 0.417
 
+# Central-Bristol route-7 stops where the real ticket data shows heavy shop/
+# leisure boardings (The Centre 329, Penn St 174, Horsefair 163, Nelson St 77,
+# Old Market 68 etc). Coordinates lifted from route7_stops.csv via the
+# EPSG:4326 -> EPSG:27700 transform; picked as the route-7 GTFS stops within
+# ~1.1 km of (358700, 172800) (the geographic centre of the corridor's centre
+# zone). Off-peak agents shop or do leisure at one of these.
+CITY_CENTRE_DESTS: list[tuple[float, float]] = [
+    (358596.0, 172845.1),   # The Centre (north side)
+    (358609.0, 172802.1),   # The Centre (south side)
+    (358923.0, 173254.4),   # Nelson Street
+    (358786.0, 173259.3),   # Rupert Street
+    (359094.0, 173442.2),   # The Horsefair
+    (359358.0, 173367.1),   # Penn Street
+    (359479.0, 173244.4),   # Cabot Circus South
+    (359635.0, 173156.1),   # Old Market Street (west bay)
+    (359706.0, 173174.3),   # Old Market Street (east bay)
+]
+
 
 def hms(seconds: int) -> str:
     h, rem = divmod(int(seconds), 3600)
@@ -55,20 +73,7 @@ def hms(seconds: int) -> str:
     return f"{h:02d}:{m:02d}:{s:02d}"
 
 
-def original_work_xy(plan: ET.Element) -> tuple[float, float] | None:
-    """Pull a non-home destination from the original plan (work / leisure /
-    business / shop / escort) so the rewritten off-peak agent still rides into
-    a real destination. Step C will steer this toward the city centre."""
-    for act in plan.findall("act"):
-        if act.get("type") != "home":
-            try:
-                return float(act.get("x")), float(act.get("y"))
-            except (TypeError, ValueError):
-                return None
-    return None
-
-
-def make_offpeak_plan(home_xy, dest_xy, rng: random.Random) -> ET.Element:
+def make_offpeak_plan(home_xy, dests, rng: random.Random) -> ET.Element:
     """Build a fresh <plan> with one of three off-peak shapes, pt legs only.
 
     Shape weights (sum to 1.0):
@@ -76,56 +81,61 @@ def make_offpeak_plan(home_xy, dest_xy, rng: random.Random) -> ET.Element:
       0.40  home -> leisure -> home          (afternoon/early-evening)
       0.15  home -> shop -> leisure -> home  (full day out)
     Departure times drawn uniformly inside windows that fill the 10:00-18:00
-    hole the original commuter plans leave behind.
+    hole the original commuter plans leave behind. Each non-home destination
+    is sampled independently from `dests` so the shop and leisure in the
+    full-day variant can be different central stops.
     """
     hx, hy = home_xy
-    dx, dy = dest_xy
-    plan = ET.Element("plan")
 
+    def d():
+        x, y = rng.choice(dests)
+        return f"{x}", f"{y}"
+
+    plan = ET.Element("plan")
     shape_pick = rng.random()
     if shape_pick < 0.45:
         # midday shop
         dep = rng.randint(10 * 3600 + 30 * 60, 13 * 3600)
         dur = rng.randint(60 * 60, 120 * 60)
+        dx, dy = d()
         ET.SubElement(plan, "act", type="home", x=f"{hx}", y=f"{hy}", end_time=hms(dep))
         ET.SubElement(plan, "leg", mode="pt")
-        ET.SubElement(plan, "act", type="shop", x=f"{dx}", y=f"{dy}", end_time=hms(dep + dur))
+        ET.SubElement(plan, "act", type="shop", x=dx, y=dy, end_time=hms(dep + dur))
         ET.SubElement(plan, "leg", mode="pt")
         ET.SubElement(plan, "act", type="home", x=f"{hx}", y=f"{hy}")
     elif shape_pick < 0.85:
         # afternoon leisure
         dep = rng.randint(13 * 3600 + 30 * 60, 16 * 3600 + 30 * 60)
         dur = rng.randint(90 * 60, 180 * 60)
+        dx, dy = d()
         ET.SubElement(plan, "act", type="home", x=f"{hx}", y=f"{hy}", end_time=hms(dep))
         ET.SubElement(plan, "leg", mode="pt")
-        ET.SubElement(plan, "act", type="leisure", x=f"{dx}", y=f"{dy}", end_time=hms(dep + dur))
+        ET.SubElement(plan, "act", type="leisure", x=dx, y=dy, end_time=hms(dep + dur))
         ET.SubElement(plan, "leg", mode="pt")
         ET.SubElement(plan, "act", type="home", x=f"{hx}", y=f"{hy}")
     else:
-        # full day out: shop then leisure
+        # full day out: shop then leisure (potentially at different centre stops)
         dep1 = rng.randint(10 * 3600, 11 * 3600 + 30 * 60)
         dur1 = rng.randint(60 * 60, 90 * 60)
         dur2 = rng.randint(90 * 60, 150 * 60)
+        sx, sy = d()
+        lx, ly = d()
         ET.SubElement(plan, "act", type="home", x=f"{hx}", y=f"{hy}", end_time=hms(dep1))
         ET.SubElement(plan, "leg", mode="pt")
-        ET.SubElement(plan, "act", type="shop", x=f"{dx}", y=f"{dy}", end_time=hms(dep1 + dur1))
+        ET.SubElement(plan, "act", type="shop", x=sx, y=sy, end_time=hms(dep1 + dur1))
         ET.SubElement(plan, "leg", mode="pt")
-        ET.SubElement(plan, "act", type="leisure", x=f"{dx}", y=f"{dy}", end_time=hms(dep1 + dur1 + dur2))
+        ET.SubElement(plan, "act", type="leisure", x=lx, y=ly, end_time=hms(dep1 + dur1 + dur2))
         ET.SubElement(plan, "leg", mode="pt")
         ET.SubElement(plan, "act", type="home", x=f"{hx}", y=f"{hy}")
     return plan
 
 
 def rewrite_to_offpeak(person: ET.Element, home_xy, rng: random.Random) -> bool:
-    """Replace person's plan with an off-peak plan, in-place. Returns True if
-    rewritten, False if the original plan had no usable destination."""
+    """Replace person's plan with an off-peak plan, in-place."""
     old_plan = person.find("plan")
     if old_plan is None:
         return False
-    dest = original_work_xy(old_plan)
-    if dest is None:
-        return False
-    new_plan = make_offpeak_plan(home_xy, dest, rng)
+    new_plan = make_offpeak_plan(home_xy, CITY_CENTRE_DESTS, rng)
     person.remove(old_plan)
     person.append(new_plan)
     return True
