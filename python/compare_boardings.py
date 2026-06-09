@@ -143,8 +143,13 @@ print(f"   Loaded {len(stop_names)} stop facilities")
 #   "Old Market Street (M3)"        -> "old market street"
 #   "Old Market Str"                -> "old market street"   (match!)
 
-_PAREN_SUFFIX = re.compile(r"\s*\([^)]*\)\s*$")   # trailing "(X4)"
-_AREA_PREFIX  = re.compile(r"^[^,]+,\s*")          # leading "Area, "
+# Trailing paren tag like "(M3)", "(B15)" — these are ticket-side bay codes
+# (always digit-bearing or 2+ chars) that don't appear in MATSim names: strip them.
+# Single-letter tags like "(A)", "(C)" disambiguate two stops with the same base
+# name (e.g. "Anchor Road (A)" near Mangotsfield vs "Anchor Road (C)" in town):
+# keep these so they remain distinct keys.
+_CODE_SUFFIX = re.compile(r"\s*\(\s*([A-Z]?\d+|[A-Z]{2,})\s*\)\s*$")
+_AREA_PREFIX = re.compile(r"^[^,]+,\s*")
 _ABBREV = {
     r"\bstr\b": "street",
     r"\brd\b":  "road",
@@ -153,15 +158,24 @@ _ABBREV = {
     r"\bsq\b":  "square",
 }
 
+# Manual stop aliases: sim/GTFS name -> ticket-data name (both pre-normalised).
+# These cover stops where GTFS and the ticket dataset use different names for
+# the SAME real-world stop. Verified by lat/lon proximity in stops.txt.
+#   The Made For Ever (Mangotsfield pub, GTFS) == Anchor Road (A) (ticket)
+_STOP_ALIASES = {
+    "the made for ever": "anchor road (a)",
+}
+
 def normalize_key(name: str) -> str:
     """Squash a stop name into a common lowercase key for matching."""
     n = name.strip()
-    n = _PAREN_SUFFIX.sub("", n)
+    n = _CODE_SUFFIX.sub("", n)
     n = _AREA_PREFIX.sub("", n)
     n = n.lower()
     for pat, rep in _ABBREV.items():
         n = re.sub(pat, rep, n)
-    return n.strip()
+    n = n.strip()
+    return _STOP_ALIASES.get(n, n)
 
 
 # =====================================================================
@@ -463,6 +477,127 @@ for s, c in sorted(sim_by_stop.items(), key=lambda x: -x[1])[:15]:
     print(f"{display_name(s):<40} {c:>6} {real:>6} {ratio:>8}")
 
 print(f"\nStops appearing in BOTH sim and real data (after normalisation): {len(matched)}")
+
+# =====================================================================
+# JOB 6: Pearson r + GEH per matched stop
+# =====================================================================
+# Pearson r: linear correlation between sim and real per-stop totals over
+# matched stops — answers "does the SHAPE of the distribution line up?"
+# (independent of overall scale).
+# GEH:       sqrt( 2 * (M-C)^2 / (M+C) ). A stop is well-matched by the
+#            traffic-engineering convention if GEH < 5.
+import math
+
+pairs = [(sim_by_stop.get(s, 0), real_by_stop.get(s, 0)) for s in matched]
+pairs = [(m, c) for m, c in pairs if m + c > 0]
+
+def pearson_r(xs, ys):
+    n = len(xs)
+    if n < 2:
+        return None
+    mx = sum(xs) / n
+    my = sum(ys) / n
+    sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    sxx = sum((x - mx) ** 2 for x in xs)
+    syy = sum((y - my) ** 2 for y in ys)
+    denom = math.sqrt(sxx * syy)
+    return sxy / denom if denom > 0 else None
+
+r = pearson_r([p[0] for p in pairs], [p[1] for p in pairs])
+
+geh_rows = []
+for s in matched:
+    m = sim_by_stop.get(s, 0)
+    c = real_by_stop.get(s, 0)
+    if m + c == 0:
+        continue
+    geh = math.sqrt(2.0 * (m - c) ** 2 / (m + c))
+    geh_rows.append((display_name(s), m, c, geh))
+
+geh_path = os.path.join(OUTPUT_DIR, "geh_by_stop.csv")
+with open(geh_path, "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["stop_name", "simulated", "real", "GEH"])
+    for name, m, c, g in sorted(geh_rows, key=lambda r: -r[3]):
+        writer.writerow([name, m, c, f"{g:.2f}"])
+print(f"   Written: {geh_path}")
+
+n_geh_lt5 = sum(1 for _, _, _, g in geh_rows if g < 5)
+mean_geh = (sum(g for _, _, _, g in geh_rows) / len(geh_rows)) if geh_rows else 0.0
+print("\n" + "-"*70)
+print("DISTRIBUTION SHAPE METRICS (matched stops only)")
+print("-"*70)
+print(f"   Pearson r (sim vs real, per-stop totals):  {r:.3f}" if r is not None else "   Pearson r: N/A")
+print(f"   matched stops scored:        {len(geh_rows)}")
+print(f"   stops with GEH < 5:          {n_geh_lt5}")
+print(f"   mean GEH:                    {mean_geh:.2f}")
+
+# Dropped-stop accounting on the SIM side
+print(f"   sim stops dropped (no real match): {len(sim_only)}  ({sim_dropped_total} boardings)")
+print(f"   real stops dropped (no sim match): {len(real_only)} ({real_dropped_total} boardings)")
+
+# =====================================================================
+# JOB 7: Mode share (walk vs pt) from output_trips.csv[.gz]
+# =====================================================================
+trips_candidates = [
+    os.path.join(RUN_OUTPUT_DIR, "output_trips.csv"),
+    os.path.join(RUN_OUTPUT_DIR, "output_trips.csv.gz"),
+]
+trips_file = next((p for p in trips_candidates if os.path.exists(p)), None)
+print("\n" + "-"*70)
+print("MODE SHARE (output_trips.csv)")
+print("-"*70)
+if trips_file is None:
+    print("   output_trips.csv not found in run dir; skipping mode share.")
+else:
+    mode_counts = defaultdict(int)
+    opener = gzip.open if trips_file.endswith(".gz") else open
+    with opener(trips_file, "rt", encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f, delimiter=";")
+        col = "main_mode" if "main_mode" in (reader.fieldnames or []) else None
+        if col is None and reader.fieldnames and "longest_distance_mode" in reader.fieldnames:
+            col = "longest_distance_mode"
+        if col is None:
+            print(f"   no mode column in {trips_file} (cols: {reader.fieldnames})")
+        else:
+            for row in reader:
+                mode_counts[row.get(col, "")] += 1
+    total = sum(mode_counts.values())
+    if total:
+        for m, n in sorted(mode_counts.items(), key=lambda x: -x[1]):
+            print(f"   {m:<10} {n:>8}  ({n/total*100:5.1f}%)")
+
+# =====================================================================
+# Boardings-by-hour shape
+# =====================================================================
+print("\n" + "-"*70)
+print("BOARDINGS BY HOUR (Route 7 only — does the afternoon fill in?)")
+print("-"*70)
+sim_by_hour = defaultdict(int)
+real_by_hour = defaultdict(int)
+for t, c in sim_by_time.items():
+    sim_by_hour[int(t.split(":")[0])] += c
+for t, c in real_by_time.items():
+    real_by_hour[int(t.split(":")[0])] += c
+print(f"   {'hr':>3}  {'sim':>5}  {'real':>5}  {'ratio':>6}")
+for h in range(24):
+    s = sim_by_hour.get(h, 0)
+    r_ = real_by_hour.get(h, 0)
+    if s == 0 and r_ == 0:
+        continue
+    ratio = f"{s/r_:.2f}" if r_ else "—"
+    print(f"   {h:>3}  {s:>5}  {r_:>5}  {ratio:>6}")
+
+# =====================================================================
+# Final headline
+# =====================================================================
 print("\n" + "="*70)
+print("HEADLINE (Route 7)")
+print("="*70)
+print(f"   total simulated boardings: {len(route7_boardings)}")
+print(f"   real (ticket) boardings:   {real_total}")
+print(f"   Pearson r (per stop):      " + (f"{r:.3f}" if r is not None else "N/A"))
+print(f"   matched stops with GEH<5:  {n_geh_lt5} / {len(geh_rows)}")
+print("="*70)
 print(f"All output files saved to: {OUTPUT_DIR}")
 print("="*70)
