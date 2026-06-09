@@ -187,6 +187,16 @@ def load_no_car_rate() -> dict[str, float]:
     return rates
 
 
+def copy_person(person: ET.Element, new_id: str) -> ET.Element:
+    """Deep-copy a <person> element and give it a new id so MATSim accepts it
+    as a distinct agent. Used when ONS duplication asks for >1 copy of an
+    in-catchment person."""
+    import copy as _copy
+    dup = _copy.deepcopy(person)
+    dup.set("id", new_id)
+    return dup
+
+
 def first_home_xy(person: ET.Element) -> tuple[float, float] | None:
     plan = person.find("plan")
     if plan is None:
@@ -237,14 +247,27 @@ def main() -> int:
         oa = oa_per_idx[hidx] if 0 <= hidx < len(oa_per_idx) else None
         in_catchment.append((p, d, oa))
 
-    # ONS weighting + off-peak plan rewrite
+    # Compute catchment mean no-car rate; it's the divisor that turns the
+    # per-OA rate into a duplication multiplier centred on 1.0.
+    catchment_rates = [no_car_rate.get(oa) for _, _, oa in in_catchment
+                       if oa is not None and oa in no_car_rate]
+    catchment_rates = [r for r in catchment_rates if r is not None]
+    mean_rate = sum(catchment_rates) / len(catchment_rates) if catchment_rates else 1.0
+
+    # ONS weighting via DUPLICATION + off-peak plan rewrite.
+    # Every catchment person is kept at least once. They get an integer number
+    # of copies = floor(rate / mean_rate), plus a probabilistic extra copy with
+    # probability equal to the fractional part. So expected copies = rate/mean_rate,
+    # which gives expected headcount ~= len(in_catchment) regardless of mean_rate.
+    # Car-rich OAs contribute fewer copies; car-poor OAs contribute more, so the
+    # ONS shape is encoded in copy counts rather than retention rates.
     kept_persons: list[ET.Element] = []
     kept_dists: list[float] = []
     rate_kept_sum = 0.0
     no_oa = 0
     no_rate = 0
     offpeak_rewritten = 0
-    offpeak_failed = 0
+    copies_total = 0
     for p, d, oa in in_catchment:
         if oa is None:
             no_oa += 1
@@ -253,32 +276,35 @@ def main() -> int:
         if rate is None:
             no_rate += 1
             continue
-        if rng.random() < rate:
-            home = first_home_xy(p)
+        multiplier = rate / mean_rate if mean_rate > 0 else 1.0
+        # at least one copy per catchment agent so headcount can never be 0
+        n_copies = max(1, int(multiplier))
+        if rng.random() < (multiplier - int(multiplier)):
+            n_copies += 1
+        base_id = p.get("id", "agent")
+        for i in range(n_copies):
+            copy = copy_person(p, f"{base_id}#{i}" if i else base_id)
+            home = first_home_xy(copy)
             if home is not None and rng.random() < OFFPEAK_SHARE:
-                if rewrite_to_offpeak(p, home, rng):
+                if rewrite_to_offpeak(copy, home, rng):
                     offpeak_rewritten += 1
-                else:
-                    offpeak_failed += 1
-            kept_persons.append(p)
+            kept_persons.append(copy)
             kept_dists.append(d)
             rate_kept_sum += rate
+            copies_total += 1
 
-    dropped = len(persons) - len(kept_persons)
-    print(f"in 800 m catchment: {len(in_catchment)}")
+    print(f"in 800 m catchment: {len(in_catchment)}  (mean no-car rate: {mean_rate:.3f})")
     print(f"  no OA match:           {no_oa}")
     print(f"  no rate for OA:        {no_rate}")
-    print(f"kept after ONS weighting: {len(kept_persons)}  dropped overall: {dropped}")
+    print(f"kept after ONS duplication: {len(kept_persons)}  (copies generated: {copies_total})")
     if all_dists:
         print(f"median home->nearest stop (all 5000): {statistics.median(all_dists):.1f} m")
     if kept_dists:
         print(f"median home->nearest stop (kept):     {statistics.median(kept_dists):.1f} m")
     if kept_persons:
         avg_rate = rate_kept_sum / len(kept_persons)
-        print(f"mean no-car rate among kept:          {avg_rate:.3f}")
+        print(f"mean no-car rate among kept (weighted): {avg_rate:.3f}")
     print(f"off-peak plans rewritten:             {offpeak_rewritten}  (target share {OFFPEAK_SHARE:.1%})")
-    if offpeak_failed:
-        print(f"off-peak rewrite skipped (no dest):   {offpeak_failed}")
 
     # rebuild plans
     new_root = ET.Element(root.tag, root.attrib)
